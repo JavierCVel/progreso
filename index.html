@@ -29,6 +29,7 @@
       </nav>
 
       <div class="header-actions">
+        <button type="button" class="badge" id="sync-pill" hidden title="Estado de sincronización con GitHub" style="cursor:pointer;border:1px solid var(--border);"></button>
         <button type="button" class="icon-btn" id="btn-theme" title="Cambiar tema claro/oscuro" aria-label="Cambiar tema">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="theme-icon">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
@@ -235,15 +236,14 @@
       </div>
 
       <!-- Respaldo y sincronización opcional con GitHub -->
-      <details class="sync-details">
+      <details class="sync-details" id="sync-details">
         <summary>
-          <span>Respaldo y sincronización con GitHub</span>
+          <span>Sincronización celu ↔ compu (GitHub)</span>
           <span class="badge" id="local-changes-badge">0 locales</span>
         </summary>
         <div class="sync-body">
           <p class="helper-text" style="margin-top: 0;">
-            Las sesiones que anotás desde esta página se guardan automáticamente en este dispositivo.
-            Podés exportar tu historial completo en JSON o subirlo directo a tu repo de GitHub para verlo igual en el celular y la PC.
+            Si cargás tu token de GitHub una sola vez en el celu y una vez en la compu, cada sesión que guardes se sube automáticamente a <code>data/workouts.json</code> y al abrir la página en otro dispositivo se actualiza al instante (y si entrenás sin señal, se guarda local y se sube sola cuando vuelva).
           </p>
           <div class="sync-row">
             <button type="button" class="btn btn-secondary btn-sm" id="btn-export-json">Exportar workouts.json</button>
@@ -252,14 +252,14 @@
           </div>
 
           <div class="gh-sync-box">
-            <strong style="font-size: 0.85rem;">Sincronizar directo a GitHub (opcional)</strong>
+            <strong style="font-size: 0.85rem;">Sincronización automática con GitHub</strong>
             <div class="gh-sync-grid">
               <input type="text" id="gh-repo" class="input mono" value="JavierCVel/progreso" placeholder="usuario/repo" />
-              <input type="password" id="gh-token" class="input mono" placeholder="GitHub Token (solo se guarda en tu navegador)" />
-              <button type="button" class="btn btn-primary btn-sm" id="btn-gh-push">Subir cambios</button>
+              <input type="password" id="gh-token" class="input mono" placeholder="github_pat_... (solo se guarda en este navegador)" />
+              <button type="button" class="btn btn-primary btn-sm" id="btn-gh-push">Conectar y sincronizar</button>
             </div>
             <p class="helper-text">
-              Requiere un Fine-grained Personal Access Token con permiso <code>Contents: Read and write</code> sobre este repositorio.
+              Crealo en GitHub → Settings → Developer settings → Fine-grained tokens → solo para el repo <code>progreso</code> con permiso <code>Contents: Read and write</code>.
             </p>
           </div>
         </div>

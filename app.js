@@ -4,6 +4,7 @@
   const STORAGE_KEYS = {
     LOCAL_SESSIONS: "pg_local_sessions_v1",
     DELETED_IDS: "pg_deleted_ids_v1",
+    CACHED_BASE: "pg_cached_base_v1",
     DRAFT: "pg_draft_session_v1",
     THEME: "pg_theme_v1",
     GH_CONFIG: "pg_gh_config_v1",
@@ -24,6 +25,7 @@
     progressRange: "all",
     chartMetric: "both",
     historyLimit: 25,
+    syncStatus: "idle", // "idle" | "syncing" | "synced" | "pending" | "error"
     timer: {
       preset: 120,
       remaining: 120,
@@ -724,7 +726,12 @@
     updateHeaderStats();
     refreshDatalists();
     renderLoggerView();
-    showToast("Sesión guardada");
+    if (getGhConfig().token) {
+      showToast("Sesión guardada · sincronizando…");
+      syncWithGitHub({ silent: true });
+    } else {
+      showToast("Sesión guardada en este dispositivo");
+    }
   }
 
   function initLoggerEvents() {
@@ -1453,74 +1460,176 @@
     showToast(isEdit ? "Editando sesión" : "Rutina cargada para hoy");
   }
 
-  async function pushToGitHub() {
-    const repo = $("gh-repo").value.trim();
-    const token = $("gh-token").value.trim();
-    if (!repo || !token) {
-      showToast("Completá el repo y el token de GitHub");
+  function getGhConfig() {
+    const repo = ($("gh-repo")?.value || "").trim();
+    const token = ($("gh-token")?.value || "").trim();
+    if (repo && token) return { repo, token };
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.GH_CONFIG) || "null");
+      if (saved && saved.repo && saved.token) return saved;
+    } catch {
+      // ignore
+    }
+    return { repo: repo || "JavierCVel/progreso", token: "" };
+  }
+
+  function decodeBase64Utf8(b64) {
+    const bin = atob(b64.replace(/\s+/g, ""));
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+
+  function encodeBase64Utf8(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = "";
+    bytes.forEach((b) => (bin += String.fromCharCode(b)));
+    return btoa(bin);
+  }
+
+  function updateSyncPill() {
+    const pill = $("sync-pill");
+    if (!pill) return;
+    const { token } = getGhConfig();
+    const pendingCount = state.localSessions.length + state.deletedIds.size;
+
+    if (!token) {
+      pill.hidden = true;
       return;
+    }
+
+    pill.hidden = false;
+    pill.classList.remove("badge-sage", "badge-accent");
+    if (state.syncStatus === "syncing") {
+      pill.textContent = "Sincronizando…";
+    } else if (state.syncStatus === "error") {
+      pill.textContent = "Reintentar sync";
+      pill.classList.add("badge-accent");
+    } else if (pendingCount > 0) {
+      pill.textContent = `${pendingCount} pend.`;
+      pill.classList.add("badge-accent");
+    } else {
+      pill.textContent = "Sync OK";
+      pill.classList.add("badge-sage");
+    }
+  }
+
+  function cacheBaseSessions(list) {
+    try {
+      localStorage.setItem(STORAGE_KEYS.CACHED_BASE, JSON.stringify(list));
+    } catch {
+      // storage quota full; safe to ignore
+    }
+  }
+
+  async function fetchRemoteGitHubFile(repo, token) {
+    const apiUrl = `https://api.github.com/repos/${repo}/contents/data/workouts.json`;
+    const headers = {
+      Accept: "application/vnd.github+json",
+    };
+    if (token) headers.Authorization = `Bearer ${token}`;
+
+    const res = await fetch(`${apiUrl}?t=${Date.now()}`, { headers, cache: "no-store" });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.message || `HTTP ${res.status}`);
+    }
+    const meta = await res.json();
+    const parsed = JSON.parse(decodeBase64Utf8(meta.content));
+    if (!Array.isArray(parsed)) throw new Error("Formato remoto inválido");
+    return { sha: meta.sha, sessions: parsed };
+  }
+
+  async function syncWithGitHub({ silent = false, pullOnly = false } = {}) {
+    const { repo, token } = getGhConfig();
+    if (!repo || !token) {
+      if (!silent) showToast("Completá el repo y el token de GitHub");
+      return false;
     }
 
     localStorage.setItem(STORAGE_KEYS.GH_CONFIG, JSON.stringify({ repo, token }));
     const btn = $("btn-gh-push");
-    btn.disabled = true;
-    btn.textContent = "Subiendo…";
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = "Sincronizando…";
+    }
+    state.syncStatus = "syncing";
+    updateSyncPill();
 
     try {
-      const apiUrl = `https://api.github.com/repos/${repo}/contents/data/workouts.json`;
-      const headers = {
-        Authorization: `Bearer ${token}`,
-        Accept: "application/vnd.github+json",
-        "Content-Type": "application/json",
-      };
+      // 1. Leer la versión más reciente directamente desde GitHub API (0 seg de lag)
+      const remote = await fetchRemoteGitHubFile(repo, token);
+      const hasLocalChanges = state.localSessions.length > 0 || state.deletedIds.size > 0;
 
-      // Fetch current SHA
-      let sha = undefined;
-      const getRes = await fetch(apiUrl, { headers });
-      if (getRes.ok) {
-        const meta = await getRes.json();
-        sha = meta.sha;
+      // 2. Combinar remoto + cambios locales sin pisar sesiones de otro dispositivo
+      const byId = new Map();
+      for (const s of remote.sessions) {
+        if (!state.deletedIds.has(s.id)) byId.set(s.id, s);
       }
+      for (const s of state.localSessions) {
+        if (!state.deletedIds.has(s.id)) {
+          const { isLocal, ...clean } = s;
+          byId.set(clean.id, clean);
+        }
+      }
+      const merged = [...byId.values()].sort((a, b) =>
+        `${a.date} ${a.time || "00:00"}`.localeCompare(`${b.date} ${b.time || "00:00"}`)
+      );
 
-      // Prepare clean chronological array (oldest first, matching build_workouts.py)
-      const merged = getMergedSessions()
-        .map(({ isLocal, ...rest }) => rest)
-        .sort((a, b) => `${a.date} ${a.time || "00:00"}`.localeCompare(`${b.date} ${b.time || "00:00"}`));
+      // 3. Si hay cambios locales (y no es pullOnly), subir a GitHub
+      if (hasLocalChanges && !pullOnly) {
+        const apiUrl = `https://api.github.com/repos/${repo}/contents/data/workouts.json`;
+        const jsonStr = JSON.stringify(merged, null, 2) + "\n";
+        const putRes = await fetch(apiUrl, {
+          method: "PUT",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: "application/vnd.github+json",
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            message: `chore: sync gym workouts (${todayISO()})`,
+            content: encodeBase64Utf8(jsonStr),
+            sha: remote.sha,
+          }),
+        });
 
-      const jsonStr = JSON.stringify(merged, null, 2) + "\n";
-      // UTF-8 safe base64
-      const bytes = new TextEncoder().encode(jsonStr);
-      let bin = "";
-      bytes.forEach((b) => (bin += String.fromCharCode(b)));
-      const contentB64 = btoa(bin);
+        if (!putRes.ok) {
+          const err = await putRes.json().catch(() => ({}));
+          throw new Error(err.message || `HTTP ${putRes.status}`);
+        }
 
-      const putRes = await fetch(apiUrl, {
-        method: "PUT",
-        headers,
-        body: JSON.stringify({
-          message: `chore: sync gym workouts (${todayISO()})`,
-          content: contentB64,
-          sha,
-        }),
-      });
-
-      if (!putRes.ok) {
-        const err = await putRes.json().catch(() => ({}));
-        throw new Error(err.message || `HTTP ${putRes.status}`);
+        state.localSessions = [];
+        state.deletedIds.clear();
+        persistLocal();
       }
 
       state.baseSessions = merged;
-      state.localSessions = [];
-      state.deletedIds.clear();
-      persistLocal();
+      cacheBaseSessions(merged);
+      state.syncStatus = "synced";
+      updateSyncPill();
       updateHeaderStats();
-      renderHistoryView();
-      showToast("Sincronizado con GitHub correctamente");
+      refreshDatalists();
+      if (state.activeView === "historial") renderHistoryView();
+      else if (state.activeView === "progreso") renderProgressView();
+      else renderLoggerView();
+
+      if (!silent) {
+        showToast(hasLocalChanges ? "Sincronizado con GitHub" : "Conectado y actualizado desde GitHub");
+      } else if (hasLocalChanges) {
+        showToast("Sincronizado con GitHub");
+      }
+      return true;
     } catch (err) {
-      showToast(`Error al subir: ${err.message}`);
+      state.syncStatus = "error";
+      updateSyncPill();
+      if (!silent) showToast(`Error al sincronizar: ${err.message}`);
+      return false;
     } finally {
-      btn.disabled = false;
-      btn.textContent = "Subir cambios";
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = "Conectar y sincronizar";
+      }
     }
   }
 
@@ -1578,7 +1687,12 @@
         updateHeaderStats();
         refreshDatalists();
         renderHistoryView();
-        showToast("Sesión borrada");
+        if (getGhConfig().token) {
+          showToast("Sesión borrada · sincronizando…");
+          syncWithGitHub({ silent: true });
+        } else {
+          showToast("Sesión borrada");
+        }
       }
     });
 
@@ -1627,7 +1741,8 @@
       }
     });
 
-    $("btn-gh-push").addEventListener("click", pushToGitHub);
+    $("btn-gh-push").addEventListener("click", () => syncWithGitHub({ silent: false }));
+    $("sync-pill").addEventListener("click", () => syncWithGitHub({ silent: false }));
   }
 
   /* ==========================================================================
@@ -1641,6 +1756,7 @@
       0
     );
     $("header-stats").textContent = `${sessions.length} sesiones · ${totalSets.toLocaleString("es-AR")} series`;
+    updateSyncPill();
   }
 
   async function init() {
@@ -1651,16 +1767,41 @@
       btn.addEventListener("click", () => switchView(btn.dataset.view));
     });
 
+    // 1. Cargar configuración local y caché offline inmediatamente
+    loadStorage();
     try {
-      const res = await fetch("./data/workouts.json", { cache: "no-cache" });
-      if (res.ok) {
-        state.baseSessions = await res.json();
+      const cached = JSON.parse(localStorage.getItem(STORAGE_KEYS.CACHED_BASE) || "null");
+      if (Array.isArray(cached) && cached.length > 0) {
+        state.baseSessions = cached;
       }
     } catch {
-      state.baseSessions = [];
+      // ignore
     }
 
-    loadStorage();
+    // 2. Cargar datos actualizados (GitHub API instantáneo si hay token, o ./data/workouts.json)
+    const { token } = getGhConfig();
+    if (token) {
+      const ok = await syncWithGitHub({ silent: true });
+      if (!ok && state.baseSessions.length === 0) {
+        try {
+          const res = await fetch("./data/workouts.json", { cache: "no-cache" });
+          if (res.ok) state.baseSessions = await res.json();
+        } catch {
+          // offline
+        }
+      }
+    } else {
+      try {
+        const res = await fetch("./data/workouts.json", { cache: "no-cache" });
+        if (res.ok) {
+          state.baseSessions = await res.json();
+          cacheBaseSessions(state.baseSessions);
+        }
+      } catch {
+        // offline fallback to cached base
+      }
+    }
+
     updateHeaderStats();
     refreshDatalists();
     initLoggerEvents();
