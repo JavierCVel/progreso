@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Progreso Gym — Registro y evolución semanal</title>
+  <meta name="description" content="Registrá tus series, repeticiones y pesos en el gimnasio y seguí tu evolución semana a semana." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23171614'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23f6f5f0' font-family='system-ui,sans-serif' font-weight='800' font-size='28'%3EPG%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">PG</div>
+        <div class="brand-text">
+          <h1>Progreso Gym</h1>
+          <span class="brand-sub" id="header-stats">Cargando historial…</span>
+        </div>
+      </div>
+
+      <nav class="desktop-nav" aria-label="Navegación principal">
+        <button type="button" class="nav-tab is-active" data-view="registrar" id="tab-registrar">Anotar</button>
+        <button type="button" class="nav-tab" data-view="progreso" id="tab-progreso">Progreso</button>
+        <button type="button" class="nav-tab" data-view="historial" id="tab-historial">Historial</button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="btn-theme" title="Cambiar tema claro/oscuro" aria-label="Cambiar tema">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="theme-icon">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- ============================================================
+         VISTA 1: ANOTAR & CONTAR SESIÓN ACTUAL
+         ============================================================ -->
+    <section class="view-panel is-active" id="view-registrar" aria-labelledby="heading-registrar">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="heading-registrar">Entrenamiento de hoy</h2>
+          <p class="section-desc">Contá tus series, anotá reps y peso, y guardá la sesión.</p>
+        </div>
+      </div>
+
+      <!-- Temporizador de descanso -->
+      <div class="timer-strip" id="timer-strip">
+        <div class="timer-readout">
+          <span class="timer-label">Descanso</span>
+          <span class="timer-clock" id="timer-clock">02:00</span>
+        </div>
+        <div class="timer-controls">
+          <button type="button" class="preset-btn" data-seconds="60">1:00</button>
+          <button type="button" class="preset-btn" data-seconds="90">1:30</button>
+          <button type="button" class="preset-btn is-active" data-seconds="120">2:00</button>
+          <button type="button" class="preset-btn" data-seconds="180">3:00</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-timer-toggle">Iniciar</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-timer-reset">Reset</button>
+        </div>
+      </div>
+
+      <!-- Datos generales de la sesión -->
+      <div class="card">
+        <div class="session-meta-grid">
+          <div>
+            <label class="field-label" for="session-date">Fecha</label>
+            <input type="date" id="session-date" class="input mono" />
+          </div>
+          <div>
+            <label class="field-label" for="session-gym">Gimnasio / sede</label>
+            <input type="text" id="session-gym" class="input" list="gym-datalist" placeholder="ej. el club" />
+            <datalist id="gym-datalist"></datalist>
+          </div>
+          <div>
+            <label class="field-label" for="session-tag">Etiqueta (opcional)</label>
+            <input type="text" id="session-tag" class="input" placeholder="ej. torso, pierna, día 1" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Buscador para agregar ejercicio -->
+      <div class="card">
+        <div class="add-exercise-bar">
+          <div>
+            <label class="field-label" for="add-exercise-input">Agregar ejercicio</label>
+            <input
+              type="text"
+              id="add-exercise-input"
+              class="input"
+              list="exercise-datalist"
+              placeholder="Buscá o escribí un ejercicio (ej. Tirón, Prensa horizontal)…"
+              autocomplete="off"
+            />
+            <datalist id="exercise-datalist"></datalist>
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-add-exercise">+ Agregar</button>
+        </div>
+
+        <div id="add-exercise-ref" class="ref-banner" hidden></div>
+
+        <div class="quick-chips" id="recent-exercise-chips" aria-label="Ejercicios recientes"></div>
+      </div>
+
+      <!-- Lista de ejercicios activos en la sesión -->
+      <div class="active-exercises" id="active-exercises"></div>
+
+      <!-- Barra de resumen y guardado -->
+      <div class="session-footer-bar" id="session-footer-bar">
+        <div class="session-summary-text" id="session-summary-text">
+          Agregá tu primer ejercicio para empezar a contar series.
+        </div>
+        <div class="session-footer-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-wpp">Copiar formato WPP</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-clear-draft">Limpiar</button>
+          <button type="button" class="btn btn-primary" id="btn-save-session">Guardar sesión</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         VISTA 2: PROGRESO SEMANA A SEMANA
+         ============================================================ -->
+    <section class="view-panel" id="view-progreso" aria-labelledby="heading-progreso">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="heading-progreso">Evolución por semanas</h2>
+          <p class="section-desc">Cómo cambian tus pesos y repeticiones semana a semana.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="filter-grid">
+          <div>
+            <label class="field-label" for="progress-exercise">Ejercicio</label>
+            <select id="progress-exercise" class="select"></select>
+          </div>
+          <div>
+            <label class="field-label" for="progress-gym">Gimnasio</label>
+            <select id="progress-gym" class="select"></select>
+          </div>
+          <div>
+            <span class="field-label">Período</span>
+            <div class="segmented" id="progress-range" role="group" aria-label="Período">
+              <button type="button" class="segmented-btn" data-range="90">3M</button>
+              <button type="button" class="segmented-btn" data-range="180">6M</button>
+              <button type="button" class="segmented-btn" data-range="365">1A</button>
+              <button type="button" class="segmented-btn is-active" data-range="all">Todo</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="quick-chips" id="top-exercise-chips" aria-label="Ejercicios más frecuentes"></div>
+      </div>
+
+      <div class="kpi-grid" id="progress-kpis"></div>
+
+      <div class="card" style="margin-top: 14px;">
+        <div class="chart-toolbar">
+          <div class="segmented" id="chart-metric" role="group" aria-label="Métrica del gráfico">
+            <button type="button" class="segmented-btn is-active" data-metric="both">Peso + Reps</button>
+            <button type="button" class="segmented-btn" data-metric="weight">Peso máx</button>
+            <button type="button" class="segmented-btn" data-metric="reps">Reps totales</button>
+            <button type="button" class="segmented-btn" data-metric="e1rm">1RM est.</button>
+          </div>
+          <div class="chart-legend" id="chart-legend"></div>
+        </div>
+
+        <div class="chart-wrap" id="chart-wrap">
+          <svg class="chart-svg" id="progress-chart" viewBox="0 0 760 270" role="img" aria-label="Gráfico de progreso semanal"></svg>
+          <div class="chart-tooltip" id="chart-tooltip"></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 14px;">
+        <div class="card-header">
+          <h3 class="card-title">Detalle semana a semana</h3>
+          <span class="badge" id="weekly-count-badge">0 semanas</span>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Semana</th>
+                <th>Peso máx</th>
+                <th>Reps · Series</th>
+                <th>Detalle</th>
+                <th>Sede</th>
+              </tr>
+            </thead>
+            <tbody id="weekly-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         VISTA 3: HISTORIAL Y RESPALDO
+         ============================================================ -->
+    <section class="view-panel" id="view-historial" aria-labelledby="heading-historial">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="heading-historial">Historial de sesiones</h2>
+          <p class="section-desc">Tocá cualquier ejercicio para ver su gráfico, o repetí una rutina en un clic.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="history-filters">
+          <div>
+            <label class="field-label" for="history-search">Buscar</label>
+            <input type="search" id="history-search" class="input" placeholder="Ejercicio, gym, etiqueta o fecha…" />
+          </div>
+          <div>
+            <label class="field-label" for="history-gym">Gimnasio</label>
+            <select id="history-gym" class="select"></select>
+          </div>
+          <div>
+            <label class="field-label" for="history-year">Año</label>
+            <select id="history-year" class="select"></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="history-list" id="history-list"></div>
+
+      <div style="text-align: center; margin-top: 14px;">
+        <button type="button" class="btn btn-secondary" id="btn-load-more" hidden>Ver más sesiones</button>
+      </div>
+
+      <!-- Respaldo y sincronización opcional con GitHub -->
+      <details class="sync-details">
+        <summary>
+          <span>Respaldo y sincronización con GitHub</span>
+          <span class="badge" id="local-changes-badge">0 locales</span>
+        </summary>
+        <div class="sync-body">
+          <p class="helper-text" style="margin-top: 0;">
+            Las sesiones que anotás desde esta página se guardan automáticamente en este dispositivo.
+            Podés exportar tu historial completo en JSON o subirlo directo a tu repo de GitHub para verlo igual en el celular y la PC.
+          </p>
+          <div class="sync-row">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-export-json">Exportar workouts.json</button>
+            <label class="btn btn-secondary btn-sm" for="input-import-json">Importar JSON</label>
+            <input type="file" id="input-import-json" accept="application/json,.json" hidden />
+          </div>
+
+          <div class="gh-sync-box">
+            <strong style="font-size: 0.85rem;">Sincronizar directo a GitHub (opcional)</strong>
+            <div class="gh-sync-grid">
+              <input type="text" id="gh-repo" class="input mono" value="JavierCVel/progreso" placeholder="usuario/repo" />
+              <input type="password" id="gh-token" class="input mono" placeholder="GitHub Token (solo se guarda en tu navegador)" />
+              <button type="button" class="btn btn-primary btn-sm" id="btn-gh-push">Subir cambios</button>
+            </div>
+            <p class="helper-text">
+              Requiere un Fine-grained Personal Access Token con permiso <code>Contents: Read and write</code> sobre este repositorio.
+            </p>
+          </div>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <!-- Navegación inferior para celular -->
+  <nav class="mobile-nav" aria-label="Navegación móvil">
+    <button type="button" class="mobile-nav-btn is-active" data-view="registrar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+      <span>Anotar</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-view="progreso">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+      <span>Progreso</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-view="historial">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span>Historial</span>
+    </button>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
