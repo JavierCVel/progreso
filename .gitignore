@@ -1,0 +1,12 @@
+# Archivos privados de exportación de WhatsApp y auditoría local (NUNCA subir)
+*WhatsApp*.zip
+*WhatsApp*.txt
+_chat.txt
+auditoria*.txt
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
