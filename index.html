@@ -34,6 +34,11 @@
       </nav>
 
       <div class="header-actions">
+        <button type="button" class="profile-chip" id="btn-profile-switcher" title="Cambiar de perfil o configurar contraseña" aria-label="Perfil activo">
+          <span class="profile-avatar" id="profile-avatar" aria-hidden="true">J</span>
+          <span class="profile-chip-name" id="profile-chip-name">Javi</span>
+          <span class="profile-lock-indicator" id="profile-lock-indicator" aria-hidden="true"></span>
+        </button>
         <button type="button" class="badge" id="sync-pill" hidden title="Estado de sincronización con GitHub" style="cursor:pointer;border:1px solid var(--border);"></button>
         <button type="button" class="icon-btn" id="btn-theme" title="Cambiar tema claro/oscuro" aria-label="Cambiar tema">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="theme-icon">
@@ -45,6 +50,18 @@
   </header>
 
   <main class="main-container">
+    <!-- Pantalla de bloqueo cuando el perfil activo tiene contraseña y está bloqueado -->
+    <section class="card locked-profile-card" id="locked-profile-screen" hidden aria-labelledby="locked-profile-heading">
+      <div class="locked-profile-icon" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+      <h2 id="locked-profile-heading" class="section-title" style="font-size: 1.2rem;">Perfil bloqueado</h2>
+      <p class="section-desc" id="locked-profile-desc">Ingresá tu contraseña para ver y modificar tus datos.</p>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:14px;">
+        <button type="button" class="btn btn-primary" id="btn-locked-unlock">Desbloquear perfil</button>
+        <button type="button" class="btn btn-secondary" id="btn-locked-switch">Cambiar de usuario</button>
+      </div>
+    </section>
     <!-- ============================================================
          VISTA 1: ANOTAR & CONTAR SESIÓN ACTUAL
          ============================================================ -->
@@ -470,6 +487,104 @@
       <span>Ideas</span>
     </button>
   </nav>
+
+  <!-- Modal de perfiles y contraseñas -->
+  <dialog id="profile-dialog" class="profile-dialog" closedby="any" aria-labelledby="profile-dialog-title">
+    <div class="dialog-head">
+      <div>
+        <h1 class="dialog-title" id="profile-dialog-title">Perfiles de usuario</h1>
+        <p class="dialog-sub">Cada perfil tiene sus propios entrenamientos, hábitos y contraseña.</p>
+      </div>
+      <button type="button" class="icon-btn" id="btn-close-profile-dialog" aria-label="Cerrar diálogo">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="dialog-body">
+      <!-- Lista de perfiles -->
+      <div class="profile-list" id="profile-list"></div>
+
+      <!-- Panel de desbloqueo con contraseña -->
+      <div class="dialog-panel" id="profile-unlock-box" hidden>
+        <form id="profile-unlock-form" class="dialog-form" aria-labelledby="unlock-heading">
+          <h2 class="dialog-panel-title" id="unlock-heading">Ingresá la contraseña</h2>
+          <div>
+            <label class="field-label" for="unlock-password-input">Contraseña</label>
+            <input
+              type="password"
+              id="unlock-password-input"
+              name="password"
+              class="input"
+              autocomplete="current-password"
+              placeholder="Contraseña del perfil"
+              required
+            />
+          </div>
+          <p class="form-error" id="unlock-error" role="alert" hidden></p>
+          <div class="dialog-form-actions">
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-cancel-unlock">Cancelar</button>
+            <button type="submit" class="btn btn-primary btn-sm">Desbloquear</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Configurar o cambiar contraseña del perfil activo -->
+      <div class="dialog-panel" id="profile-security-box">
+        <form id="profile-password-form" class="dialog-form" aria-labelledby="security-heading">
+          <div class="dialog-panel-head">
+            <h2 class="dialog-panel-title" id="security-heading">Contraseña de tu perfil</h2>
+            <span class="badge" id="security-status-badge">Sin contraseña</span>
+          </div>
+          <p class="helper-text" id="security-helper" style="margin: 0;">
+            Configurá una contraseña para que otros usuarios no puedan entrar ni modificar tus datos.
+          </p>
+          <div id="pw-current-wrap" hidden>
+            <label class="field-label" for="pw-current">Contraseña actual</label>
+            <input type="password" id="pw-current" name="current_password" class="input" autocomplete="current-password" />
+          </div>
+          <div class="dialog-two-col">
+            <div>
+              <label class="field-label" for="pw-new">Nueva contraseña</label>
+              <input type="password" id="pw-new" name="new_password" class="input" minlength="4" autocomplete="new-password" placeholder="Mínimo 4 caracteres" required />
+            </div>
+            <div>
+              <label class="field-label" for="pw-confirm">Confirmar</label>
+              <input type="password" id="pw-confirm" name="confirm_password" class="input" minlength="4" autocomplete="new-password" placeholder="Repetí la contraseña" required />
+            </div>
+          </div>
+          <p class="form-error" id="security-error" role="alert" hidden></p>
+          <div class="dialog-form-actions">
+            <button type="submit" class="btn btn-primary btn-sm" id="btn-save-password">Guardar contraseña</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Crear un perfil nuevo -->
+      <details class="dialog-details" id="create-profile-details">
+        <summary>+ Crear nuevo perfil</summary>
+        <form id="create-profile-form" class="dialog-form" style="margin-top: 12px;" aria-labelledby="create-profile-details">
+          <div>
+            <label class="field-label" for="new-profile-name">Nombre</label>
+            <input type="text" id="new-profile-name" name="profile_name" class="input" maxlength="30" placeholder="ej. Santi, Gab, Tomi…" autocomplete="off" required />
+          </div>
+          <div class="dialog-two-col">
+            <div>
+              <label class="field-label" for="new-profile-pw">Contraseña</label>
+              <input type="password" id="new-profile-pw" name="new_profile_pw" class="input" minlength="4" autocomplete="new-password" placeholder="Mínimo 4 caracteres" required />
+            </div>
+            <div>
+              <label class="field-label" for="new-profile-pw-confirm">Confirmar</label>
+              <input type="password" id="new-profile-pw-confirm" name="new_profile_pw_confirm" class="input" minlength="4" autocomplete="new-password" placeholder="Repetí la contraseña" required />
+            </div>
+          </div>
+          <p class="form-error" id="create-profile-error" role="alert" hidden></p>
+          <div class="dialog-form-actions">
+            <button type="submit" class="btn btn-primary btn-sm">Crear perfil</button>
+          </div>
+        </form>
+      </details>
+    </div>
+  </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

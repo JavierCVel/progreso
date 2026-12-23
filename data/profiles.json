@@ -1,0 +1,25 @@
+{
+  "defaultProfileId": "javi",
+  "profiles": [
+    {
+      "id": "javi",
+      "name": "Javi",
+      "workoutsPath": "data/workouts.json",
+      "habitsPath": "data/habits.json",
+      "passwordHash": null,
+      "passwordSalt": null,
+      "createdAt": "2026-12-23T00:00:00.000Z",
+      "updatedAt": "2026-12-23T00:00:00.000Z"
+    },
+    {
+      "id": "edu",
+      "name": "Edu",
+      "workoutsPath": "data/profiles/edu/workouts.json",
+      "habitsPath": "data/profiles/edu/habits.json",
+      "passwordHash": null,
+      "passwordSalt": null,
+      "createdAt": "2026-12-23T00:00:00.000Z",
+      "updatedAt": "2026-12-23T00:00:00.000Z"
+    }
+  ]
+}

@@ -1,0 +1,7801 @@
+[
+  {
+    "id": "edu-2024-11-21-t1-r2",
+    "date": "2024-11-21",
+    "time": "",
+    "gym": "",
+    "tag": "pull",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Tirón abierto",
+        "rawName": "Tirón abierto",
+        "sets": [
+          {
+            "reps": 8,
+            "weight": 55
+          },
+          {
+            "reps": 7,
+            "weight": 55
+          },
+          {
+            "reps": 6,
+            "weight": 55
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Remo en T",
+        "rawName": "remo en T",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 25
+          },
+          {
+            "reps": 10,
+            "weight": 25
+          },
+          {
+            "reps": 10,
+            "weight": 30
+          }
+        ],
+        "note": "con straps"
+      },
+      {
+        "name": "Martillo",
+        "rawName": "biceps martillo",
+        "sets": [
+          {
+            "reps": 12,
+            "weight": 5
+          },
+          {
+            "reps": 12,
+            "weight": 5
+          },
+          {
+            "reps": 12,
+            "weight": 5
+          }
+        ],
+        "note": "manc de metal"
+      },
+      {
+        "name": "Bayesian curl",
+        "rawName": "bicep polea una mano",
+        "sets": [
+          {
+            "reps": 8,
+            "weight": 10
+          },
+          {
+            "reps": 6,
+            "weight": 10
+          },
+          {
+            "reps": 8,
+            "weight": 10
+          }
+        ],
+        "note": "agarre cuadrado · friccionosa"
+      }
+    ]
+  },
+  {
+    "id": "edu-2024-11-25-t2-r2",
+    "date": "2024-11-25",
+    "time": "",
+    "gym": "",
+    "tag": "push",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Press inclinado smith",
+        "rawName": "Press inclinado smith",
+        "sets": [
+          {
+            "reps": 8,
+            "weight": 15
+          },
+          {
+            "reps": 8,
+            "weight": 15
+          },
+          {
+            "reps": 8,
+            "weight": 15
+          }
+        ],
+        "note": "2 de esas con 20 · llegue justo"
+      },
+      {
+        "name": "Apertura",
+        "rawName": "Apertura",
+        "sets": [
+          {
+            "reps": 7,
+            "weight": 7.5
+          }
+        ],
+        "note": "dolio parte interna del hombro"
+      },
+      {
+        "name": "Vuelos polea",
+        "rawName": "Vuelo en polea",
+        "sets": [
+          {
+            "reps": 8,
+            "weight": 10
+          },
+          {
+            "reps": 7.5,
+            "weight": 10
+          }
+        ],
+        "note": "mitad de brazo · 7der 8 izq"
+      },
+      {
+        "name": "Trícep polea arriba",
+        "rawName": "tricep polea arriba",
+        "sets": [
+          {
+            "reps": 7,
+            "weight": 10
+          },
+          {
+            "reps": 5,
+            "weight": 10
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Vuelos laterales mancuerna",
+        "rawName": "Vuelos laterales mancuerna",
+        "sets": [
+          {
+            "reps": 8,
+            "weight": 5
+          },
+          {
+            "reps": 6,
+            "weight": 5
+          },
+          {
+            "reps": 6,
+            "weight": 5
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "JM press",
+        "rawName": "jm press en smith",
+        "sets": [
+          {
+            "reps": null,
+            "weight": 5
+          },
+          {
+            "reps": 6,
+            "weight": 7.5
+          },
+          {
+            "reps": 5,
+            "weight": 7.5
+          }
+        ],
+        "note": "inf (entrada en calor)"
+      }
+    ]
+  },
+  {
+    "id": "edu-2024-11-29-t3-r2",
+    "date": "2024-11-29",
+    "time": "",
+    "gym": "",
+    "tag": "piernas",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Prensa",
+        "rawName": "prensa",
+        "sets": [
+          {
+            "reps": 13,
+            "weight": 120
+          },
+          {
+            "reps": 12,
+            "weight": 140
+          },
+          {
+            "reps": 13,
+            "weight": 140
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Silla de cuádriceps",
+        "rawName": "silla de cuadriceps",
+        "sets": [
+          {
+            "reps": 8,
+            "weight": 30
+          },
+          {
+            "reps": 12,
+            "weight": 30
+          },
+          {
+            "reps": 12.5,
+            "weight": 30
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Silla de isquios",
+        "rawName": "silla de izquio",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 55
+          },
+          {
+            "reps": 12,
+            "weight": 55
+          },
+          {
+            "reps": 13,
+            "weight": 55
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Gemelos sentado",
+        "rawName": "gemelos sentado",
+        "sets": [
+          {
+            "reps": 5,
+            "weight": 30
+          },
+          {
+            "reps": 7,
+            "weight": 30
+          },
+          {
+            "reps": 13,
+            "weight": 30
+          },
+          {
+            "reps": 15,
+            "weight": 30
+          }
+        ],
+        "note": "calambre gemelo derecho en la 5ta repe · 5+7"
+      },
+      {
+        "name": "Abductores",
+        "rawName": "abductores",
+        "sets": [
+          {
+            "reps": 15,
+            "weight": 30
+          },
+          {
+            "reps": 15,
+            "weight": 35
+          },
+          {
+            "reps": 15,
+            "weight": 40
+          }
+        ],
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "edu-2024-11-30-t1-r17",
+    "date": "2024-11-30",
+    "time": "",
+    "gym": "",
+    "tag": "pull",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Tirón abierto",
+        "rawName": "Tirón abierto",
+        "sets": [
+          {
+            "reps": 8,
+            "weight": 60
+          },
+          {
+            "reps": 7,
+            "weight": 60
+          }
+        ],
+        "note": "straps · sin straps"
+      },
+      {
+        "name": "Remo en T",
+        "rawName": "remo en T",
+        "sets": [
+          {
+            "reps": 7,
+            "weight": 30
+          },
+          {
+            "reps": 4,
+            "weight": 35
+          },
+          {
+            "reps": 8,
+            "weight": 35
+          }
+        ],
+        "note": "straps · drop: 7+4 (30 y 35)"
+      },
+      {
+        "name": "Bayesian curl",
+        "rawName": "bicep polea una mano",
+        "sets": [
+          {
+            "reps": 7.5,
+            "weight": 15
+          },
+          {
+            "reps": 5,
+            "weight": 15
+          },
+          {
+            "reps": 8,
+            "weight": 10
+          }
+        ],
+        "note": "7->8"
+      },
+      {
+        "name": "Vuelos polea",
+        "rawName": "Vuelo en polea una mano",
+        "sets": [
+          {
+            "reps": 12,
+            "weight": 10
+          },
+          {
+            "reps": 11,
+            "weight": 10
+          },
+          {
+            "reps": 8,
+            "weight": 10
+          }
+        ],
+        "note": "10->12"
+      },
+      {
+        "name": "Martillo",
+        "rawName": "biceps martillo",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 5
+          },
+          {
+            "reps": 5.5,
+            "weight": 5
+          },
+          {
+            "reps": 6.5,
+            "weight": 5
+          }
+        ],
+        "note": "manc de goma · 5->6 · 6->7"
+      }
+    ]
+  },
+  {
+    "id": "edu-2024-12-23-t1-r35",
+    "date": "2024-12-23",
+    "time": "",
+    "gym": "",
+    "tag": "pull",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Tirón abierto",
+        "rawName": "Tirón abierto",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 50
+          },
+          {
+            "reps": 10,
+            "weight": 50
+          },
+          {
+            "reps": 10,
+            "weight": 50
+          },
+          {
+            "reps": 7,
+            "weight": 50
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Vuelos polea",
+        "rawName": "Vuelo en polea una mano",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 10
+          },
+          {
+            "reps": 10,
+            "weight": 10
+          },
+          {
+            "reps": 8.5,
+            "weight": 10
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Remo en T",
+        "rawName": "Remo en T",
+        "sets": [
+          {
+            "reps": 12,
+            "weight": 30
+          },
+          {
+            "reps": 12,
+            "weight": 30
+          },
+          {
+            "reps": 12,
+            "weight": 30
+          }
+        ],
+        "note": "con straps"
+      },
+      {
+        "name": "Martillo",
+        "rawName": "Bicep Martillo",
+        "sets": [
+          {
+            "reps": 12,
+            "weight": 5
+          },
+          {
+            "reps": 12,
+            "weight": 5
+          },
+          {
+            "reps": 7.5,
+            "weight": 5
+          }
+        ],
+        "note": "7->8"
+      },
+      {
+        "name": "Bayesian curl",
+        "rawName": "Bícep polea una mano",
+        "sets": [
+          {
+            "reps": 8,
+            "weight": 10
+          },
+          {
+            "reps": 7.5,
+            "weight": 10
+          },
+          {
+            "reps": 7,
+            "weight": 10
+          }
+        ],
+        "note": "8->7"
+      }
+    ]
+  },
+  {
+    "id": "edu-2024-12-26-t2-r35",
+    "date": "2024-12-26",
+    "time": "",
+    "gym": "",
+    "tag": "push",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Apertura",
+        "rawName": "apertura",
+        "sets": [
+          {
+            "reps": 12,
+            "weight": 5
+          },
+          {
+            "reps": 8,
+            "weight": 7.5
+          },
+          {
+            "reps": 7,
+            "weight": 7.5
+          },
+          {
+            "reps": 5,
+            "weight": 5
+          },
+          {
+            "reps": 12,
+            "weight": 5
+          }
+        ],
+        "note": "flexione un poco los codos · drop: 7+5 (7,5 y 5)"
+      },
+      {
+        "name": "Vuelos laterales mancuerna",
+        "rawName": "vuelos laterales mancuerna",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 5
+          },
+          {
+            "reps": 10,
+            "weight": 5
+          },
+          {
+            "reps": 12,
+            "weight": 5
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Trícep polea arriba",
+        "rawName": "tricep polea arriba",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 10
+          },
+          {
+            "reps": 9.5,
+            "weight": 10
+          },
+          {
+            "reps": 8.5,
+            "weight": 10
+          }
+        ],
+        "note": "9->10 · 7->10"
+      },
+      {
+        "name": "Press inclinado smith",
+        "rawName": "press inclinado smith",
+        "sets": [
+          {
+            "reps": 9,
+            "weight": 15
+          },
+          {
+            "reps": 6,
+            "weight": 15
+          },
+          {
+            "reps": 5,
+            "weight": 15
+          },
+          {
+            "reps": 6,
+            "weight": 10
+          }
+        ],
+        "note": "drop: 5+6 (15 y 10)"
+      },
+      {
+        "name": "JM press",
+        "rawName": "jm press en smith",
+        "sets": [
+          {
+            "reps": 8,
+            "weight": 7.5
+          },
+          {
+            "reps": 8,
+            "weight": 7.5
+          },
+          {
+            "reps": 5,
+            "weight": 7.5
+          },
+          {
+            "reps": 5,
+            "weight": 5
+          }
+        ],
+        "note": "abri un poco los codos · drop: 5+5 (7,5 y 5)"
+      },
+      {
+        "name": "Vuelos frontales",
+        "rawName": "vuelos frontales",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 5
+          },
+          {
+            "reps": 10,
+            "weight": 5
+          },
+          {
+            "reps": 10,
+            "weight": 5
+          }
+        ],
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "edu-2024-12-30-t3-r35",
+    "date": "2024-12-30",
+    "time": "",
+    "gym": "",
+    "tag": "piernas",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Prensa",
+        "rawName": "prensa",
+        "sets": [
+          {
+            "reps": 12,
+            "weight": 140
+          },
+          {
+            "reps": 12,
+            "weight": 140
+          },
+          {
+            "reps": 13,
+            "weight": 140
+          }
+        ],
+        "note": "profundas"
+      },
+      {
+        "name": "Silla de cuádriceps",
+        "rawName": "silla de cuadricep",
+        "sets": [
+          {
+            "reps": 12,
+            "weight": 30
+          },
+          {
+            "reps": 12,
+            "weight": 30
+          },
+          {
+            "reps": 12,
+            "weight": 30
+          }
+        ],
+        "note": "friccionosa"
+      },
+      {
+        "name": "Silla de isquios",
+        "rawName": "silla de izquio",
+        "sets": [
+          {
+            "reps": 12,
+            "weight": 55
+          },
+          {
+            "reps": 12,
+            "weight": 55
+          },
+          {
+            "reps": 12,
+            "weight": 55
+          },
+          {
+            "reps": 3,
+            "weight": 60
+          }
+        ],
+        "note": "tranqui · drop: 12+3 (55 y 60)"
+      },
+      {
+        "name": "Gemelos sentado",
+        "rawName": "gemelos sentado",
+        "sets": [
+          {
+            "reps": 14,
+            "weight": 30
+          },
+          {
+            "reps": 14,
+            "weight": 30
+          },
+          {
+            "reps": 14,
+            "weight": 30
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Abductores",
+        "rawName": "abductores",
+        "sets": [
+          {
+            "reps": 15,
+            "weight": 35
+          },
+          {
+            "reps": 15,
+            "weight": 40
+          },
+          {
+            "reps": 15,
+            "weight": 40
+          }
+        ],
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "edu-2024-12-31-t1-r57",
+    "date": "2024-12-31",
+    "time": "",
+    "gym": "",
+    "tag": "pull",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Tirón abierto",
+        "rawName": "tirón abierto",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 50
+          },
+          {
+            "reps": 2,
+            "weight": 50
+          },
+          {
+            "reps": 9,
+            "weight": 55
+          },
+          {
+            "reps": 9,
+            "weight": 55
+          }
+        ],
+        "note": "straps · drop: 2+9 (50 y 55)"
+      },
+      {
+        "name": "Remo en T",
+        "rawName": "remo en t",
+        "sets": [
+          {
+            "reps": 8,
+            "weight": 35
+          },
+          {
+            "reps": 10,
+            "weight": 35
+          },
+          {
+            "reps": 9,
+            "weight": 35
+          }
+        ],
+        "note": "straps"
+      },
+      {
+        "name": "Vuelos polea",
+        "rawName": "vuelos polea una mano",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 10
+          },
+          {
+            "reps": 9,
+            "weight": 10
+          },
+          {
+            "reps": 8,
+            "weight": 10
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Bayesian curl",
+        "rawName": "bicep polea una mano",
+        "sets": [
+          {
+            "reps": 9,
+            "weight": 15
+          },
+          {
+            "reps": 6,
+            "weight": 15
+          },
+          {
+            "reps": 4,
+            "weight": 10
+          },
+          {
+            "reps": 5,
+            "weight": 10
+          },
+          {
+            "reps": 5,
+            "weight": 10
+          }
+        ],
+        "note": "drop: 6+4 (15 y 10) · 5+5"
+      },
+      {
+        "name": "Martillo",
+        "rawName": "bicep martillo",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 5
+          },
+          {
+            "reps": 9,
+            "weight": 5
+          },
+          {
+            "reps": 8,
+            "weight": 5
+          }
+        ],
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "edu-2025-01-02-t2-r57",
+    "date": "2025-01-02",
+    "time": "",
+    "gym": "",
+    "tag": "push",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Press inclinado smith",
+        "rawName": "press inclinado smith",
+        "sets": [
+          {
+            "reps": 12,
+            "weight": 15
+          },
+          {
+            "reps": 12,
+            "weight": 15
+          },
+          {
+            "reps": 11,
+            "weight": 15
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Apertura",
+        "rawName": "apertura",
+        "sets": [
+          {
+            "reps": 12,
+            "weight": 5
+          },
+          {
+            "reps": 10,
+            "weight": 5
+          },
+          {
+            "reps": 13,
+            "weight": 5
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Trícep polea arriba",
+        "rawName": "tricep polea arriba",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 10
+          },
+          {
+            "reps": 6,
+            "weight": 10
+          },
+          {
+            "reps": 3,
+            "weight": 15
+          },
+          {
+            "reps": 6,
+            "weight": 10
+          },
+          {
+            "reps": null,
+            "weight": 10
+          }
+        ],
+        "note": "izq/der: 6 -> 3+6 (10 -> 15 y 10) · 5+2 -> 7"
+      },
+      {
+        "name": "Vuelos laterales mancuerna",
+        "rawName": "vuelos laterales mancuerna",
+        "sets": [
+          {
+            "reps": 15,
+            "weight": 5
+          },
+          {
+            "reps": 12,
+            "weight": 5
+          },
+          {
+            "reps": 14,
+            "weight": 5
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Fondos",
+        "rawName": "fondos",
+        "sets": [
+          {
+            "reps": 7,
+            "weight": null
+          },
+          {
+            "reps": 5.5,
+            "weight": null
+          },
+          {
+            "reps": 5.5,
+            "weight": null
+          }
+        ],
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "edu-2025-01-04-t3-r57",
+    "date": "2025-01-04",
+    "time": "",
+    "gym": "",
+    "tag": "piernas",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Prensa",
+        "rawName": "prensa",
+        "sets": [
+          {
+            "reps": 12,
+            "weight": 160
+          },
+          {
+            "reps": 13,
+            "weight": 160
+          },
+          {
+            "reps": 12,
+            "weight": 160
+          }
+        ],
+        "note": "podian ser mas profundas"
+      },
+      {
+        "name": "Silla de cuádriceps",
+        "rawName": "silla de cuadricep",
+        "sets": [
+          {
+            "reps": 12,
+            "weight": 30
+          },
+          {
+            "reps": 12,
+            "weight": 35
+          },
+          {
+            "reps": 12.5,
+            "weight": 35
+          }
+        ],
+        "note": "facil · bien, poco estirado abajo"
+      },
+      {
+        "name": "Silla de isquios",
+        "rawName": "silla de izquio",
+        "sets": [
+          {
+            "reps": 15,
+            "weight": 55
+          },
+          {
+            "reps": 14,
+            "weight": 60
+          },
+          {
+            "reps": 13,
+            "weight": 60
+          }
+        ],
+        "note": "focus negativa"
+      },
+      {
+        "name": "Gemelos sentado",
+        "rawName": "gemelos sentado",
+        "sets": [
+          {
+            "reps": 12,
+            "weight": 37.5
+          },
+          {
+            "reps": 12,
+            "weight": 37.5
+          },
+          {
+            "reps": 12,
+            "weight": 37.5
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Abdominales arrodillado",
+        "rawName": "abdominales arrodillado (autopete)",
+        "sets": [
+          {
+            "reps": 12,
+            "weight": 40
+          },
+          {
+            "reps": 12,
+            "weight": 50
+          },
+          {
+            "reps": 10,
+            "weight": 25
+          },
+          {
+            "reps": 10,
+            "weight": 25
+          }
+        ],
+        "note": "autopete · polea movil · polea fija, no flexionar cadera sino abs"
+      },
+      {
+        "name": "Abductores",
+        "rawName": "abductores",
+        "sets": [
+          {
+            "reps": 15,
+            "weight": 40
+          },
+          {
+            "reps": 15,
+            "weight": 40
+          },
+          {
+            "reps": 15,
+            "weight": 40
+          }
+        ],
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "edu-2025-01-06-t1-r80",
+    "date": "2025-01-06",
+    "time": "",
+    "gym": "",
+    "tag": "torso",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Tirón abierto",
+        "rawName": "tirón abierto",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 60
+          },
+          {
+            "reps": 10,
+            "weight": 60
+          },
+          {
+            "reps": 8.5,
+            "weight": 60
+          },
+          {
+            "reps": 6.5,
+            "weight": 60
+          },
+          {
+            "reps": 2,
+            "weight": 55
+          }
+        ],
+        "note": "straps · drop: 6,5+2 (60 y 55)"
+      },
+      {
+        "name": "Side lat",
+        "rawName": "side lat un brazo",
+        "sets": [
+          {
+            "reps": 12,
+            "weight": 10
+          },
+          {
+            "reps": 12,
+            "weight": 15
+          },
+          {
+            "reps": 12,
+            "weight": 15
+          }
+        ],
+        "note": "un brazo"
+      },
+      {
+        "name": "Press inclinado",
+        "rawName": "press inc",
+        "sets": [
+          {
+            "reps": 12,
+            "weight": 15
+          },
+          {
+            "reps": 7,
+            "weight": 15
+          },
+          {
+            "reps": 7,
+            "weight": 15
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Apertura",
+        "rawName": "apertura recto manc",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 7.5
+          },
+          {
+            "reps": 9.5,
+            "weight": 7.5
+          },
+          {
+            "reps": 10,
+            "weight": 7.5
+          }
+        ],
+        "note": "recto mancuerna"
+      },
+      {
+        "name": "Leg raise",
+        "rawName": "leg raise",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": null
+          },
+          {
+            "reps": 10,
+            "weight": null
+          },
+          {
+            "reps": 10,
+            "weight": null
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Remo en T",
+        "rawName": "remo en t",
+        "sets": [
+          {
+            "reps": 12,
+            "weight": 35
+          },
+          {
+            "reps": 10,
+            "weight": 40
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Antebrazo",
+        "rawName": "antebrazo una mano",
+        "sets": [
+          {
+            "reps": 12,
+            "weight": 10
+          },
+          {
+            "reps": 12,
+            "weight": 10
+          },
+          {
+            "reps": 12,
+            "weight": 10
+          }
+        ],
+        "note": "una mano · polea fija"
+      }
+    ]
+  },
+  {
+    "id": "edu-2025-01-07-t2-r80",
+    "date": "2025-01-07",
+    "time": "",
+    "gym": "",
+    "tag": "brazos",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Vuelos polea",
+        "rawName": "vuelos",
+        "sets": [
+          {
+            "reps": 9,
+            "weight": 10
+          },
+          {
+            "reps": 9,
+            "weight": 10
+          },
+          {
+            "reps": 7,
+            "weight": 10
+          }
+        ],
+        "note": "abajo del todo · 9,5->8-5 · 7->6,5"
+      },
+      {
+        "name": "Vuelos alto",
+        "rawName": "vuelos alto",
+        "sets": [
+          {
+            "reps": 11,
+            "weight": 10
+          },
+          {
+            "reps": 8.5,
+            "weight": 10
+          },
+          {
+            "reps": 7,
+            "weight": 10
+          }
+        ],
+        "note": "se ven 3 huecos"
+      },
+      {
+        "name": "Katana",
+        "rawName": "katana",
+        "sets": [
+          {
+            "reps": 11,
+            "weight": 10
+          },
+          {
+            "reps": 10,
+            "weight": 10
+          },
+          {
+            "reps": 8.5,
+            "weight": 10
+          }
+        ],
+        "note": "7->10"
+      },
+      {
+        "name": "JM press",
+        "rawName": "JM",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 2.5
+          },
+          {
+            "reps": 8,
+            "weight": 3.5
+          }
+        ],
+        "note": "barra wu"
+      },
+      {
+        "name": "Bayesian curl",
+        "rawName": "bicep polea",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 15
+          },
+          {
+            "reps": 10,
+            "weight": 15
+          }
+        ],
+        "note": "maquina rarasa, la proxima 3 series"
+      },
+      {
+        "name": "Martillo",
+        "rawName": "martillo",
+        "sets": [
+          {
+            "reps": 5,
+            "weight": 5
+          },
+          {
+            "reps": 8,
+            "weight": 7.5
+          },
+          {
+            "reps": 9,
+            "weight": 7.5
+          },
+          {
+            "reps": 7,
+            "weight": 7.5
+          }
+        ],
+        "note": "drop: 5+8 (5 y 7,5)"
+      }
+    ]
+  },
+  {
+    "id": "edu-2025-01-08-t3-r80",
+    "date": "2025-01-08",
+    "time": "",
+    "gym": "",
+    "tag": "piernas",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Sentadilla",
+        "rawName": "sentadilla",
+        "sets": [
+          {
+            "reps": 8,
+            "weight": 25
+          },
+          {
+            "reps": 8,
+            "weight": 25
+          },
+          {
+            "reps": 8,
+            "weight": 25
+          },
+          {
+            "reps": 8,
+            "weight": 25
+          }
+        ],
+        "note": "smith, bien profundas · no llegue tan abajo"
+      },
+      {
+        "name": "Silla de cuádriceps",
+        "rawName": "quad silla",
+        "sets": [
+          {
+            "reps": 12,
+            "weight": 35
+          },
+          {
+            "reps": 12,
+            "weight": 35
+          },
+          {
+            "reps": 12,
+            "weight": 35
+          }
+        ],
+        "note": "camsadaso"
+      },
+      {
+        "name": "Buenos días",
+        "rawName": "buenos dias",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 15
+          },
+          {
+            "reps": 10,
+            "weight": 20
+          },
+          {
+            "reps": 10,
+            "weight": 20
+          },
+          {
+            "reps": 10,
+            "weight": 20
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Gemelos",
+        "rawName": "gemelacos",
+        "sets": [
+          {
+            "reps": 12,
+            "weight": 40
+          },
+          {
+            "reps": 12,
+            "weight": 60
+          },
+          {
+            "reps": 12,
+            "weight": 60
+          },
+          {
+            "reps": 12,
+            "weight": 70
+          }
+        ],
+        "note": "paradinha"
+      },
+      {
+        "name": "DP",
+        "rawName": "dp",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 10
+          },
+          {
+            "reps": 10,
+            "weight": 10
+          },
+          {
+            "reps": 10,
+            "weight": 10
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Miaus",
+        "rawName": "miaus",
+        "sets": [
+          {
+            "reps": 12,
+            "weight": 20
+          },
+          {
+            "reps": 12,
+            "weight": 20
+          },
+          {
+            "reps": 12,
+            "weight": 20
+          }
+        ],
+        "note": "polea movil"
+      }
+    ]
+  },
+  {
+    "id": "edu-2025-01-09-t1-r104",
+    "date": "2025-01-09",
+    "time": "",
+    "gym": "",
+    "tag": "torso",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Tirón abierto",
+        "rawName": "tiron abierto",
+        "sets": [
+          {
+            "reps": 7,
+            "weight": 60
+          },
+          {
+            "reps": 7,
+            "weight": 60
+          },
+          {
+            "reps": 5,
+            "weight": 60
+          },
+          {
+            "reps": 2,
+            "weight": 55
+          },
+          {
+            "reps": 8,
+            "weight": 55
+          }
+        ],
+        "note": "starps · drop: 5+2 (60 y 55)"
+      },
+      {
+        "name": "Side lat",
+        "rawName": "side lat",
+        "sets": [
+          {
+            "reps": 12,
+            "weight": 15
+          },
+          {
+            "reps": 12,
+            "weight": 20
+          },
+          {
+            "reps": 12,
+            "weight": 20
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Press inclinado",
+        "rawName": "press inc",
+        "sets": [
+          {
+            "reps": 8,
+            "weight": 20
+          },
+          {
+            "reps": 5,
+            "weight": 20
+          },
+          {
+            "reps": 8,
+            "weight": 17.5
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Apertura",
+        "rawName": "apertura",
+        "sets": [
+          {
+            "reps": 9,
+            "weight": 7.5
+          },
+          {
+            "reps": 10,
+            "weight": 7.5
+          },
+          {
+            "reps": 9,
+            "weight": 7.5
+          }
+        ],
+        "note": "metal"
+      },
+      {
+        "name": "Remo en T",
+        "rawName": "remo en T",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 40
+          },
+          {
+            "reps": 10,
+            "weight": 40
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Leg raise",
+        "rawName": "leg raise",
+        "sets": [
+          {
+            "reps": 13,
+            "weight": null
+          },
+          {
+            "reps": 10,
+            "weight": null
+          },
+          {
+            "reps": 10,
+            "weight": null
+          }
+        ],
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "edu-2025-01-11-t2-r104",
+    "date": "2025-01-11",
+    "time": "",
+    "gym": "",
+    "tag": "brazos",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Vuelos alto",
+        "rawName": "vuelos alto",
+        "sets": [
+          {
+            "reps": 12,
+            "weight": 10
+          },
+          {
+            "reps": 12,
+            "weight": 10
+          },
+          {
+            "reps": 10,
+            "weight": 10
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Vuelos polea",
+        "rawName": "vuelo",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 10
+          },
+          {
+            "reps": 8.5,
+            "weight": 10
+          },
+          {
+            "reps": 7.5,
+            "weight": 10
+          }
+        ],
+        "note": "9,5 -> 7,5"
+      },
+      {
+        "name": "Katana",
+        "rawName": "katana",
+        "sets": [
+          {
+            "reps": 12,
+            "weight": 10
+          },
+          {
+            "reps": 12,
+            "weight": 10
+          },
+          {
+            "reps": 9.5,
+            "weight": 10
+          }
+        ],
+        "note": "7<-12"
+      },
+      {
+        "name": "JM press",
+        "rawName": "JM",
+        "sets": [
+          {
+            "reps": 7,
+            "weight": 4
+          },
+          {
+            "reps": 7,
+            "weight": 4
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Bayesian curl",
+        "rawName": "bicep polea",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 15
+          },
+          {
+            "reps": 10,
+            "weight": 15
+          },
+          {
+            "reps": 6,
+            "weight": 15
+          },
+          {
+            "reps": 2,
+            "weight": 10
+          }
+        ],
+        "note": "\"bayesian curl\" · drop: 6+2 (15 y 10)"
+      },
+      {
+        "name": "Martillo",
+        "rawName": "martillo",
+        "sets": [
+          {
+            "reps": 11,
+            "weight": 7.5
+          },
+          {
+            "reps": 9,
+            "weight": 7.5
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "DP",
+        "rawName": "dp",
+        "sets": [
+          {
+            "reps": 12,
+            "weight": 10
+          },
+          {
+            "reps": 12,
+            "weight": 10
+          },
+          {
+            "reps": 12,
+            "weight": 10
+          }
+        ],
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "edu-2025-01-13-t3-r104",
+    "date": "2025-01-13",
+    "time": "",
+    "gym": "",
+    "tag": "piernas",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Sentadilla",
+        "rawName": "sentadilla",
+        "sets": [
+          {
+            "reps": 8,
+            "weight": 30
+          },
+          {
+            "reps": 8,
+            "weight": 30
+          },
+          {
+            "reps": 8,
+            "weight": 30
+          },
+          {
+            "reps": 8,
+            "weight": 30
+          }
+        ],
+        "note": "smith"
+      },
+      {
+        "name": "Silla de cuádriceps",
+        "rawName": "quad",
+        "sets": [
+          {
+            "reps": 12,
+            "weight": 35
+          },
+          {
+            "reps": 12,
+            "weight": 80
+          },
+          {
+            "reps": 12,
+            "weight": 80
+          }
+        ],
+        "note": "friccionosa · la de al lado · una verga, liviana y el peso está al final"
+      },
+      {
+        "name": "Buenos días",
+        "rawName": "buenos dias",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 20
+          },
+          {
+            "reps": 10,
+            "weight": 20
+          },
+          {
+            "reps": 10,
+            "weight": 20
+          },
+          {
+            "reps": 10,
+            "weight": 20
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Gemelos",
+        "rawName": "gemelacos",
+        "sets": [
+          {
+            "reps": 12,
+            "weight": 70
+          },
+          {
+            "reps": 12,
+            "weight": 70
+          },
+          {
+            "reps": 8,
+            "weight": 70
+          },
+          {
+            "reps": 4,
+            "weight": 60
+          },
+          {
+            "reps": 12,
+            "weight": 70
+          }
+        ],
+        "note": "descalzo, explosivas · probé mucho rango de movimiento, incontrolable · drop: 8+4 (70 y 60) · mejor, agarré el palo del medio por los hombros"
+      },
+      {
+        "name": "Miaus",
+        "rawName": "miaus",
+        "sets": [
+          {
+            "reps": 12,
+            "weight": 20
+          },
+          {
+            "reps": 12,
+            "weight": 20
+          },
+          {
+            "reps": 12,
+            "weight": 20
+          }
+        ],
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "edu-2025-01-14-t1-r124",
+    "date": "2025-01-14",
+    "time": "",
+    "gym": "",
+    "tag": "torso",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Tirón abierto",
+        "rawName": "tiron abierto",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 60
+          },
+          {
+            "reps": 9.5,
+            "weight": 60
+          },
+          {
+            "reps": 7,
+            "weight": 60
+          },
+          {
+            "reps": 9,
+            "weight": 55
+          }
+        ],
+        "note": "strapinho"
+      },
+      {
+        "name": "Side lat",
+        "rawName": "side lat",
+        "sets": [
+          {
+            "reps": 12,
+            "weight": 20
+          },
+          {
+            "reps": 12,
+            "weight": 20
+          },
+          {
+            "reps": 12,
+            "weight": 20
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Abs",
+        "rawName": "abs",
+        "sets": [
+          {
+            "reps": 12,
+            "weight": null
+          },
+          {
+            "reps": 10,
+            "weight": null
+          },
+          {
+            "reps": 8,
+            "weight": null
+          }
+        ],
+        "note": "con sobaqueros"
+      },
+      {
+        "name": "Press inclinado",
+        "rawName": "press inc",
+        "sets": [
+          {
+            "reps": 4,
+            "weight": 25
+          },
+          {
+            "reps": 4,
+            "weight": 20
+          },
+          {
+            "reps": 7,
+            "weight": 20
+          },
+          {
+            "reps": 6.5,
+            "weight": 20
+          }
+        ],
+        "note": "drop: 4+4 (25 y 20)"
+      },
+      {
+        "name": "Apertura",
+        "rawName": "apertura",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 7.5
+          },
+          {
+            "reps": 10,
+            "weight": 7.5
+          },
+          {
+            "reps": 10,
+            "weight": 7.5
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Remo en T",
+        "rawName": "remo en T",
+        "sets": [
+          {
+            "reps": 12,
+            "weight": 40
+          },
+          {
+            "reps": 8,
+            "weight": 45
+          }
+        ],
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "edu-2025-01-15-t2-r126",
+    "date": "2025-01-15",
+    "time": "",
+    "gym": "",
+    "tag": "brazos",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Vuelos alto",
+        "rawName": "vuelos alto",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 12.5
+          },
+          {
+            "reps": 10,
+            "weight": 12.5
+          },
+          {
+            "reps": 8,
+            "weight": 12.5
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Vuelos polea",
+        "rawName": "vuelos",
+        "sets": [
+          {
+            "reps": 8,
+            "weight": 12.5
+          },
+          {
+            "reps": 8,
+            "weight": 12.5
+          },
+          {
+            "reps": 10,
+            "weight": 12.5
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Katana",
+        "rawName": "katana",
+        "sets": [
+          {
+            "reps": 6,
+            "weight": 15
+          },
+          {
+            "reps": 5,
+            "weight": 15
+          },
+          {
+            "reps": 4,
+            "weight": 15
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "JM press",
+        "rawName": "JM",
+        "sets": [
+          {
+            "reps": 7,
+            "weight": 5
+          },
+          {
+            "reps": 6,
+            "weight": 5
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Bayesian curl",
+        "rawName": "bicep polea",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": null
+          },
+          {
+            "reps": 9,
+            "weight": null
+          },
+          {
+            "reps": 11,
+            "weight": null
+          }
+        ],
+        "note": "1 hueco mas alto"
+      },
+      {
+        "name": "Martillo",
+        "rawName": "mattillo",
+        "sets": [
+          {
+            "reps": 6,
+            "weight": 7.5
+          },
+          {
+            "reps": 5,
+            "weight": 7.5
+          }
+        ],
+        "note": "no descanse una chota"
+      }
+    ]
+  },
+  {
+    "id": "edu-2025-01-17-t1-r144",
+    "date": "2025-01-17",
+    "time": "",
+    "gym": "",
+    "tag": "torso",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Tirón abierto",
+        "rawName": "tirón abierto",
+        "sets": [
+          {
+            "reps": 8,
+            "weight": 60
+          },
+          {
+            "reps": 8,
+            "weight": 60
+          },
+          {
+            "reps": 6,
+            "weight": 60
+          },
+          {
+            "reps": 6.5,
+            "weight": 55
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Side lat",
+        "rawName": "sife lat",
+        "sets": [
+          {
+            "reps": 12,
+            "weight": 20
+          },
+          {
+            "reps": 12,
+            "weight": 25
+          },
+          {
+            "reps": 12,
+            "weight": 20
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Press inclinado",
+        "rawName": "press inc",
+        "sets": [
+          {
+            "reps": 3,
+            "weight": 25
+          },
+          {
+            "reps": 4,
+            "weight": 20
+          },
+          {
+            "reps": 5,
+            "weight": 20
+          },
+          {
+            "reps": 6,
+            "weight": 20
+          }
+        ],
+        "note": "drop: 3+4 (25 y 20)"
+      },
+      {
+        "name": "Apertura",
+        "rawName": "apertura",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 7.5
+          },
+          {
+            "reps": 10,
+            "weight": 7.5
+          },
+          {
+            "reps": 9,
+            "weight": 7.5
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Remo en T",
+        "rawName": "remo en T",
+        "sets": [
+          {
+            "reps": 9,
+            "weight": 50
+          },
+          {
+            "reps": 8,
+            "weight": 50
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Leg raise",
+        "rawName": "leg raise",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": null
+          },
+          {
+            "reps": 7,
+            "weight": null
+          },
+          {
+            "reps": 7.5,
+            "weight": null
+          }
+        ],
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "edu-2025-02-04-t1-r168",
+    "date": "2025-02-04",
+    "time": "",
+    "gym": "",
+    "tag": "torso",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Tirón abierto",
+        "rawName": "Tirón abierto",
+        "sets": [
+          {
+            "reps": 12,
+            "weight": 55
+          },
+          {
+            "reps": 10,
+            "weight": 60
+          },
+          {
+            "reps": 10,
+            "weight": 60
+          },
+          {
+            "reps": 8,
+            "weight": 60
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Press plano",
+        "rawName": "press plano",
+        "sets": [
+          {
+            "reps": 6,
+            "weight": 12
+          },
+          {
+            "reps": 5,
+            "weight": 12
+          },
+          {
+            "reps": 5,
+            "weight": 10
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Side lat",
+        "rawName": "side lat",
+        "sets": [
+          {
+            "reps": 12,
+            "weight": 20
+          },
+          {
+            "reps": 12,
+            "weight": 20
+          },
+          {
+            "reps": 12,
+            "weight": 20
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Remo en T",
+        "rawName": "remo en T",
+        "sets": [
+          {
+            "reps": 6,
+            "weight": 50
+          },
+          {
+            "reps": 7,
+            "weight": 45
+          }
+        ],
+        "note": "pesadasa"
+      }
+    ]
+  },
+  {
+    "id": "edu-2025-02-05-t2-r168",
+    "date": "2025-02-05",
+    "time": "",
+    "gym": "",
+    "tag": "brazos",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Vuelos alto",
+        "rawName": "vuelo alto",
+        "sets": [
+          {
+            "reps": 8,
+            "weight": 13
+          },
+          {
+            "reps": 8,
+            "weight": 13
+          },
+          {
+            "reps": 8,
+            "weight": 13
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Vuelos polea",
+        "rawName": "vuelos",
+        "sets": [
+          {
+            "reps": 6,
+            "weight": 13
+          },
+          {
+            "reps": 6,
+            "weight": 12.5
+          },
+          {
+            "reps": 8.5,
+            "weight": 10
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Katana",
+        "rawName": "katana",
+        "sets": [
+          {
+            "reps": 8,
+            "weight": 12.5
+          },
+          {
+            "reps": 6.5,
+            "weight": 12.5
+          },
+          {
+            "reps": 6,
+            "weight": 12.5
+          }
+        ],
+        "note": "6<-7"
+      },
+      {
+        "name": "JM press",
+        "rawName": "JM",
+        "sets": [
+          {
+            "reps": 6,
+            "weight": 5
+          },
+          {
+            "reps": 5,
+            "weight": 5
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Bayesian curl",
+        "rawName": "biceps polea",
+        "sets": [
+          {
+            "reps": 11,
+            "weight": 15
+          },
+          {
+            "reps": 8,
+            "weight": 15
+          },
+          {
+            "reps": 8,
+            "weight": 15
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Martillo",
+        "rawName": "mattillo",
+        "sets": [
+          {
+            "reps": 7,
+            "weight": 7.5
+          },
+          {
+            "reps": 6.5,
+            "weight": 7.5
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "DP",
+        "rawName": "dp",
+        "sets": [
+          {
+            "reps": 7,
+            "weight": 12.5
+          },
+          {
+            "reps": 6,
+            "weight": 12.5
+          },
+          {
+            "reps": null,
+            "weight": 12.5
+          }
+        ],
+        "note": "??"
+      }
+    ]
+  },
+  {
+    "id": "edu-2025-02-07-t3-r168",
+    "date": "2025-02-07",
+    "time": "",
+    "gym": "",
+    "tag": "piernas",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Sentadilla pendular",
+        "rawName": "sentadilla pendular",
+        "sets": [
+          {
+            "reps": 4,
+            "weight": 40
+          },
+          {
+            "reps": 5,
+            "weight": 40
+          },
+          {
+            "reps": 3,
+            "weight": 40
+          },
+          {
+            "reps": 6,
+            "weight": 35
+          }
+        ],
+        "note": "total"
+      },
+      {
+        "name": "Silla de cuádriceps",
+        "rawName": "quad",
+        "sets": [
+          {
+            "reps": 12,
+            "weight": 35
+          },
+          {
+            "reps": 12,
+            "weight": 40
+          },
+          {
+            "reps": 9,
+            "weight": 45
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Silla de isquios",
+        "rawName": "izquio sentado",
+        "sets": [
+          {
+            "reps": 12,
+            "weight": 65
+          },
+          {
+            "reps": 7,
+            "weight": 45
+          },
+          {
+            "reps": 12,
+            "weight": 40
+          },
+          {
+            "reps": 9,
+            "weight": 45
+          }
+        ],
+        "note": "sentado · una pierna · despawneó 45"
+      },
+      {
+        "name": "Gemelos",
+        "rawName": "gemelos",
+        "sets": [
+          {
+            "reps": 7,
+            "weight": 80
+          },
+          {
+            "reps": 8,
+            "weight": 100
+          },
+          {
+            "reps": 7,
+            "weight": 120
+          },
+          {
+            "reps": 9,
+            "weight": 100
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Miaus",
+        "rawName": "miaus",
+        "sets": [
+          {
+            "reps": 12,
+            "weight": 25
+          },
+          {
+            "reps": 12,
+            "weight": 25
+          },
+          {
+            "reps": 12,
+            "weight": 25
+          }
+        ],
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "edu-2025-02-10-t1-r188",
+    "date": "2025-02-10",
+    "time": "",
+    "gym": "",
+    "tag": "torso",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Tirón abierto",
+        "rawName": "tirón abierto",
+        "sets": [
+          {
+            "reps": 11,
+            "weight": 60
+          },
+          {
+            "reps": 5,
+            "weight": 65
+          },
+          {
+            "reps": 6.5,
+            "weight": 65
+          },
+          {
+            "reps": 7,
+            "weight": 65
+          }
+        ],
+        "note": "maquina good"
+      },
+      {
+        "name": "Side lat",
+        "rawName": "side lat",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 20
+          },
+          {
+            "reps": 10,
+            "weight": 25
+          },
+          {
+            "reps": 8,
+            "weight": 25
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Press inclinado",
+        "rawName": "press inc",
+        "sets": [
+          {
+            "reps": 7.5,
+            "weight": 20
+          },
+          {
+            "reps": 3,
+            "weight": 25
+          },
+          {
+            "reps": 5,
+            "weight": 22.5
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Apertura",
+        "rawName": "apertura",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 7.5
+          },
+          {
+            "reps": 10,
+            "weight": 7.5
+          },
+          {
+            "reps": 10,
+            "weight": 7.5
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Abs",
+        "rawName": "abs",
+        "sets": [
+          {
+            "reps": 8,
+            "weight": null
+          },
+          {
+            "reps": 6,
+            "weight": null
+          },
+          {
+            "reps": 7,
+            "weight": null
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Remo en T",
+        "rawName": "remo en T",
+        "sets": [
+          {
+            "reps": 7,
+            "weight": 50
+          },
+          {
+            "reps": 6,
+            "weight": 50
+          }
+        ],
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "edu-2025-02-11-t2-r188",
+    "date": "2025-02-11",
+    "time": "",
+    "gym": "",
+    "tag": "brazos",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Vuelos alto",
+        "rawName": "vuelos alto",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 12.5
+          },
+          {
+            "reps": 8,
+            "weight": 12.5
+          },
+          {
+            "reps": 7,
+            "weight": 12.5
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Vuelos polea",
+        "rawName": "vuelos",
+        "sets": [
+          {
+            "reps": 8,
+            "weight": 12.5
+          },
+          {
+            "reps": 6,
+            "weight": 12.5
+          },
+          {
+            "reps": 7,
+            "weight": 12.5
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Katana",
+        "rawName": "katana",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 12.5
+          },
+          {
+            "reps": 6.5,
+            "weight": 15
+          },
+          {
+            "reps": 6,
+            "weight": 15
+          }
+        ],
+        "note": "6<-7"
+      },
+      {
+        "name": "JM press",
+        "rawName": "JM",
+        "sets": [
+          {
+            "reps": 5,
+            "weight": 6
+          },
+          {
+            "reps": 4,
+            "weight": 6
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Bayesian curl",
+        "rawName": "bucep polea",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 15
+          },
+          {
+            "reps": 9,
+            "weight": 15
+          },
+          {
+            "reps": 9,
+            "weight": 15
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Martillo",
+        "rawName": "martillo",
+        "sets": [
+          {
+            "reps": 7,
+            "weight": null
+          },
+          {
+            "reps": 6,
+            "weight": null
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "DP",
+        "rawName": "dp",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 12.5
+          },
+          {
+            "reps": 6,
+            "weight": 15
+          },
+          {
+            "reps": 5,
+            "weight": 15
+          }
+        ],
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "edu-2025-02-12-t3-r188",
+    "date": "2025-02-12",
+    "time": "",
+    "gym": "",
+    "tag": "piernas",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Sentadilla pendular",
+        "rawName": "pendular",
+        "sets": [
+          {
+            "reps": 5,
+            "weight": 40
+          },
+          {
+            "reps": 4.5,
+            "weight": 40
+          },
+          {
+            "reps": 3,
+            "weight": 40
+          },
+          {
+            "reps": 2,
+            "weight": 35
+          }
+        ],
+        "note": "drop: 3+2 (40 y 35)"
+      },
+      {
+        "name": "Silla de cuádriceps",
+        "rawName": "quad",
+        "sets": [
+          {
+            "reps": 11,
+            "weight": 45
+          },
+          {
+            "reps": 11,
+            "weight": 45
+          },
+          {
+            "reps": 11,
+            "weight": 45
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Silla de isquios",
+        "rawName": "izquio",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 45
+          },
+          {
+            "reps": 9,
+            "weight": 45
+          },
+          {
+            "reps": 9,
+            "weight": 45
+          }
+        ],
+        "note": "una pierna"
+      },
+      {
+        "name": "Gemelos",
+        "rawName": "gemelos",
+        "sets": [
+          {
+            "reps": 8,
+            "weight": 100
+          },
+          {
+            "reps": 8,
+            "weight": 100
+          },
+          {
+            "reps": 9,
+            "weight": 100
+          },
+          {
+            "reps": 8,
+            "weight": 100
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Abductores",
+        "rawName": "abductores",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 90
+          },
+          {
+            "reps": 10,
+            "weight": 90
+          }
+        ],
+        "note": "abriendo, la izquierda al anteúltimo hueco, y la derecha al último · izquierda mucho mas duro y atrás"
+      },
+      {
+        "name": "Antebrazo",
+        "rawName": "antebrazo",
+        "sets": [
+          {
+            "reps": 12,
+            "weight": 25
+          },
+          {
+            "reps": 9.5,
+            "weight": 25
+          },
+          {
+            "reps": 12,
+            "weight": 25
+          }
+        ],
+        "note": "10->9"
+      }
+    ]
+  },
+  {
+    "id": "edu-2025-02-14-t1-r210",
+    "date": "2025-02-14",
+    "time": "",
+    "gym": "",
+    "tag": "torso",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Tirón abierto",
+        "rawName": "tiron abierto",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 65
+          },
+          {
+            "reps": 8,
+            "weight": 70
+          },
+          {
+            "reps": 6,
+            "weight": 70
+          },
+          {
+            "reps": 6,
+            "weight": 70
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Side lat",
+        "rawName": "side lat",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 25
+          },
+          {
+            "reps": 8,
+            "weight": 25
+          },
+          {
+            "reps": 9,
+            "weight": 25
+          }
+        ],
+        "note": "8 o 10"
+      },
+      {
+        "name": "Press inclinado mancuerna",
+        "rawName": "press inc mancuerna",
+        "sets": [
+          {
+            "reps": 8,
+            "weight": 15
+          },
+          {
+            "reps": 6.5,
+            "weight": 15
+          },
+          {
+            "reps": 6,
+            "weight": 15
+          }
+        ],
+        "note": "6 o 7"
+      },
+      {
+        "name": "Apertura máquina inclinado",
+        "rawName": "apertura inc maquina",
+        "sets": [
+          {
+            "reps": 8,
+            "weight": 20
+          },
+          {
+            "reps": 6.5,
+            "weight": 20
+          },
+          {
+            "reps": 4,
+            "weight": 20
+          }
+        ],
+        "note": "cada lado, rara"
+      },
+      {
+        "name": "Remo en T",
+        "rawName": "remo T",
+        "sets": [
+          {
+            "reps": 6,
+            "weight": 50
+          },
+          {
+            "reps": 5.5,
+            "weight": 50
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Abs",
+        "rawName": "abs",
+        "sets": [
+          {
+            "reps": 7,
+            "weight": null
+          },
+          {
+            "reps": 6,
+            "weight": null
+          }
+        ],
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "edu-2025-02-17-t2-r210",
+    "date": "2025-02-17",
+    "time": "",
+    "gym": "",
+    "tag": "brazos",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Vuelos alto",
+        "rawName": "vuelos alto",
+        "sets": [
+          {
+            "reps": 8,
+            "weight": 12.5
+          },
+          {
+            "reps": 6,
+            "weight": 12.5
+          },
+          {
+            "reps": 4,
+            "weight": 12.5
+          }
+        ],
+        "note": "re friccionosa"
+      },
+      {
+        "name": "Vuelos polea",
+        "rawName": "vuelos",
+        "sets": [
+          {
+            "reps": 10.5,
+            "weight": 10
+          },
+          {
+            "reps": 6.5,
+            "weight": 12.5
+          },
+          {
+            "reps": 7,
+            "weight": 12.5
+          }
+        ],
+        "note": "cambié de maquina"
+      },
+      {
+        "name": "Katana",
+        "rawName": "katana",
+        "sets": [
+          {
+            "reps": 6,
+            "weight": 12.5
+          },
+          {
+            "reps": 7,
+            "weight": 12.5
+          },
+          {
+            "reps": 5,
+            "weight": 12.5
+          }
+        ],
+        "note": "maquina de la soga · 5,5 <- 7 · 6,5 -> 7"
+      },
+      {
+        "name": "JM press",
+        "rawName": "JM",
+        "sets": [
+          {
+            "reps": 4,
+            "weight": 6
+          },
+          {
+            "reps": 4,
+            "weight": 6
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Bayesian curl",
+        "rawName": "bicep polea",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 15
+          },
+          {
+            "reps": 9,
+            "weight": 15
+          },
+          {
+            "reps": 9,
+            "weight": 15
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Martillo",
+        "rawName": "martillo",
+        "sets": [
+          {
+            "reps": 6,
+            "weight": 7.5
+          },
+          {
+            "reps": 10,
+            "weight": 7.5
+          }
+        ],
+        "note": "poco descanso"
+      }
+    ]
+  },
+  {
+    "id": "edu-2025-02-18-t3-r210",
+    "date": "2025-02-18",
+    "time": "",
+    "gym": "",
+    "tag": "piernas",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Sentadilla pendular",
+        "rawName": "pendular",
+        "sets": [
+          {
+            "reps": 5,
+            "weight": 23
+          },
+          {
+            "reps": 5,
+            "weight": 40
+          },
+          {
+            "reps": 3,
+            "weight": 40
+          },
+          {
+            "reps": 5,
+            "weight": 40
+          }
+        ],
+        "note": "en la otra · 5 - eps"
+      },
+      {
+        "name": "Silla de cuádriceps",
+        "rawName": "quad",
+        "sets": [
+          {
+            "reps": 12,
+            "weight": 50
+          },
+          {
+            "reps": 12,
+            "weight": 50
+          },
+          {
+            "reps": 12,
+            "weight": 50
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Silla de isquios",
+        "rawName": "izquio",
+        "sets": [
+          {
+            "reps": 8,
+            "weight": 50
+          },
+          {
+            "reps": 9,
+            "weight": 50
+          },
+          {
+            "reps": 8,
+            "weight": 50
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Gemelos",
+        "rawName": "gemelacos",
+        "sets": [
+          {
+            "reps": 12,
+            "weight": 100
+          },
+          {
+            "reps": 12,
+            "weight": 100
+          },
+          {
+            "reps": 12,
+            "weight": 100
+          },
+          {
+            "reps": 12,
+            "weight": 100
+          }
+        ],
+        "note": "4 normal, 4 out, 4 in · 4 in, 4 out, 4 normal + partial"
+      },
+      {
+        "name": "Antebrazo",
+        "rawName": "antebrazo",
+        "sets": [
+          {
+            "reps": 9,
+            "weight": 30
+          },
+          {
+            "reps": 12,
+            "weight": 32.5
+          },
+          {
+            "reps": 7,
+            "weight": 35
+          }
+        ],
+        "note": "8/10"
+      }
+    ]
+  },
+  {
+    "id": "edu-2025-02-19-t1-r230",
+    "date": "2025-02-19",
+    "time": "",
+    "gym": "",
+    "tag": "torso",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Tirón abierto",
+        "rawName": "tiron abierto",
+        "sets": [
+          {
+            "reps": 10.5,
+            "weight": 70
+          },
+          {
+            "reps": 7.5,
+            "weight": 70
+          },
+          {
+            "reps": 6,
+            "weight": 70
+          },
+          {
+            "reps": 5,
+            "weight": 70
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Side lat",
+        "rawName": "side lat",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 25
+          },
+          {
+            "reps": 9.5,
+            "weight": 30
+          },
+          {
+            "reps": 12,
+            "weight": 30
+          }
+        ],
+        "note": "12 - eps"
+      },
+      {
+        "name": "Press inclinado",
+        "rawName": "press inc",
+        "sets": [
+          {
+            "reps": 5,
+            "weight": 25
+          },
+          {
+            "reps": 4,
+            "weight": 25
+          },
+          {
+            "reps": 8,
+            "weight": 22.5
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Apertura",
+        "rawName": "apertura",
+        "sets": [
+          {
+            "reps": 7,
+            "weight": 10
+          },
+          {
+            "reps": 5,
+            "weight": 10
+          },
+          {
+            "reps": 4,
+            "weight": 10
+          }
+        ],
+        "note": "metal"
+      },
+      {
+        "name": "Remo en T",
+        "rawName": "remo en T",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 45
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Abs",
+        "rawName": "abs",
+        "sets": [
+          {
+            "reps": 9,
+            "weight": null
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Remo en T",
+        "rawName": "remo en T",
+        "sets": [
+          {
+            "reps": 6,
+            "weight": 50
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Abs",
+        "rawName": "abs",
+        "sets": [
+          {
+            "reps": 7,
+            "weight": null
+          }
+        ],
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "edu-2025-02-20-t2-r230",
+    "date": "2025-02-20",
+    "time": "",
+    "gym": "",
+    "tag": "brazos",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Vuelos alto",
+        "rawName": "vuelos alto",
+        "sets": [
+          {
+            "reps": 12,
+            "weight": 12.5
+          },
+          {
+            "reps": 7,
+            "weight": 15
+          },
+          {
+            "reps": 7,
+            "weight": 15
+          }
+        ],
+        "note": "8 -> 6"
+      },
+      {
+        "name": "Vuelos polea",
+        "rawName": "vuelos",
+        "sets": [
+          {
+            "reps": 5,
+            "weight": 15
+          },
+          {
+            "reps": 10,
+            "weight": 12.5
+          },
+          {
+            "reps": 8,
+            "weight": 12.5
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Katana",
+        "rawName": "katana",
+        "sets": [
+          {
+            "reps": 8,
+            "weight": 15
+          },
+          {
+            "reps": 6.5,
+            "weight": 15
+          },
+          {
+            "reps": 6,
+            "weight": 15
+          }
+        ],
+        "note": "6 -> 7"
+      },
+      {
+        "name": "JM press",
+        "rawName": "JM",
+        "sets": [
+          {
+            "reps": 5,
+            "weight": 6
+          },
+          {
+            "reps": 4,
+            "weight": 6
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Bayesian curl",
+        "rawName": "biceps polea",
+        "sets": [
+          {
+            "reps": 9,
+            "weight": 20
+          },
+          {
+            "reps": 8,
+            "weight": 20
+          },
+          {
+            "reps": 7,
+            "weight": 20
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Martillo",
+        "rawName": "martillo",
+        "sets": [
+          {
+            "reps": 5,
+            "weight": 10
+          },
+          {
+            "reps": 7,
+            "weight": 10
+          }
+        ],
+        "note": "metal · goma"
+      },
+      {
+        "name": "DP",
+        "rawName": "dp",
+        "sets": [
+          {
+            "reps": 6.5,
+            "weight": 15
+          },
+          {
+            "reps": 6,
+            "weight": 15
+          }
+        ],
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "edu-2025-02-21-t3-r230",
+    "date": "2025-02-21",
+    "time": "",
+    "gym": "",
+    "tag": "piernas",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Sentadilla pendular",
+        "rawName": "pendular",
+        "sets": [
+          {
+            "reps": 7.5,
+            "weight": 40
+          },
+          {
+            "reps": 6,
+            "weight": 40
+          },
+          {
+            "reps": 6,
+            "weight": 40
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Silla de cuádriceps",
+        "rawName": "quad",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 55
+          },
+          {
+            "reps": 10,
+            "weight": 55
+          },
+          {
+            "reps": 10,
+            "weight": 55
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Silla de isquios",
+        "rawName": "izquio",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 50
+          },
+          {
+            "reps": 8,
+            "weight": 55
+          },
+          {
+            "reps": 5.5,
+            "weight": 55
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Gemelos",
+        "rawName": "gemelos",
+        "sets": [
+          {
+            "reps": 12,
+            "weight": 120
+          },
+          {
+            "reps": 12,
+            "weight": 120
+          },
+          {
+            "reps": 12,
+            "weight": 120
+          }
+        ],
+        "note": "in out normal parciales"
+      },
+      {
+        "name": "Miaus",
+        "rawName": "miaus",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 35
+          },
+          {
+            "reps": 7,
+            "weight": 35
+          }
+        ],
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "edu-2025-02-24-t1-r251",
+    "date": "2025-02-24",
+    "time": "",
+    "gym": "",
+    "tag": "torso",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Tirón abierto",
+        "rawName": "tiron abierto",
+        "sets": [
+          {
+            "reps": 9,
+            "weight": 75
+          },
+          {
+            "reps": 6.5,
+            "weight": 75
+          },
+          {
+            "reps": 6,
+            "weight": 75
+          },
+          {
+            "reps": 5,
+            "weight": 75
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Side lat",
+        "rawName": "side lat",
+        "sets": [
+          {
+            "reps": 12,
+            "weight": 30
+          },
+          {
+            "reps": 12,
+            "weight": 30
+          },
+          {
+            "reps": 11,
+            "weight": 30
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Press inclinado",
+        "rawName": "press inc",
+        "sets": [
+          {
+            "reps": 6.5,
+            "weight": 25
+          },
+          {
+            "reps": 5,
+            "weight": 25
+          },
+          {
+            "reps": 4,
+            "weight": 25
+          }
+        ],
+        "note": "6/7"
+      },
+      {
+        "name": "Apertura",
+        "rawName": "opening",
+        "sets": [
+          {
+            "reps": 7,
+            "weight": 10
+          },
+          {
+            "reps": 6,
+            "weight": 10
+          },
+          {
+            "reps": 5,
+            "weight": 10
+          }
+        ],
+        "note": "goma"
+      },
+      {
+        "name": "Remo en T",
+        "rawName": "remo en T",
+        "sets": [
+          {
+            "reps": 9,
+            "weight": null
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Abs",
+        "rawName": "abs",
+        "sets": [
+          {
+            "reps": 5,
+            "weight": null
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Remo en T",
+        "rawName": "T",
+        "sets": [
+          {
+            "reps": 6,
+            "weight": null
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Abs",
+        "rawName": "abs",
+        "sets": [
+          {
+            "reps": 6,
+            "weight": null
+          }
+        ],
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "edu-2025-02-25-t2-r251",
+    "date": "2025-02-25",
+    "time": "",
+    "gym": "",
+    "tag": "brazos",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Vuelos alto",
+        "rawName": "vuelos alto",
+        "sets": [
+          {
+            "reps": 7,
+            "weight": 15
+          },
+          {
+            "reps": 5,
+            "weight": 15
+          },
+          {
+            "reps": 8,
+            "weight": 12.5
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Rear delt",
+        "rawName": "rear delt",
+        "sets": [
+          {
+            "reps": 6,
+            "weight": 15
+          },
+          {
+            "reps": 7,
+            "weight": 15
+          },
+          {
+            "reps": 5,
+            "weight": 15
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Katana",
+        "rawName": "katana",
+        "sets": [
+          {
+            "reps": 8,
+            "weight": null
+          },
+          {
+            "reps": 7,
+            "weight": null
+          },
+          {
+            "reps": 6,
+            "weight": null
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "JM press",
+        "rawName": "JM",
+        "sets": [
+          {
+            "reps": 4,
+            "weight": 6.5
+          },
+          {
+            "reps": 9,
+            "weight": 5
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Bayesian curl",
+        "rawName": "bicel polea",
+        "sets": [
+          {
+            "reps": 9,
+            "weight": 20
+          },
+          {
+            "reps": 8,
+            "weight": 20
+          },
+          {
+            "reps": 8,
+            "weight": 20
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Martillo inclinado",
+        "rawName": "martillo inclinado",
+        "sets": [
+          {
+            "reps": 6,
+            "weight": 10
+          },
+          {
+            "reps": 5,
+            "weight": 10
+          }
+        ],
+        "note": "goma"
+      },
+      {
+        "name": "Vuelos polea",
+        "rawName": "vuelos",
+        "sets": [
+          {
+            "reps": 8,
+            "weight": 12.5
+          },
+          {
+            "reps": 6.5,
+            "weight": 12.5
+          },
+          {
+            "reps": 6,
+            "weight": 12.5
+          }
+        ],
+        "note": "6 -> 7"
+      }
+    ]
+  },
+  {
+    "id": "edu-2025-02-26-t3-r251",
+    "date": "2025-02-26",
+    "time": "",
+    "gym": "",
+    "tag": "piernas",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Sentadilla pendular",
+        "rawName": "pendular",
+        "sets": [
+          {
+            "reps": 6,
+            "weight": 40
+          },
+          {
+            "reps": 5,
+            "weight": 40
+          },
+          {
+            "reps": 4,
+            "weight": 40
+          },
+          {
+            "reps": 9,
+            "weight": 35
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Silla de cuádriceps",
+        "rawName": "quad",
+        "sets": [
+          {
+            "reps": 11,
+            "weight": 55
+          },
+          {
+            "reps": 10,
+            "weight": 55
+          },
+          {
+            "reps": 11,
+            "weight": 55
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Silla de isquios",
+        "rawName": "izquio",
+        "sets": [
+          {
+            "reps": 9.5,
+            "weight": 55
+          },
+          {
+            "reps": 7.5,
+            "weight": 55
+          },
+          {
+            "reps": 7,
+            "weight": 55
+          }
+        ],
+        "note": "6,5 -> 8,5"
+      },
+      {
+        "name": "Gemelos",
+        "rawName": "gemelacos",
+        "sets": [
+          {
+            "reps": 12,
+            "weight": 120
+          },
+          {
+            "reps": 12,
+            "weight": 120
+          }
+        ],
+        "note": "partials"
+      },
+      {
+        "name": "Antebrazo",
+        "rawName": "antebraxo",
+        "sets": [
+          {
+            "reps": 12,
+            "weight": 30
+          },
+          {
+            "reps": 8,
+            "weight": 35
+          },
+          {
+            "reps": 6,
+            "weight": 35
+          }
+        ],
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "edu-2025-02-27-t1-r272",
+    "date": "2025-02-27",
+    "time": "",
+    "gym": "",
+    "tag": "torso",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Tirón abierto",
+        "rawName": "tiron abierto",
+        "sets": [
+          {
+            "reps": 12,
+            "weight": 70
+          },
+          {
+            "reps": 7,
+            "weight": 75
+          },
+          {
+            "reps": 5.5,
+            "weight": 75
+          },
+          {
+            "reps": 6,
+            "weight": 75
+          }
+        ],
+        "note": "me olvide el peso"
+      },
+      {
+        "name": "Side lat",
+        "rawName": "side lat",
+        "sets": [
+          {
+            "reps": 12,
+            "weight": 30
+          },
+          {
+            "reps": 10,
+            "weight": 30
+          },
+          {
+            "reps": 9,
+            "weight": 30
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Press inclinado",
+        "rawName": "press inc",
+        "sets": [
+          {
+            "reps": 5,
+            "weight": 25
+          },
+          {
+            "reps": 5,
+            "weight": 25
+          },
+          {
+            "reps": 4,
+            "weight": 25
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Apertura",
+        "rawName": "apertura",
+        "sets": [
+          {
+            "reps": 7,
+            "weight": 10
+          },
+          {
+            "reps": 6,
+            "weight": 10
+          },
+          {
+            "reps": 5,
+            "weight": 10
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Abs",
+        "rawName": "abs",
+        "sets": [
+          {
+            "reps": 7,
+            "weight": null
+          },
+          {
+            "reps": 6,
+            "weight": null
+          },
+          {
+            "reps": 7,
+            "weight": null
+          }
+        ],
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "edu-2025-03-17-t1-r292",
+    "date": "2025-03-17",
+    "time": "",
+    "gym": "",
+    "tag": "torso",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Fondos",
+        "rawName": "fondos",
+        "sets": [
+          {
+            "reps": 12,
+            "weight": null
+          },
+          {
+            "reps": 8.5,
+            "weight": null
+          },
+          {
+            "reps": 6,
+            "weight": null
+          },
+          {
+            "reps": 5,
+            "weight": null
+          }
+        ],
+        "note": "bastante profundos"
+      },
+      {
+        "name": "Tirón abierto",
+        "rawName": "tiron abierto",
+        "sets": [
+          {
+            "reps": 8.5,
+            "weight": 70
+          },
+          {
+            "reps": 7,
+            "weight": 70
+          },
+          {
+            "reps": 8,
+            "weight": 70
+          },
+          {
+            "reps": 5,
+            "weight": 70
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Press inclinado",
+        "rawName": "press inc",
+        "sets": [
+          {
+            "reps": 7,
+            "weight": 20
+          },
+          {
+            "reps": 6.5,
+            "weight": 20
+          },
+          {
+            "reps": 4.5,
+            "weight": 20
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Side row",
+        "rawName": "side row",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 25
+          },
+          {
+            "reps": 10,
+            "weight": 25
+          },
+          {
+            "reps": 10,
+            "weight": 25
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Leg raise",
+        "rawName": "leg raise",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": null
+          },
+          {
+            "reps": 7,
+            "weight": null
+          },
+          {
+            "reps": 6,
+            "weight": null
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Remo en T",
+        "rawName": "remo T",
+        "sets": [
+          {
+            "reps": 9,
+            "weight": 45
+          },
+          {
+            "reps": 9,
+            "weight": 45
+          }
+        ],
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "edu-2025-03-18-t2-r292",
+    "date": "2025-03-18",
+    "time": "",
+    "gym": "",
+    "tag": "brazos",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Vuelos alto",
+        "rawName": "vuelos alto",
+        "sets": [
+          {
+            "reps": 9,
+            "weight": 12.5
+          },
+          {
+            "reps": 8,
+            "weight": 12.5
+          },
+          {
+            "reps": 6,
+            "weight": 12.5
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "DP",
+        "rawName": "dp",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 12.5
+          },
+          {
+            "reps": 8,
+            "weight": 12.5
+          },
+          {
+            "reps": 9,
+            "weight": 12.5
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Katana",
+        "rawName": "katana",
+        "sets": [
+          {
+            "reps": 6,
+            "weight": 15
+          },
+          {
+            "reps": 5,
+            "weight": 15
+          },
+          {
+            "reps": 4,
+            "weight": 15
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Bayesian curl",
+        "rawName": "bayesian curl",
+        "sets": [
+          {
+            "reps": 11,
+            "weight": 15
+          },
+          {
+            "reps": 10,
+            "weight": 15
+          },
+          {
+            "reps": 10,
+            "weight": 15
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Vuelos polea",
+        "rawName": "vuelos",
+        "sets": [
+          {
+            "reps": 6,
+            "weight": 12.5
+          },
+          {
+            "reps": 5,
+            "weight": 12.5
+          },
+          {
+            "reps": 4.5,
+            "weight": 12.5
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "JM press",
+        "rawName": "JM",
+        "sets": [
+          {
+            "reps": 7.5,
+            "weight": 5
+          },
+          {
+            "reps": 7,
+            "weight": 5
+          }
+        ],
+        "note": "7/8"
+      },
+      {
+        "name": "Martillo",
+        "rawName": "matyillo",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 10
+          },
+          {
+            "reps": 7.5,
+            "weight": 10
+          }
+        ],
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "edu-2025-03-20-t3-r292",
+    "date": "2025-03-20",
+    "time": "",
+    "gym": "",
+    "tag": "piernas",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Sentadilla pendular",
+        "rawName": "pendular",
+        "sets": [
+          {
+            "reps": 9,
+            "weight": 40
+          },
+          {
+            "reps": 7,
+            "weight": 40
+          },
+          {
+            "reps": 6,
+            "weight": 40
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Silla de cuádriceps",
+        "rawName": "quad",
+        "sets": [
+          {
+            "reps": 11.5,
+            "weight": 55
+          },
+          {
+            "reps": 11,
+            "weight": 55
+          },
+          {
+            "reps": 10,
+            "weight": 55
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Patada lateral",
+        "rawName": "patada lateral",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 20
+          },
+          {
+            "reps": 10,
+            "weight": 20
+          },
+          {
+            "reps": 8,
+            "weight": 20
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Gemelos",
+        "rawName": "gemeloides",
+        "sets": [
+          {
+            "reps": 11,
+            "weight": 150
+          },
+          {
+            "reps": 12,
+            "weight": 150
+          },
+          {
+            "reps": 13,
+            "weight": 150
+          }
+        ],
+        "note": "in out normal · 4+4+3... · 4+4+4... · 5+4+4..."
+      },
+      {
+        "name": "Antebrazo",
+        "rawName": "brazoante",
+        "sets": [
+          {
+            "reps": 5,
+            "weight": 35
+          },
+          {
+            "reps": 4.5,
+            "weight": 35
+          },
+          {
+            "reps": 7.5,
+            "weight": 30
+          }
+        ],
+        "note": "muñeca · 5->4 · 8->7"
+      }
+    ]
+  },
+  {
+    "id": "edu-2025-03-31-t1-r313",
+    "date": "2025-03-31",
+    "time": "",
+    "gym": "",
+    "tag": "torso",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Fondos",
+        "rawName": "fondos",
+        "sets": [
+          {
+            "reps": 4,
+            "weight": 6
+          },
+          {
+            "reps": 3,
+            "weight": 5.5
+          },
+          {
+            "reps": 3,
+            "weight": 5.5
+          },
+          {
+            "reps": 3,
+            "weight": 5.5
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Tirón abierto",
+        "rawName": "tiron abierto",
+        "sets": [
+          {
+            "reps": 11,
+            "weight": 70
+          },
+          {
+            "reps": 5.5,
+            "weight": 75
+          },
+          {
+            "reps": 6,
+            "weight": 75
+          },
+          {
+            "reps": 6,
+            "weight": 75
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Side lat",
+        "rawName": "side lat",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 25
+          },
+          {
+            "reps": 7,
+            "weight": 30
+          },
+          {
+            "reps": 7,
+            "weight": 30
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Press inclinado",
+        "rawName": "press inc",
+        "sets": [
+          {
+            "reps": 7,
+            "weight": 20
+          },
+          {
+            "reps": 4.5,
+            "weight": 22.5
+          },
+          {
+            "reps": 3,
+            "weight": 22.5
+          }
+        ],
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "edu-2025-04-05-t2-r313",
+    "date": "2025-04-05",
+    "time": "",
+    "gym": "",
+    "tag": "brazos",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Vuelos alto",
+        "rawName": "vuelos alto",
+        "sets": [
+          {
+            "reps": 8,
+            "weight": 15
+          },
+          {
+            "reps": 7.5,
+            "weight": 15
+          },
+          {
+            "reps": 6,
+            "weight": 15
+          }
+        ],
+        "note": "8 -> 7 · 7 -> 5"
+      },
+      {
+        "name": "DP",
+        "rawName": "dp",
+        "sets": [
+          {
+            "reps": 5.5,
+            "weight": null
+          },
+          {
+            "reps": 7,
+            "weight": null
+          },
+          {
+            "reps": 6,
+            "weight": null
+          }
+        ],
+        "note": "5->6"
+      },
+      {
+        "name": "Katana",
+        "rawName": "katana",
+        "sets": [
+          {
+            "reps": 7,
+            "weight": null
+          },
+          {
+            "reps": 5,
+            "weight": null
+          },
+          {
+            "reps": 4.5,
+            "weight": null
+          }
+        ],
+        "note": "4 <- 5"
+      },
+      {
+        "name": "Bayesian curl",
+        "rawName": "bayesian",
+        "sets": [
+          {
+            "reps": 11,
+            "weight": 15
+          },
+          {
+            "reps": 10.5,
+            "weight": 15
+          },
+          {
+            "reps": 7,
+            "weight": 20
+          }
+        ],
+        "note": "11 -> 10"
+      },
+      {
+        "name": "Vuelos polea",
+        "rawName": "vuelos",
+        "sets": [
+          {
+            "reps": 5,
+            "weight": 15
+          },
+          {
+            "reps": 4,
+            "weight": 15
+          },
+          {
+            "reps": 3,
+            "weight": 15
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "JM press",
+        "rawName": "JM",
+        "sets": [
+          {
+            "reps": 12,
+            "weight": 5
+          },
+          {
+            "reps": 6,
+            "weight": 6.5
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Martillo",
+        "rawName": "mattillo",
+        "sets": [
+          {
+            "reps": 7,
+            "weight": 10
+          },
+          {
+            "reps": 5,
+            "weight": 10
+          }
+        ],
+        "note": "metal"
+      }
+    ]
+  },
+  {
+    "id": "edu-2025-04-08-t1-r335",
+    "date": "2025-04-08",
+    "time": "",
+    "gym": "",
+    "tag": "torso",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Fondos",
+        "rawName": "fondos",
+        "sets": [
+          {
+            "reps": 6,
+            "weight": 5.5
+          },
+          {
+            "reps": 4,
+            "weight": 5.5
+          },
+          {
+            "reps": 3,
+            "weight": 5.5
+          },
+          {
+            "reps": 3,
+            "weight": 5.5
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Tirón abierto",
+        "rawName": "tiron abierto",
+        "sets": [
+          {
+            "reps": 8.5,
+            "weight": 75
+          },
+          {
+            "reps": 8,
+            "weight": 75
+          },
+          {
+            "reps": 5,
+            "weight": 75
+          },
+          {
+            "reps": 6,
+            "weight": 75
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Press inclinado",
+        "rawName": "press inc",
+        "sets": [
+          {
+            "reps": 5,
+            "weight": 22.5
+          },
+          {
+            "reps": 4,
+            "weight": 22.5
+          },
+          {
+            "reps": 3,
+            "weight": 22.5
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Side lat",
+        "rawName": "side lat",
+        "sets": [
+          {
+            "reps": 6,
+            "weight": 30
+          },
+          {
+            "reps": 4.5,
+            "weight": 35
+          },
+          {
+            "reps": 6,
+            "weight": 35
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Leg raise",
+        "rawName": "leg raise",
+        "sets": [
+          {
+            "reps": 8,
+            "weight": null
+          },
+          {
+            "reps": 6,
+            "weight": null
+          },
+          {
+            "reps": 6,
+            "weight": null
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Remo en T",
+        "rawName": "remo en T",
+        "sets": [
+          {
+            "reps": 9,
+            "weight": 47.5
+          },
+          {
+            "reps": 5.5,
+            "weight": 52.5
+          }
+        ],
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "edu-2025-04-12-t2-r335",
+    "date": "2025-04-12",
+    "time": "",
+    "gym": "",
+    "tag": "brazos",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Vuelos alto",
+        "rawName": "vuelos alto",
+        "sets": [
+          {
+            "reps": 8,
+            "weight": 15
+          },
+          {
+            "reps": 8,
+            "weight": 15
+          },
+          {
+            "reps": 4,
+            "weight": 18
+          }
+        ],
+        "note": "5 -> 3,5"
+      },
+      {
+        "name": "Rear delt",
+        "rawName": "rear delt",
+        "sets": [
+          {
+            "reps": 6.5,
+            "weight": 15
+          },
+          {
+            "reps": 6,
+            "weight": 15
+          },
+          {
+            "reps": 7.5,
+            "weight": 15
+          }
+        ],
+        "note": "8 <- 7"
+      },
+      {
+        "name": "Katana",
+        "rawName": "katana",
+        "sets": [
+          {
+            "reps": 2.5,
+            "weight": 20
+          },
+          {
+            "reps": 1,
+            "weight": 15
+          },
+          {
+            "reps": 7.5,
+            "weight": 15
+          },
+          {
+            "reps": 8,
+            "weight": 15
+          }
+        ],
+        "note": "2+1 <- 3 (20-15 <- 20) · 7 <- 8"
+      },
+      {
+        "name": "Curl",
+        "rawName": "curl",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 20
+          },
+          {
+            "reps": 6.5,
+            "weight": 20
+          },
+          {
+            "reps": 6,
+            "weight": 20
+          }
+        ],
+        "note": "6/7"
+      },
+      {
+        "name": "Vuelos polea",
+        "rawName": "vuelos",
+        "sets": [
+          {
+            "reps": 5,
+            "weight": null
+          },
+          {
+            "reps": 6,
+            "weight": null
+          },
+          {
+            "reps": 3,
+            "weight": null
+          }
+        ],
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "edu-2025-04-14-t1-r357",
+    "date": "2025-04-14",
+    "time": "",
+    "gym": "",
+    "tag": "torso",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Fondos",
+        "rawName": "fondos",
+        "sets": [
+          {
+            "reps": 5,
+            "weight": 6
+          },
+          {
+            "reps": 5,
+            "weight": 6
+          },
+          {
+            "reps": 4,
+            "weight": 6
+          },
+          {
+            "reps": 2.5,
+            "weight": 6
+          }
+        ],
+        "note": "poco descanso"
+      },
+      {
+        "name": "Tirón abierto",
+        "rawName": "tiron abierto",
+        "sets": [
+          {
+            "reps": 7,
+            "weight": 80
+          },
+          {
+            "reps": 5,
+            "weight": 80
+          },
+          {
+            "reps": 5,
+            "weight": 80
+          },
+          {
+            "reps": 5,
+            "weight": 80
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Press inclinado",
+        "rawName": "press inc",
+        "sets": [
+          {
+            "reps": 6.5,
+            "weight": 22.5
+          },
+          {
+            "reps": 4,
+            "weight": 22.5
+          },
+          {
+            "reps": 3,
+            "weight": 22.5
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Side lat",
+        "rawName": "side lat",
+        "sets": [
+          {
+            "reps": 6,
+            "weight": 35
+          },
+          {
+            "reps": 6,
+            "weight": 35
+          },
+          {
+            "reps": 6,
+            "weight": 35
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Leg raise",
+        "rawName": "leg raise",
+        "sets": [
+          {
+            "reps": 7,
+            "weight": null
+          },
+          {
+            "reps": 6,
+            "weight": null
+          },
+          {
+            "reps": 6,
+            "weight": null
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Remo en T",
+        "rawName": "remo en T",
+        "sets": [
+          {
+            "reps": 5,
+            "weight": 55
+          },
+          {
+            "reps": 5,
+            "weight": 55
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Miaus",
+        "rawName": "miaus",
+        "sets": [
+          {
+            "reps": 5,
+            "weight": 30
+          },
+          {
+            "reps": 7,
+            "weight": 30
+          },
+          {
+            "reps": 6.5,
+            "weight": 30
+          }
+        ],
+        "note": "8 -> 5"
+      }
+    ]
+  },
+  {
+    "id": "edu-2025-05-20-t1-r385",
+    "date": "2025-05-20",
+    "time": "",
+    "gym": "",
+    "tag": "torso",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Fondos",
+        "rawName": "fondos",
+        "sets": [
+          {
+            "reps": 4,
+            "weight": 5
+          },
+          {
+            "reps": 2,
+            "weight": 5
+          },
+          {
+            "reps": 1,
+            "weight": 0.0
+          },
+          {
+            "reps": 4,
+            "weight": 0.0
+          }
+        ],
+        "note": "drop: 2+1 (5 y nada)"
+      },
+      {
+        "name": "Tirón abierto",
+        "rawName": "tiron abierto",
+        "sets": [
+          {
+            "reps": 6,
+            "weight": 75
+          },
+          {
+            "reps": 5.5,
+            "weight": 75
+          },
+          {
+            "reps": 5,
+            "weight": 75
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Vuelos alto",
+        "rawName": "vuelos alto",
+        "sets": [
+          {
+            "reps": 4,
+            "weight": 15
+          },
+          {
+            "reps": 5,
+            "weight": 15
+          },
+          {
+            "reps": 4,
+            "weight": 15
+          }
+        ],
+        "note": "5 -> 4,5"
+      },
+      {
+        "name": "Katana",
+        "rawName": "katana",
+        "sets": [
+          {
+            "reps": 5,
+            "weight": 15
+          },
+          {
+            "reps": 5,
+            "weight": 15
+          },
+          {
+            "reps": 3.5,
+            "weight": 15
+          }
+        ],
+        "note": "4 <- 3"
+      }
+    ]
+  },
+  {
+    "id": "edu-2025-07-22-t1-r400",
+    "date": "2025-07-22",
+    "time": "",
+    "gym": "",
+    "tag": "brazos",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Vuelos alto",
+        "rawName": "vuelos alto",
+        "sets": [
+          {
+            "reps": 8,
+            "weight": 12.5
+          },
+          {
+            "reps": 8,
+            "weight": 12.5
+          },
+          {
+            "reps": 6,
+            "weight": 12.5
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Press plano",
+        "rawName": "press plano",
+        "sets": [
+          {
+            "reps": 2,
+            "weight": 17.5
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Katana",
+        "rawName": "katana",
+        "sets": [
+          {
+            "reps": 7,
+            "weight": 12.5
+          },
+          {
+            "reps": 3,
+            "weight": 15
+          },
+          {
+            "reps": 4,
+            "weight": 12.5
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Bícep",
+        "rawName": "biceps",
+        "sets": [
+          {
+            "reps": 6,
+            "weight": 20
+          },
+          {
+            "reps": 6,
+            "weight": 20
+          },
+          {
+            "reps": 5,
+            "weight": 20
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "DP",
+        "rawName": "dp",
+        "sets": [
+          {
+            "reps": 6,
+            "weight": 12.5
+          },
+          {
+            "reps": 6,
+            "weight": 12.5
+          },
+          {
+            "reps": 6,
+            "weight": 12.5
+          }
+        ],
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "edu-2025-07-28-t2-r400",
+    "date": "2025-07-28",
+    "time": "",
+    "gym": "",
+    "tag": "piernas",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Sentadilla pendular",
+        "rawName": "pendular",
+        "sets": [
+          {
+            "reps": 3.5,
+            "weight": 40
+          },
+          {
+            "reps": 4,
+            "weight": 40
+          },
+          {
+            "reps": 3.5,
+            "weight": 40
+          }
+        ],
+        "note": "discos de 11.2 (44.8)"
+      },
+      {
+        "name": "Fondos",
+        "rawName": "fondos",
+        "sets": [
+          {
+            "reps": 6,
+            "weight": 0.0
+          },
+          {
+            "reps": 4,
+            "weight": 0.0
+          },
+          {
+            "reps": 3.5,
+            "weight": 0.0
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Silla de cuádriceps",
+        "rawName": "quad",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 50
+          },
+          {
+            "reps": 7,
+            "weight": 55
+          },
+          {
+            "reps": 6,
+            "weight": 55
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Apertura",
+        "rawName": "apertura",
+        "sets": [
+          {
+            "reps": 7,
+            "weight": 7.5
+          },
+          {
+            "reps": 7,
+            "weight": 7.5
+          },
+          {
+            "reps": 4,
+            "weight": 7.5
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Vuelos laterales mancuerna",
+        "rawName": "vuelos laterales manc",
+        "sets": [
+          {
+            "reps": 7,
+            "weight": 5
+          },
+          {
+            "reps": 8,
+            "weight": 5
+          },
+          {
+            "reps": 6,
+            "weight": 5
+          }
+        ],
+        "note": "metal (disco de 3) · y partials"
+      }
+    ]
+  },
+  {
+    "id": "edu-2026-04-06-t1-r420",
+    "date": "2026-04-06",
+    "time": "",
+    "gym": "",
+    "tag": "torso",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Tirón alto",
+        "rawName": "tiron alto",
+        "sets": [
+          {
+            "reps": 6,
+            "weight": 70
+          },
+          {
+            "reps": 4,
+            "weight": 70
+          },
+          {
+            "reps": 4,
+            "weight": 70
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Vuelos polea",
+        "rawName": "vuelos polea",
+        "sets": [
+          {
+            "reps": 6,
+            "weight": 15
+          },
+          {
+            "reps": 3,
+            "weight": 15
+          },
+          {
+            "reps": 6,
+            "weight": 12.5
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Vuelos alto",
+        "rawName": "vuelos alto",
+        "sets": [
+          {
+            "reps": 4,
+            "weight": 12.5
+          },
+          {
+            "reps": 3.5,
+            "weight": 12.5
+          },
+          {
+            "reps": 4,
+            "weight": 12.5
+          }
+        ],
+        "note": "3/4"
+      },
+      {
+        "name": "Remo en T",
+        "rawName": "remo en T",
+        "sets": [
+          {
+            "reps": 7,
+            "weight": 50
+          },
+          {
+            "reps": 4,
+            "weight": 50
+          },
+          {
+            "reps": 4,
+            "weight": 50
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Bayesian curl",
+        "rawName": "biceps polea",
+        "sets": [
+          {
+            "reps": 2,
+            "weight": 15
+          },
+          {
+            "reps": 2,
+            "weight": 10
+          },
+          {
+            "reps": 4.5,
+            "weight": 10
+          },
+          {
+            "reps": 4,
+            "weight": 10
+          }
+        ],
+        "note": "drop: 2 -> 2 (15 -> 10) · 4/5"
+      },
+      {
+        "name": "Martillo",
+        "rawName": "martillo",
+        "sets": [
+          {
+            "reps": 4,
+            "weight": 7
+          },
+          {
+            "reps": 3,
+            "weight": 7
+          }
+        ],
+        "note": "manc de metal"
+      }
+    ]
+  },
+  {
+    "id": "edu-2026-04-09-t2-r420",
+    "date": "2026-04-09",
+    "time": "",
+    "gym": "",
+    "tag": "brazos",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Fondos",
+        "rawName": "fondos",
+        "sets": [
+          {
+            "reps": 6,
+            "weight": null
+          },
+          {
+            "reps": 4,
+            "weight": null
+          },
+          {
+            "reps": 3,
+            "weight": null
+          }
+        ],
+        "note": "sin peso · mas un par negativas"
+      },
+      {
+        "name": "DP",
+        "rawName": "dp",
+        "sets": [
+          {
+            "reps": 9,
+            "weight": 10
+          },
+          {
+            "reps": 3,
+            "weight": 15
+          },
+          {
+            "reps": 3,
+            "weight": 13
+          },
+          {
+            "reps": 4.5,
+            "weight": 13
+          }
+        ],
+        "note": "drop: 3+3 (15 + 13) · 4/5"
+      },
+      {
+        "name": "Apertura",
+        "rawName": "apertura",
+        "sets": [
+          {
+            "reps": 9,
+            "weight": 7.5
+          },
+          {
+            "reps": 4,
+            "weight": 7.5
+          },
+          {
+            "reps": 3,
+            "weight": 7.5
+          }
+        ],
+        "note": "de goma"
+      },
+      {
+        "name": "Katana",
+        "rawName": "katana",
+        "sets": [
+          {
+            "reps": 2.5,
+            "weight": 15
+          },
+          {
+            "reps": 1,
+            "weight": 13
+          },
+          {
+            "reps": 2.5,
+            "weight": 13
+          },
+          {
+            "reps": 2,
+            "weight": 13
+          },
+          {
+            "reps": 1,
+            "weight": 10
+          }
+        ],
+        "note": "(2 -> 3) + 1 (15 + 13) · 2 -> 3 · drop: 2 + 1 (13 + 10)"
+      },
+      {
+        "name": "JM press",
+        "rawName": "JM",
+        "sets": [
+          {
+            "reps": 3,
+            "weight": 5
+          },
+          {
+            "reps": 1,
+            "weight": 5
+          },
+          {
+            "reps": 4,
+            "weight": 2.5
+          }
+        ],
+        "note": "de cada · drop: 1+4 (5 + 2.5)"
+      },
+      {
+        "name": "Abs barra",
+        "rawName": "abs barra",
+        "sets": [
+          {
+            "reps": 7,
+            "weight": null
+          },
+          {
+            "reps": 4,
+            "weight": null
+          },
+          {
+            "reps": 7,
+            "weight": null
+          }
+        ],
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "edu-2026-04-15-t1-r440",
+    "date": "2026-04-15",
+    "time": "",
+    "gym": "",
+    "tag": "torso",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Tirón alto",
+        "rawName": "tiron alto",
+        "sets": [
+          {
+            "reps": 5,
+            "weight": 70
+          },
+          {
+            "reps": 2,
+            "weight": 70
+          },
+          {
+            "reps": 2,
+            "weight": 60
+          },
+          {
+            "reps": 3.5,
+            "weight": 65
+          },
+          {
+            "reps": 4,
+            "weight": 55
+          }
+        ],
+        "note": "nueva maq · drop: 2+2 (70 + 60) · vieja maq · 3/4 · de onda"
+      },
+      {
+        "name": "Vuelos polea",
+        "rawName": "vuelos polea",
+        "sets": [
+          {
+            "reps": 5,
+            "weight": 15
+          },
+          {
+            "reps": 4,
+            "weight": 15
+          },
+          {
+            "reps": 3,
+            "weight": 15
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Vuelos alto",
+        "rawName": "vuelos alto",
+        "sets": [
+          {
+            "reps": 3,
+            "weight": null
+          },
+          {
+            "reps": 3,
+            "weight": null
+          },
+          {
+            "reps": 3,
+            "weight": null
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Bayesian curl",
+        "rawName": "biceps polea",
+        "sets": [
+          {
+            "reps": 6,
+            "weight": 15
+          },
+          {
+            "reps": 3,
+            "weight": 15
+          },
+          {
+            "reps": 3,
+            "weight": 12.5
+          },
+          {
+            "reps": 4,
+            "weight": 12.5
+          }
+        ],
+        "note": "drop: 3+3 (15+12.5)"
+      },
+      {
+        "name": "Martillo",
+        "rawName": "martillo",
+        "sets": [
+          {
+            "reps": 5,
+            "weight": 7
+          },
+          {
+            "reps": 5,
+            "weight": 7
+          }
+        ],
+        "note": "manc de metal, 3+3+barra"
+      },
+      {
+        "name": "Remo en T",
+        "rawName": "remo en T",
+        "sets": [
+          {
+            "reps": 5,
+            "weight": 50
+          }
+        ],
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "edu-2026-04-16-t2-r440",
+    "date": "2026-04-16",
+    "time": "",
+    "gym": "",
+    "tag": "brazos",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Fondos",
+        "rawName": "fondos",
+        "sets": [
+          {
+            "reps": 2,
+            "weight": null
+          },
+          {
+            "reps": 3,
+            "weight": null
+          },
+          {
+            "reps": 3,
+            "weight": null
+          },
+          {
+            "reps": 2,
+            "weight": null
+          }
+        ],
+        "note": "2 de entrada en calor · 2 + 3"
+      },
+      {
+        "name": "DP",
+        "rawName": "dp",
+        "sets": [
+          {
+            "reps": 5,
+            "weight": 15
+          },
+          {
+            "reps": 4,
+            "weight": 15
+          },
+          {
+            "reps": 4,
+            "weight": 15
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Katana",
+        "rawName": "katana",
+        "sets": [
+          {
+            "reps": 2,
+            "weight": 15
+          },
+          {
+            "reps": 3.5,
+            "weight": 10
+          },
+          {
+            "reps": 4.5,
+            "weight": 10
+          },
+          {
+            "reps": 3.5,
+            "weight": 10
+          }
+        ],
+        "note": "5 <- (2+2) (10 <- (15+10)) · 4/5"
+      },
+      {
+        "name": "Apertura",
+        "rawName": "apertura",
+        "sets": [
+          {
+            "reps": 5.5,
+            "weight": 7.5
+          },
+          {
+            "reps": 3,
+            "weight": 7.5
+          },
+          {
+            "reps": 3,
+            "weight": 7.5
+          }
+        ],
+        "note": "hexagonales"
+      },
+      {
+        "name": "JM press",
+        "rawName": "JM",
+        "sets": [
+          {
+            "reps": 5,
+            "weight": 2.5
+          },
+          {
+            "reps": 3,
+            "weight": 2.5
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Abs barra",
+        "rawName": "abs barra",
+        "sets": [
+          {
+            "reps": 7,
+            "weight": null
+          },
+          {
+            "reps": 7,
+            "weight": null
+          },
+          {
+            "reps": 5,
+            "weight": null
+          }
+        ],
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "edu-2026-06-22-t1-r462",
+    "date": "2026-06-22",
+    "time": "",
+    "gym": "",
+    "tag": "torso",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Tirón alto",
+        "rawName": "tirón alto",
+        "sets": [
+          {
+            "reps": 9,
+            "weight": 65
+          },
+          {
+            "reps": 6,
+            "weight": 65
+          },
+          {
+            "reps": 4,
+            "weight": 65
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Fondos",
+        "rawName": "fondos",
+        "sets": [
+          {
+            "reps": 3,
+            "weight": null
+          },
+          {
+            "reps": 2,
+            "weight": null
+          },
+          {
+            "reps": 2,
+            "weight": null
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Side lat",
+        "rawName": "side lat",
+        "sets": [
+          {
+            "reps": 4,
+            "weight": 25
+          },
+          {
+            "reps": 5,
+            "weight": 25
+          },
+          {
+            "reps": 4,
+            "weight": 25
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Apertura",
+        "rawName": "apertura",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 6
+          },
+          {
+            "reps": 6,
+            "weight": 6
+          },
+          {
+            "reps": 5,
+            "weight": 6
+          }
+        ],
+        "note": "manc de metal"
+      },
+      {
+        "name": "Remo en T",
+        "rawName": "remo en T",
+        "sets": [
+          {
+            "reps": 7,
+            "weight": 40
+          },
+          {
+            "reps": 4,
+            "weight": 40
+          },
+          {
+            "reps": 3,
+            "weight": 40
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Leg raise",
+        "rawName": "leg raise",
+        "sets": [
+          {
+            "reps": 6,
+            "weight": null
+          },
+          {
+            "reps": 5,
+            "weight": null
+          },
+          {
+            "reps": 4,
+            "weight": null
+          }
+        ],
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "edu-2026-06-24-t2-r462",
+    "date": "2026-06-24",
+    "time": "",
+    "gym": "",
+    "tag": "brazos",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Vuelos polea",
+        "rawName": "vuelos polea",
+        "sets": [
+          {
+            "reps": 3,
+            "weight": 15
+          },
+          {
+            "reps": 3,
+            "weight": 15
+          },
+          {
+            "reps": 1,
+            "weight": 15
+          },
+          {
+            "reps": 2,
+            "weight": 12.5
+          }
+        ],
+        "note": "drop: 1+2 (15 + 12,5)"
+      },
+      {
+        "name": "Vuelos alto",
+        "rawName": "vuelos alto",
+        "sets": [
+          {
+            "reps": 4,
+            "weight": 12.5
+          },
+          {
+            "reps": 3.5,
+            "weight": 12.5
+          },
+          {
+            "reps": 3,
+            "weight": 12.5
+          }
+        ],
+        "note": "4 -> 3"
+      },
+      {
+        "name": "Katana",
+        "rawName": "katana",
+        "sets": [
+          {
+            "reps": 6,
+            "weight": null
+          },
+          {
+            "reps": 6,
+            "weight": null
+          },
+          {
+            "reps": 4,
+            "weight": null
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "JM press",
+        "rawName": "JM",
+        "sets": [
+          {
+            "reps": 5,
+            "weight": 2.5
+          },
+          {
+            "reps": 4,
+            "weight": 2.5
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Bayesian curl",
+        "rawName": "bayesian curl",
+        "sets": [
+          {
+            "reps": 6,
+            "weight": 15
+          },
+          {
+            "reps": 5,
+            "weight": 15
+          },
+          {
+            "reps": 3,
+            "weight": 15
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "DP",
+        "rawName": "DP",
+        "sets": [
+          {
+            "reps": 4,
+            "weight": 15
+          },
+          {
+            "reps": 2,
+            "weight": 15
+          },
+          {
+            "reps": 2,
+            "weight": 12.5
+          },
+          {
+            "reps": 3,
+            "weight": 12.5
+          }
+        ],
+        "note": "drop: 2 + 2 (15 + 12,5)"
+      }
+    ]
+  },
+  {
+    "id": "edu-2026-06-29-t1-r482",
+    "date": "2026-06-29",
+    "time": "",
+    "gym": "",
+    "tag": "torso",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Tirón alto",
+        "rawName": "tiron alto",
+        "sets": [
+          {
+            "reps": 8,
+            "weight": 65
+          },
+          {
+            "reps": 3,
+            "weight": 65
+          },
+          {
+            "reps": 3,
+            "weight": 65
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Fondos",
+        "rawName": "fondos",
+        "sets": [
+          {
+            "reps": 4,
+            "weight": null
+          },
+          {
+            "reps": 3,
+            "weight": null
+          },
+          {
+            "reps": 2,
+            "weight": null
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Side lat",
+        "rawName": "side lat",
+        "sets": [
+          {
+            "reps": 6,
+            "weight": 25
+          },
+          {
+            "reps": 5,
+            "weight": 25
+          },
+          {
+            "reps": 4,
+            "weight": 25
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Apertura",
+        "rawName": "apertura",
+        "sets": [
+          {
+            "reps": 7,
+            "weight": 7.5
+          },
+          {
+            "reps": 2,
+            "weight": 11
+          },
+          {
+            "reps": 2,
+            "weight": 7.5
+          },
+          {
+            "reps": 4,
+            "weight": 7.5
+          }
+        ],
+        "note": "hexa · metal + hexa · drop: 2+2 (11 + 7,5)"
+      },
+      {
+        "name": "Remo en T",
+        "rawName": "remo en T",
+        "sets": [
+          {
+            "reps": 8,
+            "weight": 40
+          },
+          {
+            "reps": 4,
+            "weight": 45
+          },
+          {
+            "reps": 4.5,
+            "weight": 45
+          }
+        ],
+        "note": "4/5"
+      },
+      {
+        "name": "Leg raise",
+        "rawName": "leg raise",
+        "sets": [
+          {
+            "reps": 6,
+            "weight": null
+          },
+          {
+            "reps": 4,
+            "weight": null
+          },
+          {
+            "reps": 4,
+            "weight": null
+          }
+        ],
+        "note": "con los cosos"
+      }
+    ]
+  },
+  {
+    "id": "edu-2026-07-01-t2-r482",
+    "date": "2026-07-01",
+    "time": "",
+    "gym": "",
+    "tag": "brazos",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Vuelos polea",
+        "rawName": "vuelos polea",
+        "sets": [
+          {
+            "reps": 4,
+            "weight": 15
+          },
+          {
+            "reps": 3,
+            "weight": 15
+          },
+          {
+            "reps": 2,
+            "weight": 15
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Vuelos alto",
+        "rawName": "vuelos alto",
+        "sets": [
+          {
+            "reps": 3,
+            "weight": 12.5
+          },
+          {
+            "reps": 3,
+            "weight": 12.5
+          },
+          {
+            "reps": 4,
+            "weight": 12.5
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Katana",
+        "rawName": "katana",
+        "sets": [
+          {
+            "reps": 6,
+            "weight": 12.5
+          },
+          {
+            "reps": 6,
+            "weight": 12.5
+          },
+          {
+            "reps": 3,
+            "weight": 15
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "JM press",
+        "rawName": "JM",
+        "sets": [
+          {
+            "reps": 3,
+            "weight": 5
+          },
+          {
+            "reps": 3,
+            "weight": 5
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Bayesian curl",
+        "rawName": "bayesian vurl",
+        "sets": [
+          {
+            "reps": 4,
+            "weight": 20
+          },
+          {
+            "reps": 3,
+            "weight": 20
+          },
+          {
+            "reps": 2,
+            "weight": 20
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "DP",
+        "rawName": "DP",
+        "sets": [
+          {
+            "reps": 4,
+            "weight": 15
+          },
+          {
+            "reps": 2.5,
+            "weight": 15
+          },
+          {
+            "reps": 2,
+            "weight": 15
+          }
+        ],
+        "note": "2/3 · me estaban apurando"
+      }
+    ]
+  },
+  {
+    "id": "edu-2026-07-07-t1-r503",
+    "date": "2026-07-07",
+    "time": "",
+    "gym": "",
+    "tag": "torso",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Tirón alto",
+        "rawName": "tiron alto",
+        "sets": [
+          {
+            "reps": 6,
+            "weight": 65
+          },
+          {
+            "reps": 5,
+            "weight": 65
+          },
+          {
+            "reps": 4,
+            "weight": 65
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Fondos",
+        "rawName": "fondos",
+        "sets": [
+          {
+            "reps": 3,
+            "weight": null
+          },
+          {
+            "reps": 3,
+            "weight": null
+          },
+          {
+            "reps": 2.5,
+            "weight": null
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Side lat",
+        "rawName": "side lat",
+        "sets": [
+          {
+            "reps": 6,
+            "weight": 25
+          },
+          {
+            "reps": 6,
+            "weight": 25
+          },
+          {
+            "reps": 4,
+            "weight": 30
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Apertura",
+        "rawName": "apertura",
+        "sets": [
+          {
+            "reps": 4,
+            "weight": 10
+          },
+          {
+            "reps": 4,
+            "weight": 10
+          },
+          {
+            "reps": 3,
+            "weight": 10
+          }
+        ],
+        "note": "hex"
+      },
+      {
+        "name": "Remo en T",
+        "rawName": "remo en T",
+        "sets": [
+          {
+            "reps": 6,
+            "weight": 45
+          },
+          {
+            "reps": 5,
+            "weight": 45
+          },
+          {
+            "reps": 4,
+            "weight": 45
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Leg raise",
+        "rawName": "leg raise",
+        "sets": [
+          {
+            "reps": 5,
+            "weight": null
+          },
+          {
+            "reps": 4.5,
+            "weight": null
+          },
+          {
+            "reps": 4,
+            "weight": null
+          }
+        ],
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "edu-2026-07-10-t2-r503",
+    "date": "2026-07-10",
+    "time": "",
+    "gym": "",
+    "tag": "brazos",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Vuelos polea",
+        "rawName": "vuelos polea",
+        "sets": [
+          {
+            "reps": 5,
+            "weight": 15
+          },
+          {
+            "reps": 5,
+            "weight": 15
+          },
+          {
+            "reps": 4,
+            "weight": 15
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Vuelos alto",
+        "rawName": "vuelos alto",
+        "sets": [
+          {
+            "reps": 2,
+            "weight": 15
+          },
+          {
+            "reps": 5,
+            "weight": 12.5
+          },
+          {
+            "reps": 4,
+            "weight": 12.5
+          },
+          {
+            "reps": 3.5,
+            "weight": 12.5
+          }
+        ],
+        "note": "3 -> 4"
+      },
+      {
+        "name": "Katana",
+        "rawName": "katana",
+        "sets": [
+          {
+            "reps": 5,
+            "weight": 15
+          },
+          {
+            "reps": 4.5,
+            "weight": 15
+          },
+          {
+            "reps": 3,
+            "weight": 15
+          }
+        ],
+        "note": "4/5"
+      },
+      {
+        "name": "JM press",
+        "rawName": "JM",
+        "sets": [
+          {
+            "reps": 3,
+            "weight": 5
+          },
+          {
+            "reps": 4,
+            "weight": 5
+          },
+          {
+            "reps": 4,
+            "weight": 5
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Bayesian curl",
+        "rawName": "bayesian curl",
+        "sets": [
+          {
+            "reps": 6,
+            "weight": 20
+          },
+          {
+            "reps": 5,
+            "weight": 20
+          },
+          {
+            "reps": 2.5,
+            "weight": 20
+          }
+        ],
+        "note": "2 -> 3"
+      },
+      {
+        "name": "Bícep barra W banco",
+        "rawName": "bicep barra w banco",
+        "sets": [
+          {
+            "reps": 5,
+            "weight": 5
+          },
+          {
+            "reps": 3,
+            "weight": 5
+          },
+          {
+            "reps": 4,
+            "weight": 5
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "DP",
+        "rawName": "DP",
+        "sets": [
+          {
+            "reps": 3.5,
+            "weight": 15
+          },
+          {
+            "reps": 4,
+            "weight": 15
+          },
+          {
+            "reps": 3.5,
+            "weight": 15
+          }
+        ],
+        "note": "3/4"
+      }
+    ]
+  },
+  {
+    "id": "edu-2026-07-14-t1-r526",
+    "date": "2026-07-14",
+    "time": "",
+    "gym": "",
+    "tag": "torso",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Tirón alto",
+        "rawName": "tiron alto",
+        "sets": [
+          {
+            "reps": 7,
+            "weight": 65
+          },
+          {
+            "reps": 4,
+            "weight": 70
+          },
+          {
+            "reps": 3,
+            "weight": 70
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Fondos",
+        "rawName": "fondos",
+        "sets": [
+          {
+            "reps": 4,
+            "weight": null
+          },
+          {
+            "reps": 3,
+            "weight": null
+          },
+          {
+            "reps": 2,
+            "weight": null
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Side lat",
+        "rawName": "side lat",
+        "sets": [
+          {
+            "reps": 6,
+            "weight": 25
+          },
+          {
+            "reps": 4,
+            "weight": 30
+          },
+          {
+            "reps": 4,
+            "weight": 30
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Apertura",
+        "rawName": "apertura",
+        "sets": [
+          {
+            "reps": 4,
+            "weight": 10
+          },
+          {
+            "reps": 4,
+            "weight": 10
+          },
+          {
+            "reps": 2,
+            "weight": 10
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Remo en T",
+        "rawName": "remo en T",
+        "sets": [
+          {
+            "reps": 8,
+            "weight": 45
+          },
+          {
+            "reps": 4,
+            "weight": 50
+          },
+          {
+            "reps": 3,
+            "weight": 50
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Leg raise",
+        "rawName": "leg raise",
+        "sets": [
+          {
+            "reps": 4,
+            "weight": null
+          },
+          {
+            "reps": 4,
+            "weight": null
+          },
+          {
+            "reps": 3,
+            "weight": null
+          }
+        ],
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "edu-2026-07-17-t2-r526",
+    "date": "2026-07-17",
+    "time": "",
+    "gym": "",
+    "tag": "brazos",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Vuelos polea",
+        "rawName": "vuelos polea",
+        "sets": [
+          {
+            "reps": 6.5,
+            "weight": 15
+          },
+          {
+            "reps": 5.5,
+            "weight": 15
+          },
+          {
+            "reps": 4,
+            "weight": 15
+          }
+        ],
+        "note": "6/7 · 5/6"
+      },
+      {
+        "name": "Vuelos alto",
+        "rawName": "vuelos alto",
+        "sets": [
+          {
+            "reps": 3,
+            "weight": 15
+          },
+          {
+            "reps": 3,
+            "weight": 15
+          },
+          {
+            "reps": 3,
+            "weight": 15
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Katana",
+        "rawName": "katana",
+        "sets": [
+          {
+            "reps": 5,
+            "weight": 15
+          },
+          {
+            "reps": 4.5,
+            "weight": 15
+          },
+          {
+            "reps": 4,
+            "weight": 15
+          }
+        ],
+        "note": "4 -> 5"
+      },
+      {
+        "name": "JM press",
+        "rawName": "JM",
+        "sets": [
+          {
+            "reps": 4,
+            "weight": 5
+          },
+          {
+            "reps": 5,
+            "weight": 5
+          },
+          {
+            "reps": 5.5,
+            "weight": 5
+          }
+        ],
+        "note": "5/6"
+      },
+      {
+        "name": "Bayesian curl",
+        "rawName": "bayesian curl",
+        "sets": [
+          {
+            "reps": 4,
+            "weight": 20
+          },
+          {
+            "reps": 6,
+            "weight": 20
+          },
+          {
+            "reps": 6,
+            "weight": 20
+          }
+        ],
+        "note": "maquina de la soga · polea normal"
+      },
+      {
+        "name": "DP",
+        "rawName": "DP",
+        "sets": [
+          {
+            "reps": 5,
+            "weight": 15
+          },
+          {
+            "reps": 5,
+            "weight": 15
+          },
+          {
+            "reps": 4.5,
+            "weight": 15
+          }
+        ],
+        "note": "4/5"
+      }
+    ]
+  },
+  {
+    "id": "edu-2026-12-11-t1-r549",
+    "date": "2026-12-11",
+    "time": "",
+    "gym": "",
+    "tag": "piernas",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Prensa horizontal",
+        "rawName": "prensa horizontal",
+        "sets": [
+          {
+            "reps": 6,
+            "weight": 100
+          },
+          {
+            "reps": 5,
+            "weight": 100
+          },
+          {
+            "reps": 5,
+            "weight": 100
+          }
+        ],
+        "note": "en kg"
+      },
+      {
+        "name": "Silla de isquios",
+        "rawName": "silla de izquio",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 45
+          },
+          {
+            "reps": 8,
+            "weight": 65
+          },
+          {
+            "reps": 9,
+            "weight": 65
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Silla de cuádriceps",
+        "rawName": "cuadricep",
+        "sets": [
+          {
+            "reps": 8,
+            "weight": 60
+          },
+          {
+            "reps": 10,
+            "weight": 60
+          },
+          {
+            "reps": 10,
+            "weight": 60
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Gemelos",
+        "rawName": "gemelas",
+        "sets": [
+          {
+            "reps": 6,
+            "weight": 30
+          },
+          {
+            "reps": 10,
+            "weight": 30
+          },
+          {
+            "reps": 5,
+            "weight": 30
+          }
+        ],
+        "note": "mas minirepes · ni conte fueron mini varias"
+      }
+    ]
+  },
+  {
+    "id": "edu-2026-12-14-t2-r549",
+    "date": "2026-12-14",
+    "time": "",
+    "gym": "",
+    "tag": "torso",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Tirón alto",
+        "rawName": "tirón alto",
+        "sets": [
+          {
+            "reps": 5,
+            "weight": 60
+          },
+          {
+            "reps": 3.5,
+            "weight": 60
+          },
+          {
+            "reps": 3,
+            "weight": 60
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Fondos",
+        "rawName": "fondos",
+        "sets": [
+          {
+            "reps": 4,
+            "weight": null
+          },
+          {
+            "reps": 3,
+            "weight": null
+          },
+          {
+            "reps": 2,
+            "weight": null
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Remo cerrado",
+        "rawName": "reno cerrado",
+        "sets": [
+          {
+            "reps": 5,
+            "weight": 45
+          },
+          {
+            "reps": 5,
+            "weight": 45
+          },
+          {
+            "reps": 5,
+            "weight": 45
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Apertura banco inclinado",
+        "rawName": "apertura banco inc",
+        "sets": [
+          {
+            "reps": 6,
+            "weight": 10
+          },
+          {
+            "reps": 3,
+            "weight": 10
+          },
+          {
+            "reps": 2.5,
+            "weight": 10
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Remo en T",
+        "rawName": "remo en T (el de arriba)",
+        "sets": [
+          {
+            "reps": 6,
+            "weight": 40
+          },
+          {
+            "reps": 4,
+            "weight": 40
+          },
+          {
+            "reps": 3,
+            "weight": 40
+          }
+        ],
+        "note": "el de arriba"
+      },
+      {
+        "name": "Trícep soga",
+        "rawName": "tricep soga",
+        "sets": [
+          {
+            "reps": 7,
+            "weight": 12.5
+          },
+          {
+            "reps": 5,
+            "weight": 12.5
+          },
+          {
+            "reps": 3,
+            "weight": 12.5
+          }
+        ],
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "edu-2026-12-17-t3-r549",
+    "date": "2026-12-17",
+    "time": "",
+    "gym": "",
+    "tag": "brazos",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Vuelos polea",
+        "rawName": "vuelos polea",
+        "sets": [
+          {
+            "reps": 6,
+            "weight": 5
+          },
+          {
+            "reps": 4.5,
+            "weight": 5
+          },
+          {
+            "reps": 3,
+            "weight": 5
+          }
+        ],
+        "note": "en kg · 5->4"
+      },
+      {
+        "name": "Vuelos alto",
+        "rawName": "vuelos alto",
+        "sets": [
+          {
+            "reps": 3,
+            "weight": 5
+          },
+          {
+            "reps": 2,
+            "weight": 5
+          },
+          {
+            "reps": 3,
+            "weight": 2.5
+          },
+          {
+            "reps": 2,
+            "weight": 5
+          },
+          {
+            "reps": 5,
+            "weight": 2.5
+          }
+        ],
+        "note": "4->2 · drop: 2+3 (5+2.5) · drop: 2->5 (5->2.5)"
+      },
+      {
+        "name": "Katana",
+        "rawName": "katana",
+        "sets": [
+          {
+            "reps": 3,
+            "weight": 5
+          },
+          {
+            "reps": 3,
+            "weight": 5
+          },
+          {
+            "reps": 2.5,
+            "weight": 5
+          }
+        ],
+        "note": "3->2"
+      },
+      {
+        "name": "JM press",
+        "rawName": "JM",
+        "sets": [
+          {
+            "reps": 2,
+            "weight": 20
+          },
+          {
+            "reps": 2,
+            "weight": 15
+          },
+          {
+            "reps": 4,
+            "weight": 15
+          },
+          {
+            "reps": 4,
+            "weight": 15
+          }
+        ],
+        "note": "W · drop: 2+2 (20+15)"
+      },
+      {
+        "name": "Bayesian curl",
+        "rawName": "bayesian curl",
+        "sets": [
+          {
+            "reps": 4.5,
+            "weight": 7.5
+          },
+          {
+            "reps": 4,
+            "weight": 7.5
+          },
+          {
+            "reps": 2,
+            "weight": 7.5
+          },
+          {
+            "reps": 2,
+            "weight": 5
+          }
+        ],
+        "note": "4/5 · drop: 2 y 2 (7.5 y 5)"
+      },
+      {
+        "name": "DP",
+        "rawName": "DP",
+        "sets": [
+          {
+            "reps": 4,
+            "weight": 5
+          },
+          {
+            "reps": 3,
+            "weight": 5
+          },
+          {
+            "reps": 3,
+            "weight": 5
+          }
+        ],
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "edu-2026-12-18-t1-r570",
+    "date": "2026-12-18",
+    "time": "",
+    "gym": "",
+    "tag": "piernas",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Silla de cuádriceps",
+        "rawName": "cuadricep",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 55
+          },
+          {
+            "reps": 13,
+            "weight": 65
+          },
+          {
+            "reps": 13,
+            "weight": 65
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Gemelos",
+        "rawName": "gemelos",
+        "sets": [
+          {
+            "reps": 12,
+            "weight": 30
+          },
+          {
+            "reps": 12,
+            "weight": 30
+          },
+          {
+            "reps": 10,
+            "weight": 30
+          }
+        ],
+        "note": "mas minirepes s y abiertas"
+      },
+      {
+        "name": "Prensa horizontal",
+        "rawName": "prensa horizontal",
+        "sets": [
+          {
+            "reps": 9,
+            "weight": 100
+          },
+          {
+            "reps": 9,
+            "weight": 100
+          },
+          {
+            "reps": 10,
+            "weight": 100
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Silla de isquios",
+        "rawName": "silla de izquios",
+        "sets": [
+          {
+            "reps": 8,
+            "weight": 65
+          },
+          {
+            "reps": 10,
+            "weight": 65
+          },
+          {
+            "reps": 5,
+            "weight": 70
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Leg raise",
+        "rawName": "leg raise",
+        "sets": [
+          {
+            "reps": 3,
+            "weight": null
+          },
+          {
+            "reps": 4,
+            "weight": null
+          },
+          {
+            "reps": 3,
+            "weight": null
+          }
+        ],
+        "note": "a pelo"
+      }
+    ]
+  },
+  {
+    "id": "edu-2026-12-19-t2-r570",
+    "date": "2026-12-19",
+    "time": "",
+    "gym": "",
+    "tag": "torso",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Tirón alto",
+        "rawName": "tirón alto",
+        "sets": [
+          {
+            "reps": 5,
+            "weight": 65
+          },
+          {
+            "reps": 3,
+            "weight": 65
+          },
+          {
+            "reps": 2,
+            "weight": 65
+          },
+          {
+            "reps": 2,
+            "weight": 60
+          },
+          {
+            "reps": 3,
+            "weight": 60
+          }
+        ],
+        "note": "drop: 2 y 2 (65 y 60)"
+      },
+      {
+        "name": "Fondos",
+        "rawName": "fondos",
+        "sets": [
+          {
+            "reps": 4,
+            "weight": null
+          },
+          {
+            "reps": 3,
+            "weight": null
+          },
+          {
+            "reps": 2.5,
+            "weight": null
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Side lat",
+        "rawName": "side lat",
+        "sets": [
+          {
+            "reps": 7,
+            "weight": 20
+          },
+          {
+            "reps": 8,
+            "weight": 20
+          },
+          {
+            "reps": 7,
+            "weight": 20
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Apertura",
+        "rawName": "apertura",
+        "sets": [
+          {
+            "reps": 8,
+            "weight": 7.5
+          },
+          {
+            "reps": 6,
+            "weight": 7.5
+          },
+          {
+            "reps": 5,
+            "weight": 7.5
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Remo en T",
+        "rawName": "remo en T",
+        "sets": [
+          {
+            "reps": 6,
+            "weight": 40
+          },
+          {
+            "reps": 5,
+            "weight": 40
+          },
+          {
+            "reps": 4,
+            "weight": 40
+          }
+        ],
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "edu-2026-12-20-t3-r570",
+    "date": "2026-12-20",
+    "time": "",
+    "gym": "",
+    "tag": "brazos",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Vuelos polea",
+        "rawName": "vuelos polea",
+        "sets": [
+          {
+            "reps": 7,
+            "weight": 5
+          },
+          {
+            "reps": 5,
+            "weight": 5
+          },
+          {
+            "reps": 3,
+            "weight": 5
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Vuelos alto",
+        "rawName": "vuelos alto",
+        "sets": [
+          {
+            "reps": 4,
+            "weight": 5
+          },
+          {
+            "reps": 3,
+            "weight": 5
+          },
+          {
+            "reps": 3,
+            "weight": 5
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Katana",
+        "rawName": "katana",
+        "sets": [
+          {
+            "reps": 7,
+            "weight": 5
+          },
+          {
+            "reps": 5,
+            "weight": 5
+          },
+          {
+            "reps": 3,
+            "weight": 5
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "JM press",
+        "rawName": "JM",
+        "sets": [
+          {
+            "reps": 4,
+            "weight": 15
+          },
+          {
+            "reps": 4,
+            "weight": 15
+          },
+          {
+            "reps": 3,
+            "weight": 15
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Bayesian curl",
+        "rawName": "bicep polea",
+        "sets": [
+          {
+            "reps": 6,
+            "weight": 7.5
+          },
+          {
+            "reps": 5,
+            "weight": 7.5
+          },
+          {
+            "reps": 4,
+            "weight": 7.5
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Martillo",
+        "rawName": "maetillo",
+        "sets": [
+          {
+            "reps": 7,
+            "weight": 7.5
+          }
+        ],
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "edu-2026-12-21-t1-r590",
+    "date": "2026-12-21",
+    "time": "",
+    "gym": "",
+    "tag": "piernas",
+    "source": "sheets-edu",
+    "exercises": [
+      {
+        "name": "Prensa horizontal",
+        "rawName": "prensa horizontal",
+        "sets": [
+          {
+            "reps": 12,
+            "weight": 100
+          },
+          {
+            "reps": 10,
+            "weight": 110
+          },
+          {
+            "reps": 10,
+            "weight": 110
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Silla de cuádriceps",
+        "rawName": "cuadriceps",
+        "sets": [
+          {
+            "reps": 13,
+            "weight": 65
+          },
+          {
+            "reps": 11,
+            "weight": 70
+          },
+          {
+            "reps": 11,
+            "weight": 70
+          }
+        ],
+        "note": null
+      },
+      {
+        "name": "Silla de isquios",
+        "rawName": "silla de izquios",
+        "sets": [
+          {
+            "reps": 8,
+            "weight": 70
+          },
+          {
+            "reps": 10,
+            "weight": 70
+          },
+          {
+            "reps": 11,
+            "weight": 75
+          }
+        ],
+        "note": "rotation a la alt de la rodilla, · el de los pies en el anteultimo, · coso de arriba en el último."
+      },
+      {
+        "name": "Gemelos",
+        "rawName": "gmlacos",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 90
+          },
+          {
+            "reps": 9,
+            "weight": 90
+          },
+          {
+            "reps": 6,
+            "weight": 100
+          }
+        ],
+        "note": "en la de prensa (mas minireps)"
+      },
+      {
+        "name": "Leg raise",
+        "rawName": "leg raise",
+        "sets": [
+          {
+            "reps": 6,
+            "weight": null
+          },
+          {
+            "reps": 4,
+            "weight": null
+          },
+          {
+            "reps": 3,
+            "weight": null
+          }
+        ],
+        "note": "duelen un toque los hombros"
+      }
+    ]
+  }
+]

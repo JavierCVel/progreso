@@ -12,6 +12,36 @@
     HABITS_DIRTY: "pg_habits_dirty_v1",
     IDEAS_DATA: "pg_ideas_data_v1",
     IDEAS_DIRTY: "pg_ideas_dirty_v1",
+    PROFILES_DATA: "pg_profiles_data_v1",
+    PROFILES_DIRTY: "pg_profiles_dirty_v1",
+    ACTIVE_PROFILE: "pg_active_profile_v1",
+    UNLOCKED_MAP: "pg_unlocked_profiles_v1",
+  };
+
+  const DEFAULT_PROFILES_DATA = {
+    defaultProfileId: "javi",
+    profiles: [
+      {
+        id: "javi",
+        name: "Javi",
+        workoutsPath: "data/workouts.json",
+        habitsPath: "data/habits.json",
+        passwordHash: null,
+        passwordSalt: null,
+        createdAt: "2026-12-23T00:00:00.000Z",
+        updatedAt: "2026-12-23T00:00:00.000Z",
+      },
+      {
+        id: "edu",
+        name: "Edu",
+        workoutsPath: "data/profiles/edu/workouts.json",
+        habitsPath: "data/profiles/edu/habits.json",
+        passwordHash: null,
+        passwordSalt: null,
+        createdAt: "2026-12-23T00:00:00.000Z",
+        updatedAt: "2026-12-23T00:00:00.000Z",
+      },
+    ],
   };
 
   const DEFAULT_HABITS_DATA = {
@@ -26,6 +56,11 @@
   const DAYS_ES = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
 
   const state = {
+    profilesData: JSON.parse(JSON.stringify(DEFAULT_PROFILES_DATA)),
+    profilesDirty: false,
+    activeProfileId: "javi",
+    unlockedHashes: {},
+    pendingUnlockProfileId: null,
     baseSessions: [],
     localSessions: [],
     deletedIds: new Set(),
@@ -230,37 +265,159 @@
   }
 
   /* ==========================================================================
-     Data Store (Base JSON + LocalStorage)
+     Multi-Profile Helpers & Password Security (SHA-256 + salt)
      ========================================================================== */
 
-  function loadStorage() {
-    try {
-      const loc = JSON.parse(localStorage.getItem(STORAGE_KEYS.LOCAL_SESSIONS) || "[]");
-      state.localSessions = Array.isArray(loc) ? loc : [];
-    } catch {
-      state.localSessions = [];
-    }
+  function getProfilesList() {
+    return Array.isArray(state.profilesData?.profiles) && state.profilesData.profiles.length > 0
+      ? state.profilesData.profiles
+      : DEFAULT_PROFILES_DATA.profiles;
+  }
 
-    try {
-      const del = JSON.parse(localStorage.getItem(STORAGE_KEYS.DELETED_IDS) || "[]");
-      state.deletedIds = new Set(Array.isArray(del) ? del : []);
-    } catch {
-      state.deletedIds = new Set();
-    }
+  function getProfileById(id) {
+    return getProfilesList().find((p) => p.id === id) || getProfilesList()[0];
+  }
 
-    try {
-      const draft = JSON.parse(localStorage.getItem(STORAGE_KEYS.DRAFT) || "null");
-      if (draft && typeof draft === "object") {
-        state.draft = draft;
+  function getActiveProfile() {
+    return getProfileById(state.activeProfileId);
+  }
+
+  function profileStorageKey(baseKey, profileId = state.activeProfileId) {
+    // Keep Javi's original keys untouched for 100% backwards compatibility
+    if (!profileId || profileId === "javi") return baseKey;
+    return `pg_p_${profileId}_${baseKey}`;
+  }
+
+  function generateSalt() {
+    const bytes = new Uint8Array(12);
+    if (window.crypto && crypto.getRandomValues) {
+      crypto.getRandomValues(bytes);
+    } else {
+      for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+    }
+    return [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  async function hashPassword(password, salt) {
+    const input = `${salt}:${password}`;
+    if (window.crypto && crypto.subtle) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(input));
+      return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+    }
+    // Lightweight deterministic fallback only if crypto.subtle is unavailable on non-HTTPS origin
+    let h1 = 0xdeadbeef ^ input.length;
+    let h2 = 0x41c6ce57 ^ input.length;
+    for (let i = 0; i < input.length; i++) {
+      const ch = input.charCodeAt(i);
+      h1 = Math.imul(h1 ^ ch, 2654435761);
+      h2 = Math.imul(h2 ^ ch, 1597334677);
+    }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return (h2 >>> 0).toString(16).padStart(8, "0") + (h1 >>> 0).toString(16).padStart(8, "0");
+  }
+
+  function isProfileProtected(profile = getActiveProfile()) {
+    return Boolean(profile && profile.passwordHash && profile.passwordSalt);
+  }
+
+  function isProfileUnlocked(profile = getActiveProfile()) {
+    if (!profile) return true;
+    if (!isProfileProtected(profile)) return true;
+    return state.unlockedHashes[profile.id] === profile.passwordHash;
+  }
+
+  function persistUnlockedMap() {
+    localStorage.setItem(STORAGE_KEYS.UNLOCKED_MAP, JSON.stringify(state.unlockedHashes));
+  }
+
+  function markProfileUnlocked(profile) {
+    if (profile && profile.passwordHash) {
+      state.unlockedHashes[profile.id] = profile.passwordHash;
+      persistUnlockedMap();
+    }
+  }
+
+  function lockProfile(profileId = state.activeProfileId) {
+    delete state.unlockedHashes[profileId];
+    persistUnlockedMap();
+    updateProfileChip();
+    renderActiveView();
+    showToast("Perfil bloqueado");
+  }
+
+  function ensureProfileUnlocked() {
+    const p = getActiveProfile();
+    if (isProfileUnlocked(p)) return true;
+    showToast(`Ingresá la contraseña de ${p.name} para modificar datos`);
+    openProfileDialog({ unlockProfileId: p.id });
+    return false;
+  }
+
+  function mergeProfilesData(remote, local) {
+    const r = remote && Array.isArray(remote.profiles) ? remote : DEFAULT_PROFILES_DATA;
+    const l = local && Array.isArray(local.profiles) ? local : DEFAULT_PROFILES_DATA;
+    const byId = new Map();
+    const order = [];
+    for (const src of [r.profiles, l.profiles]) {
+      for (const p of src) {
+        if (!p || !p.id) continue;
+        const prev = byId.get(p.id);
+        if (!prev) {
+          byId.set(p.id, { ...p });
+          order.push(p.id);
+        } else {
+          const prevTs = prev.updatedAt || prev.createdAt || "";
+          const curTs = p.updatedAt || p.createdAt || "";
+          if (curTs >= prevTs) {
+            byId.set(p.id, { ...prev, ...p });
+          }
+        }
       }
-    } catch {
-      state.draft = null;
     }
+    return {
+      defaultProfileId: r.defaultProfileId || l.defaultProfileId || "javi",
+      profiles: order.map((id) => byId.get(id)),
+    };
+  }
 
-    if (!state.draft) {
-      state.draft = createEmptyDraft();
+  function persistProfiles(markDirty = true) {
+    localStorage.setItem(STORAGE_KEYS.PROFILES_DATA, JSON.stringify(state.profilesData));
+    if (markDirty) {
+      state.profilesDirty = true;
+      localStorage.setItem(STORAGE_KEYS.PROFILES_DIRTY, "1");
+    } else {
+      state.profilesDirty = false;
+      localStorage.removeItem(STORAGE_KEYS.PROFILES_DIRTY);
     }
+    updateProfileChip();
+    updateSyncPill();
+  }
 
+  function updateProfileChip() {
+    const p = getActiveProfile();
+    if (!p) return;
+    const avatar = $("profile-avatar");
+    const nameEl = $("profile-chip-name");
+    const lockEl = $("profile-lock-indicator");
+    if (avatar) avatar.textContent = (p.name || "?").trim().slice(0, 1).toUpperCase();
+    if (nameEl) nameEl.textContent = p.name;
+    if (lockEl) {
+      if (isProfileProtected(p)) {
+        lockEl.textContent = isProfileUnlocked(p) ? "🔓" : "🔒";
+        lockEl.title = isProfileUnlocked(p) ? "Protegido (desbloqueado)" : "Bloqueado";
+      } else {
+        lockEl.textContent = "";
+        lockEl.title = "Sin contraseña";
+      }
+    }
+  }
+
+  /* ==========================================================================
+     Data Store (Base JSON + Per-Profile LocalStorage)
+     ========================================================================== */
+
+  function loadGlobalStorage() {
     try {
       const gh = JSON.parse(localStorage.getItem(STORAGE_KEYS.GH_CONFIG) || "null");
       if (gh) {
@@ -272,17 +429,29 @@
     }
 
     try {
-      const hab = JSON.parse(localStorage.getItem(STORAGE_KEYS.HABITS_DATA) || "null");
-      if (hab && Array.isArray(hab.habits) && hab.logs && typeof hab.logs === "object") {
-        state.habitsData = hab;
+      const savedProfiles = JSON.parse(localStorage.getItem(STORAGE_KEYS.PROFILES_DATA) || "null");
+      if (savedProfiles && Array.isArray(savedProfiles.profiles) && savedProfiles.profiles.length > 0) {
+        state.profilesData = mergeProfilesData(DEFAULT_PROFILES_DATA, savedProfiles);
       } else {
-        state.habitsData = JSON.parse(JSON.stringify(DEFAULT_HABITS_DATA));
+        state.profilesData = JSON.parse(JSON.stringify(DEFAULT_PROFILES_DATA));
       }
     } catch {
-      state.habitsData = JSON.parse(JSON.stringify(DEFAULT_HABITS_DATA));
+      state.profilesData = JSON.parse(JSON.stringify(DEFAULT_PROFILES_DATA));
     }
-    state.habitsDirty = localStorage.getItem(STORAGE_KEYS.HABITS_DIRTY) === "1";
-    state.habitSelectedDate = todayISO();
+    state.profilesDirty = localStorage.getItem(STORAGE_KEYS.PROFILES_DIRTY) === "1";
+
+    try {
+      const u = JSON.parse(localStorage.getItem(STORAGE_KEYS.UNLOCKED_MAP) || "{}");
+      state.unlockedHashes = u && typeof u === "object" ? u : {};
+    } catch {
+      state.unlockedHashes = {};
+    }
+
+    const savedActive = localStorage.getItem(STORAGE_KEYS.ACTIVE_PROFILE);
+    const validIds = new Set(getProfilesList().map((p) => p.id));
+    state.activeProfileId = savedActive && validIds.has(savedActive)
+      ? savedActive
+      : state.profilesData.defaultProfileId || "javi";
 
     try {
       const ideas = JSON.parse(localStorage.getItem(STORAGE_KEYS.IDEAS_DATA) || "null");
@@ -291,6 +460,60 @@
       state.ideas = [];
     }
     state.ideasDirty = localStorage.getItem(STORAGE_KEYS.IDEAS_DIRTY) === "1";
+  }
+
+  function loadProfileStorage(profileId = state.activeProfileId) {
+    state.editingSessionId = null;
+    state.progressExercise = "";
+    state.progressGym = "all";
+    state.historyLimit = 25;
+
+    try {
+      const cached = JSON.parse(localStorage.getItem(profileStorageKey(STORAGE_KEYS.CACHED_BASE, profileId)) || "null");
+      state.baseSessions = Array.isArray(cached) ? cached : [];
+    } catch {
+      state.baseSessions = [];
+    }
+
+    try {
+      const loc = JSON.parse(localStorage.getItem(profileStorageKey(STORAGE_KEYS.LOCAL_SESSIONS, profileId)) || "[]");
+      state.localSessions = Array.isArray(loc) ? loc : [];
+    } catch {
+      state.localSessions = [];
+    }
+
+    try {
+      const del = JSON.parse(localStorage.getItem(profileStorageKey(STORAGE_KEYS.DELETED_IDS, profileId)) || "[]");
+      state.deletedIds = new Set(Array.isArray(del) ? del : []);
+    } catch {
+      state.deletedIds = new Set();
+    }
+
+    try {
+      const draft = JSON.parse(localStorage.getItem(profileStorageKey(STORAGE_KEYS.DRAFT, profileId)) || "null");
+      state.draft = draft && typeof draft === "object" ? draft : null;
+    } catch {
+      state.draft = null;
+    }
+    if (!state.draft) {
+      state.draft = createEmptyDraft();
+    }
+
+    const defaultHabits = profileId === "javi"
+      ? JSON.parse(JSON.stringify(DEFAULT_HABITS_DATA))
+      : { habits: [], logs: {} };
+    try {
+      const hab = JSON.parse(localStorage.getItem(profileStorageKey(STORAGE_KEYS.HABITS_DATA, profileId)) || "null");
+      if (hab && Array.isArray(hab.habits) && hab.logs && typeof hab.logs === "object") {
+        state.habitsData = hab;
+      } else {
+        state.habitsData = defaultHabits;
+      }
+    } catch {
+      state.habitsData = defaultHabits;
+    }
+    state.habitsDirty = localStorage.getItem(profileStorageKey(STORAGE_KEYS.HABITS_DIRTY, profileId)) === "1";
+    state.habitSelectedDate = todayISO();
   }
 
   function createEmptyDraft() {
@@ -304,22 +527,22 @@
   }
 
   function persistLocal() {
-    localStorage.setItem(STORAGE_KEYS.LOCAL_SESSIONS, JSON.stringify(state.localSessions));
-    localStorage.setItem(STORAGE_KEYS.DELETED_IDS, JSON.stringify([...state.deletedIds]));
+    localStorage.setItem(profileStorageKey(STORAGE_KEYS.LOCAL_SESSIONS), JSON.stringify(state.localSessions));
+    localStorage.setItem(profileStorageKey(STORAGE_KEYS.DELETED_IDS), JSON.stringify([...state.deletedIds]));
   }
 
   function persistDraft() {
-    localStorage.setItem(STORAGE_KEYS.DRAFT, JSON.stringify(state.draft));
+    localStorage.setItem(profileStorageKey(STORAGE_KEYS.DRAFT), JSON.stringify(state.draft));
   }
 
   function persistHabits(markDirty = true) {
-    localStorage.setItem(STORAGE_KEYS.HABITS_DATA, JSON.stringify(state.habitsData));
+    localStorage.setItem(profileStorageKey(STORAGE_KEYS.HABITS_DATA), JSON.stringify(state.habitsData));
     if (markDirty) {
       state.habitsDirty = true;
-      localStorage.setItem(STORAGE_KEYS.HABITS_DIRTY, "1");
+      localStorage.setItem(profileStorageKey(STORAGE_KEYS.HABITS_DIRTY), "1");
     } else {
       state.habitsDirty = false;
-      localStorage.removeItem(STORAGE_KEYS.HABITS_DIRTY);
+      localStorage.removeItem(profileStorageKey(STORAGE_KEYS.HABITS_DIRTY));
     }
     updateSyncPill();
   }
@@ -442,6 +665,25 @@
   }
 
   function renderActiveView() {
+    const profile = getActiveProfile();
+    const locked = !isProfileUnlocked(profile);
+    const lockedScreen = $("locked-profile-screen");
+
+    if (locked) {
+      document.querySelectorAll(".view-panel").forEach((el) => el.classList.remove("is-active"));
+      if (lockedScreen) {
+        lockedScreen.hidden = false;
+        $("locked-profile-heading").textContent = `Perfil de ${profile.name} bloqueado`;
+        $("locked-profile-desc").textContent = `Ingresá la contraseña de ${profile.name} para ver y modificar sus datos.`;
+      }
+      return;
+    }
+
+    if (lockedScreen) lockedScreen.hidden = true;
+    document.querySelectorAll(".view-panel").forEach((el) => {
+      el.classList.toggle("is-active", el.id === `view-${state.activeView}`);
+    });
+
     if (state.activeView === "habitos") {
       renderHabitsView();
     } else if (state.activeView === "progreso") {
@@ -457,9 +699,6 @@
 
   function switchView(viewName) {
     state.activeView = viewName;
-    document.querySelectorAll(".view-panel").forEach((el) => {
-      el.classList.toggle("is-active", el.id === `view-${viewName}`);
-    });
     document.querySelectorAll("[data-view]").forEach((btn) => {
       const isActive = btn.dataset.view === viewName;
       btn.classList.toggle("is-active", isActive);
@@ -691,7 +930,7 @@
                   <div class="stepper" aria-label="Repeticiones">
                     <button type="button" class="stepper-btn" data-action="step-reps" data-delta="-1" aria-label="Restar rep">−</button>
                     <div class="stepper-input-wrap">
-                      <input type="number" class="stepper-input" data-field="reps" min="0" max="200" step="1" value="${s.reps ?? ""}" placeholder="0" />
+                      <input type="number" class="stepper-input" data-field="reps" min="0" max="200" step="0.5" value="${s.reps ?? ""}" placeholder="0" />
                       <span class="stepper-unit">rep</span>
                     </div>
                     <button type="button" class="stepper-btn" data-action="step-reps" data-delta="1" aria-label="Sumar rep">+</button>
@@ -721,7 +960,7 @@
                 <div>
                   <h3 class="exercise-card-title">${escapeHtml(ex.name)}</h3>
                   <div class="exercise-card-sub">${lastHtml}</div>
-                  <div class="shorthand-pill">${escapeHtml(shorthand)} · ${doneCount}/${ex.sets.length} hechas · ${totalReps} reps</div>
+                  <div class="shorthand-pill">${escapeHtml(shorthand)} · ${doneCount}/${ex.sets.length} hechas · ${Math.round(totalReps * 10) / 10} reps</div>
                 </div>
                 <div style="display:flex; gap:4px;">
                   <button type="button" class="btn btn-ghost btn-sm" data-action="view-progress" data-ex-name="${escapeHtml(ex.name)}" title="Ver progreso">Gráfico</button>
@@ -753,10 +992,12 @@
     const totalEx = state.draft.exercises.length;
     const totalSets = state.draft.exercises.reduce((acc, ex) => acc + ex.sets.length, 0);
     const doneSets = state.draft.exercises.reduce((acc, ex) => acc + ex.sets.filter((s) => s.done).length, 0);
-    const totalReps = state.draft.exercises.reduce(
-      (acc, ex) => acc + ex.sets.reduce((s2, s) => s2 + (Number(s.reps) || 0), 0),
-      0
-    );
+    const totalReps = Math.round(
+      state.draft.exercises.reduce(
+        (acc, ex) => acc + ex.sets.reduce((s2, s) => s2 + (Number(s.reps) || 0), 0),
+        0
+      ) * 10
+    ) / 10;
 
     if (totalEx === 0) {
       $("session-summary-text").textContent = "Agregá tu primer ejercicio para empezar a contar series.";
@@ -769,6 +1010,7 @@
   }
 
   function saveCurrentSession() {
+    if (!ensureProfileUnlocked()) return;
     if (state.draft.exercises.length === 0) {
       showToast("Agregá al menos un ejercicio antes de guardar");
       return;
@@ -1066,11 +1308,12 @@
 
     const weeks = [...weekMap.values()].sort((a, b) => a.key.localeCompare(b.key));
     for (let i = 0; i < weeks.length; i++) {
+      weeks[i].totalReps = Math.round(weeks[i].totalReps * 10) / 10;
       const prev = i > 0 ? weeks[i - 1] : null;
       weeks[i].weightDelta = prev && weeks[i].hasWeight && prev.hasWeight
         ? Math.round((weeks[i].maxWeight - prev.maxWeight) * 10) / 10
         : null;
-      weeks[i].repsDelta = prev ? weeks[i].totalReps - prev.totalReps : null;
+      weeks[i].repsDelta = prev ? Math.round((weeks[i].totalReps - prev.totalReps) * 10) / 10 : null;
     }
     return weeks;
   }
@@ -1577,6 +1820,7 @@
   }
 
   function setHabitStatus(dateIso, habitId, nextStatus) {
+    if (!ensureProfileUnlocked()) return;
     if (!state.habitsData.logs) state.habitsData.logs = {};
     if (!state.habitsData.logs[dateIso]) state.habitsData.logs[dateIso] = {};
     state.habitsData.logs[dateIso][habitId] = {
@@ -1952,6 +2196,7 @@
 
     $("add-habit-form").addEventListener("submit", (e) => {
       e.preventDefault();
+      if (!ensureProfileUnlocked()) return;
       const input = $("new-habit-name");
       const name = input.value.trim();
       if (!name) {
@@ -1985,6 +2230,7 @@
     $("manage-habits-list").addEventListener("click", (e) => {
       const btn = e.target.closest("[data-manage-action]");
       if (!btn) return;
+      if (!ensureProfileUnlocked()) return;
       const item = btn.closest(".manage-habit-item");
       const habitId = item?.dataset.manageHabit;
       const habit = (state.habitsData.habits || []).find((h) => h.id === habitId);
@@ -2266,7 +2512,329 @@
   }
 
   /* ==========================================================================
-     GitHub Multi-File Bidirectional Sync (workouts + habits + ideas)
+     Profile Switcher, Password Auth & Profile Creation Modal
+     ========================================================================== */
+
+  function renderProfileDialog() {
+    const active = getActiveProfile();
+    const listEl = $("profile-list");
+    const profiles = getProfilesList();
+
+    listEl.innerHTML = profiles
+      .map((p) => {
+        const isActive = p.id === active.id;
+        const protectedFlag = isProfileProtected(p);
+        const unlocked = isProfileUnlocked(p);
+        const statusText = protectedFlag
+          ? unlocked
+            ? "Protegido con contraseña · desbloqueado"
+            : "Protegido con contraseña"
+          : "Sin contraseña configurada";
+
+        let actionHtml = "";
+        if (isActive) {
+          if (protectedFlag && unlocked) {
+            actionHtml = `<button type="button" class="btn btn-secondary btn-sm" data-profile-action="lock" data-profile-id="${escapeHtml(p.id)}">Bloquear</button>`;
+          } else if (protectedFlag && !unlocked) {
+            actionHtml = `<button type="button" class="btn btn-primary btn-sm" data-profile-action="unlock" data-profile-id="${escapeHtml(p.id)}">Desbloquear</button>`;
+          }
+        } else {
+          actionHtml = `<button type="button" class="btn btn-secondary btn-sm" data-profile-action="switch" data-profile-id="${escapeHtml(p.id)}">${protectedFlag && !unlocked ? "Entrar 🔒" : "Cambiar"}</button>`;
+        }
+
+        return `
+          <div class="profile-item ${isActive ? "is-active" : ""}">
+            <div class="profile-item-left">
+              <span class="profile-avatar" aria-hidden="true">${escapeHtml((p.name || "?").trim().slice(0, 1).toUpperCase())}</span>
+              <div class="profile-item-meta">
+                <div class="profile-item-name">
+                  <span>${escapeHtml(p.name)}</span>
+                  ${isActive ? `<span class="badge badge-accent">Activo</span>` : ""}
+                </div>
+                <span class="profile-item-sub">${statusText}</span>
+              </div>
+            </div>
+            <div class="profile-item-actions">${actionHtml}</div>
+          </div>
+        `;
+      })
+      .join("");
+
+    // Unlock panel visibility
+    const unlockBox = $("profile-unlock-box");
+    const securityBox = $("profile-security-box");
+    const pendingTarget = state.pendingUnlockProfileId ? getProfileById(state.pendingUnlockProfileId) : null;
+
+    if (pendingTarget && isProfileProtected(pendingTarget) && !isProfileUnlocked(pendingTarget)) {
+      unlockBox.hidden = false;
+      $("unlock-heading").textContent = `Ingresá la contraseña de ${pendingTarget.name}`;
+      $("unlock-error").hidden = true;
+      $("unlock-password-input").value = "";
+    } else {
+      unlockBox.hidden = true;
+      state.pendingUnlockProfileId = null;
+    }
+
+    // Security panel for currently active profile (only shown when active profile is unlocked)
+    if (isProfileUnlocked(active)) {
+      securityBox.hidden = false;
+      const hasPw = isProfileProtected(active);
+      $("security-heading").textContent = `Contraseña de ${active.name}`;
+      $("security-status-badge").textContent = hasPw ? "Protegido 🔒" : "Sin contraseña";
+      $("security-status-badge").className = hasPw ? "badge badge-sage" : "badge badge-accent";
+      $("security-helper").textContent = hasPw
+        ? "Tu perfil está protegido. Para cambiar tu contraseña, ingresá primero la actual."
+        : "Configurá una contraseña para que otros usuarios no puedan entrar ni modificar tus datos.";
+      $("pw-current-wrap").hidden = !hasPw;
+      $("pw-current").required = hasPw;
+      $("btn-save-password").textContent = hasPw ? "Cambiar contraseña" : "Guardar contraseña";
+      $("security-error").hidden = true;
+    } else {
+      securityBox.hidden = true;
+    }
+  }
+
+  function openProfileDialog({ unlockProfileId = null } = {}) {
+    state.pendingUnlockProfileId = unlockProfileId;
+    $("profile-password-form").reset();
+    $("create-profile-form").reset();
+    $("security-error").hidden = true;
+    $("create-profile-error").hidden = true;
+    renderProfileDialog();
+
+    const dlg = $("profile-dialog");
+    if (!dlg.open) dlg.showModal();
+    if (unlockProfileId && !$("profile-unlock-box").hidden) {
+      $("unlock-password-input").focus();
+    }
+  }
+
+  async function switchProfile(profileId) {
+    const target = getProfileById(profileId);
+    if (!target) return;
+
+    if (isProfileProtected(target) && !isProfileUnlocked(target)) {
+      state.pendingUnlockProfileId = target.id;
+      renderProfileDialog();
+      $("unlock-password-input").focus();
+      return;
+    }
+
+    state.activeProfileId = target.id;
+    localStorage.setItem(STORAGE_KEYS.ACTIVE_PROFILE, target.id);
+    loadProfileStorage(target.id);
+    updateProfileChip();
+
+    const dlg = $("profile-dialog");
+    if (dlg.open) dlg.close();
+
+    // Refresh data for the newly selected profile (GitHub API if connected, else static JSON)
+    const { token } = getGhConfig();
+    if (token) {
+      const ok = await syncWithGitHub({ silent: true, pullOnly: true });
+      if (!ok) await loadStaticProfileFiles(target);
+    } else {
+      await loadStaticProfileFiles(target);
+    }
+
+    updateHeaderStats();
+    refreshDatalists();
+    renderActiveView();
+    showToast(`Perfil activo: ${target.name}`);
+  }
+
+  function initProfileEvents() {
+    const dlg = $("profile-dialog");
+
+    // Light dismiss fallback for browsers without native <dialog closedby="any"> (e.g., Safari)
+    if (!("closedBy" in HTMLDialogElement.prototype)) {
+      const outside = (e) => {
+        const r = dlg.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      let pressedOutside = false;
+      dlg.addEventListener("pointerdown", (e) => {
+        pressedOutside = outside(e);
+      });
+      dlg.addEventListener("pointerup", (e) => {
+        if (pressedOutside && outside(e)) dlg.close();
+      });
+    }
+
+    $("btn-profile-switcher").addEventListener("click", () => openProfileDialog());
+    $("btn-close-profile-dialog").addEventListener("click", () => dlg.close());
+
+    $("btn-locked-unlock").addEventListener("click", () => {
+      openProfileDialog({ unlockProfileId: state.activeProfileId });
+    });
+    $("btn-locked-switch").addEventListener("click", () => openProfileDialog());
+
+    $("profile-list").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-profile-action]");
+      if (!btn) return;
+      const action = btn.dataset.profileAction;
+      const pid = btn.dataset.profileId;
+      if (action === "switch") {
+        switchProfile(pid);
+      } else if (action === "unlock") {
+        state.pendingUnlockProfileId = pid;
+        renderProfileDialog();
+        $("unlock-password-input").focus();
+      } else if (action === "lock") {
+        lockProfile(pid);
+        renderProfileDialog();
+      }
+    });
+
+    $("btn-cancel-unlock").addEventListener("click", () => {
+      state.pendingUnlockProfileId = null;
+      renderProfileDialog();
+    });
+
+    $("profile-unlock-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const targetId = state.pendingUnlockProfileId || state.activeProfileId;
+      const target = getProfileById(targetId);
+      const pw = $("unlock-password-input").value;
+      const errEl = $("unlock-error");
+      if (!target || !pw) return;
+
+      const candidateHash = await hashPassword(pw, target.passwordSalt);
+      if (candidateHash !== target.passwordHash) {
+        errEl.textContent = "Contraseña incorrecta. Probá de nuevo.";
+        errEl.hidden = false;
+        $("unlock-password-input").select();
+        return;
+      }
+
+      errEl.hidden = true;
+      markProfileUnlocked(target);
+      state.pendingUnlockProfileId = null;
+      if (target.id !== state.activeProfileId) {
+        await switchProfile(target.id);
+      } else {
+        updateProfileChip();
+        renderActiveView();
+        dlg.close();
+        showToast(`Perfil de ${target.name} desbloqueado`);
+      }
+    });
+
+    $("profile-password-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const active = getActiveProfile();
+      const errEl = $("security-error");
+      errEl.hidden = true;
+
+      if (!isProfileUnlocked(active)) {
+        errEl.textContent = "Desbloqueá el perfil antes de cambiar la contraseña.";
+        errEl.hidden = false;
+        return;
+      }
+
+      const currentPw = $("pw-current").value;
+      const newPw = $("pw-new").value;
+      const confirmPw = $("pw-confirm").value;
+
+      if (isProfileProtected(active)) {
+        const curHash = await hashPassword(currentPw, active.passwordSalt);
+        if (curHash !== active.passwordHash) {
+          errEl.textContent = "La contraseña actual no coincide.";
+          errEl.hidden = false;
+          $("pw-current").focus();
+          return;
+        }
+      }
+
+      if (newPw.length < 4) {
+        errEl.textContent = "Usá al menos 4 caracteres.";
+        errEl.hidden = false;
+        $("pw-new").focus();
+        return;
+      }
+
+      if (newPw !== confirmPw) {
+        errEl.textContent = "Las contraseñas nuevas no coinciden.";
+        errEl.hidden = false;
+        $("pw-confirm").focus();
+        return;
+      }
+
+      const salt = generateSalt();
+      const hash = await hashPassword(newPw, salt);
+      active.passwordSalt = salt;
+      active.passwordHash = hash;
+      active.updatedAt = new Date().toISOString();
+
+      markProfileUnlocked(active);
+      persistProfiles(true);
+      $("profile-password-form").reset();
+      renderProfileDialog();
+      showToast(`Contraseña guardada para ${active.name}`);
+      scheduleAutoSync();
+    });
+
+    $("create-profile-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errEl = $("create-profile-error");
+      errEl.hidden = true;
+
+      const name = $("new-profile-name").value.trim();
+      const pw = $("new-profile-pw").value;
+      const pw2 = $("new-profile-pw-confirm").value;
+
+      if (!name) {
+        errEl.textContent = "Ingresá un nombre para el perfil.";
+        errEl.hidden = false;
+        return;
+      }
+      if (pw.length < 4) {
+        errEl.textContent = "La contraseña debe tener al menos 4 caracteres.";
+        errEl.hidden = false;
+        return;
+      }
+      if (pw !== pw2) {
+        errEl.textContent = "Las contraseñas no coinciden.";
+        errEl.hidden = false;
+        return;
+      }
+
+      const slugBase = normalizeText(name).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 20) || "user";
+      const existingIds = new Set(getProfilesList().map((p) => p.id));
+      let id = slugBase;
+      let suffix = 2;
+      while (existingIds.has(id)) {
+        id = `${slugBase}-${suffix++}`;
+      }
+
+      const salt = generateSalt();
+      const hash = await hashPassword(pw, salt);
+      const now = new Date().toISOString();
+      const newProfile = {
+        id,
+        name,
+        workoutsPath: `data/profiles/${id}/workouts.json`,
+        habitsPath: `data/profiles/${id}/habits.json`,
+        passwordHash: hash,
+        passwordSalt: salt,
+        createdAt: now,
+        updatedAt: now,
+      };
+
+      state.profilesData.profiles.push(newProfile);
+      markProfileUnlocked(newProfile);
+      persistProfiles(true);
+
+      $("create-profile-form").reset();
+      $("create-profile-details").open = false;
+
+      await switchProfile(newProfile.id);
+      scheduleAutoSync();
+    });
+  }
+
+  /* ==========================================================================
+     GitHub Multi-File Bidirectional Sync (profiles + workouts + habits + ideas)
      ========================================================================== */
 
   function getGhConfig() {
@@ -2301,7 +2869,8 @@
       state.localSessions.length +
       state.deletedIds.size +
       (state.habitsDirty ? 1 : 0) +
-      (state.ideasDirty ? 1 : 0)
+      (state.ideasDirty ? 1 : 0) +
+      (state.profilesDirty ? 1 : 0)
     );
   }
 
@@ -2340,9 +2909,9 @@
     }, 1500);
   }
 
-  function cacheBaseSessions(list) {
+  function cacheBaseSessions(list, profileId = state.activeProfileId) {
     try {
-      localStorage.setItem(STORAGE_KEYS.CACHED_BASE, JSON.stringify(list));
+      localStorage.setItem(profileStorageKey(STORAGE_KEYS.CACHED_BASE, profileId), JSON.stringify(list));
     } catch {
       // storage quota full; safe to ignore
     }
@@ -2418,13 +2987,36 @@
     let pushedAnything = false;
 
     try {
-      // 1. Workouts
-      const remoteWorkouts = await fetchGitHubJsonFile(repo, token, "data/workouts.json");
-      if (!Array.isArray(remoteWorkouts.data)) throw new Error("Formato remoto de workouts inválido");
+      // 1. Profiles manifest
+      const remoteProfiles = await fetchGitHubJsonFile(repo, token, "data/profiles.json", { allowMissing: true });
+      const mergedProfiles = mergeProfilesData(remoteProfiles.data, state.profilesData);
+      state.profilesData = mergedProfiles;
+      if ((state.profilesDirty || !remoteProfiles.sha) && !pullOnly) {
+        await putGitHubJsonFile(
+          repo,
+          token,
+          "data/profiles.json",
+          mergedProfiles,
+          remoteProfiles.sha,
+          `chore: sync profiles (${todayISO()})`
+        );
+        persistProfiles(false);
+        pushedAnything = true;
+      } else {
+        persistProfiles(state.profilesDirty);
+      }
+
+      const activeProfile = getActiveProfile();
+      const canPushProfile = !pullOnly && isProfileUnlocked(activeProfile);
+
+      // 2. Active profile workouts
+      const workoutsPath = activeProfile.workoutsPath || "data/workouts.json";
+      const remoteWorkouts = await fetchGitHubJsonFile(repo, token, workoutsPath, { allowMissing: true });
+      const remoteSessions = Array.isArray(remoteWorkouts.data) ? remoteWorkouts.data : [];
       const hasWorkoutChanges = state.localSessions.length > 0 || state.deletedIds.size > 0;
 
       const byId = new Map();
-      for (const s of remoteWorkouts.data) {
+      for (const s of remoteSessions) {
         if (!state.deletedIds.has(s.id)) byId.set(s.id, s);
       }
       for (const s of state.localSessions) {
@@ -2437,14 +3029,14 @@
         `${a.date} ${a.time || "00:00"}`.localeCompare(`${b.date} ${b.time || "00:00"}`)
       );
 
-      if (hasWorkoutChanges && !pullOnly) {
+      if ((hasWorkoutChanges || !remoteWorkouts.sha) && canPushProfile) {
         await putGitHubJsonFile(
           repo,
           token,
-          "data/workouts.json",
+          workoutsPath,
           mergedWorkouts,
           remoteWorkouts.sha,
-          `chore: sync gym workouts (${todayISO()})`
+          `chore: sync ${activeProfile.id} workouts (${todayISO()})`
         );
         state.localSessions = [];
         state.deletedIds.clear();
@@ -2452,20 +3044,21 @@
         pushedAnything = true;
       }
       state.baseSessions = mergedWorkouts;
-      cacheBaseSessions(mergedWorkouts);
+      cacheBaseSessions(mergedWorkouts, activeProfile.id);
 
-      // 2. Habits
-      const remoteHabits = await fetchGitHubJsonFile(repo, token, "data/habits.json", { allowMissing: true });
+      // 3. Active profile habits
+      const habitsPath = activeProfile.habitsPath || "data/habits.json";
+      const remoteHabits = await fetchGitHubJsonFile(repo, token, habitsPath, { allowMissing: true });
       const mergedHabits = mergeHabitsData(remoteHabits.data, state.habitsData);
       state.habitsData = mergedHabits;
-      if ((state.habitsDirty || !remoteHabits.sha) && !pullOnly) {
+      if ((state.habitsDirty || !remoteHabits.sha) && canPushProfile) {
         await putGitHubJsonFile(
           repo,
           token,
-          "data/habits.json",
+          habitsPath,
           mergedHabits,
           remoteHabits.sha,
-          `chore: sync daily habits (${todayISO()})`
+          `chore: sync ${activeProfile.id} habits (${todayISO()})`
         );
         persistHabits(false);
         pushedAnything = true;
@@ -2473,7 +3066,7 @@
         persistHabits(state.habitsDirty);
       }
 
-      // 3. Ideas
+      // 4. Shared app ideas
       const remoteIdeas = await fetchGitHubJsonFile(repo, token, "data/ideas.json", { allowMissing: true });
       const mergedIdeas = mergeIdeasLists(remoteIdeas.data, state.ideas);
       state.ideas = mergedIdeas;
@@ -2493,6 +3086,7 @@
       }
 
       state.syncStatus = "synced";
+      updateProfileChip();
       updateSyncPill();
       updateHeaderStats();
       refreshDatalists();
@@ -2568,6 +3162,7 @@
       if (action === "repeat") {
         loadSessionIntoDraft(session, false);
       } else if (action === "edit") {
+        if (!ensureProfileUnlocked()) return;
         loadSessionIntoDraft(session, true);
       } else if (action === "copy") {
         try {
@@ -2577,6 +3172,7 @@
           showToast("No se pudo copiar");
         }
       } else if (action === "delete") {
+        if (!ensureProfileUnlocked()) return;
         if (!confirm(`¿Borrar la sesión del ${formatDateHuman(session.date)}?`)) return;
         state.localSessions = state.localSessions.filter((s) => s.id !== sessionId);
         if (state.baseSessions.some((s) => s.id === sessionId)) {
@@ -2596,21 +3192,27 @@
     });
 
     $("btn-export-json").addEventListener("click", () => {
+      const p = getActiveProfile();
       const merged = getMergedSessions()
         .map(({ isLocal, ...rest }) => rest)
         .sort((a, b) => `${a.date} ${a.time || "00:00"}`.localeCompare(`${b.date} ${b.time || "00:00"}`));
-      downloadJsonFile("workouts.json", merged);
-      showToast("workouts.json descargado");
+      downloadJsonFile(`${p.id}-workouts.json`, merged);
+      showToast(`${p.id}-workouts.json descargado`);
     });
 
     $("btn-export-habits").addEventListener("click", () => {
-      downloadJsonFile("habits.json", state.habitsData);
-      showToast("habits.json descargado");
+      const p = getActiveProfile();
+      downloadJsonFile(`${p.id}-habits.json`, state.habitsData);
+      showToast(`${p.id}-habits.json descargado`);
     });
 
     $("input-import-json").addEventListener("change", async (e) => {
       const file = e.target.files[0];
       if (!file) return;
+      if (!ensureProfileUnlocked()) {
+        e.target.value = "";
+        return;
+      }
       try {
         const text = await file.text();
         const parsed = JSON.parse(text);
@@ -2667,28 +3269,39 @@
      ========================================================================== */
 
   function updateHeaderStats() {
+    const profile = getActiveProfile();
+    if (!isProfileUnlocked(profile)) {
+      $("header-stats").textContent = `${profile.name} · bloqueado`;
+      updateSyncPill();
+      return;
+    }
     const sessions = getMergedSessions();
     const totalSets = sessions.reduce(
       (sum, s) => sum + s.exercises.reduce((a, e) => a + (e.sets ? e.sets.length : 0), 0),
       0
     );
-    $("header-stats").textContent = `${sessions.length} sesiones · ${totalSets.toLocaleString("es-AR")} series`;
+    $("header-stats").textContent = `${profile.name} · ${sessions.length} sesiones · ${totalSets.toLocaleString("es-AR")} series`;
     updateSyncPill();
   }
 
-  async function loadStaticJsonFiles() {
+  async function loadStaticProfileFiles(profile = getActiveProfile()) {
+    const workoutsUrl = `./${profile.workoutsPath || "data/workouts.json"}`;
+    const habitsUrl = `./${profile.habitsPath || "data/habits.json"}`;
+
     try {
-      const res = await fetch("./data/workouts.json", { cache: "no-cache" });
+      const res = await fetch(workoutsUrl, { cache: "no-cache" });
       if (res.ok) {
         state.baseSessions = await res.json();
-        cacheBaseSessions(state.baseSessions);
+        cacheBaseSessions(state.baseSessions, profile.id);
+      } else if (res.status === 404) {
+        state.baseSessions = [];
       }
     } catch {
       // offline fallback to cached base
     }
 
     try {
-      const res = await fetch("./data/habits.json", { cache: "no-cache" });
+      const res = await fetch(habitsUrl, { cache: "no-cache" });
       if (res.ok) {
         const remoteHabits = await res.json();
         state.habitsData = mergeHabitsData(remoteHabits, state.habitsData);
@@ -2697,6 +3310,21 @@
     } catch {
       // offline fallback to local habits
     }
+  }
+
+  async function loadStaticJsonFiles() {
+    try {
+      const res = await fetch("./data/profiles.json", { cache: "no-cache" });
+      if (res.ok) {
+        const remoteProfiles = await res.json();
+        state.profilesData = mergeProfilesData(remoteProfiles, state.profilesData);
+        persistProfiles(state.profilesDirty);
+      }
+    } catch {
+      // offline fallback
+    }
+
+    await loadStaticProfileFiles(getActiveProfile());
 
     try {
       const res = await fetch("./data/ideas.json", { cache: "no-cache" });
@@ -2718,16 +3346,10 @@
       btn.addEventListener("click", () => switchView(btn.dataset.view));
     });
 
-    // 1. Cargar configuración local y caché offline inmediatamente
-    loadStorage();
-    try {
-      const cached = JSON.parse(localStorage.getItem(STORAGE_KEYS.CACHED_BASE) || "null");
-      if (Array.isArray(cached) && cached.length > 0) {
-        state.baseSessions = cached;
-      }
-    } catch {
-      // ignore
-    }
+    // 1. Cargar perfiles, configuración global y caché offline del perfil activo
+    loadGlobalStorage();
+    loadProfileStorage(state.activeProfileId);
+    updateProfileChip();
 
     // 2. Cargar datos actualizados (GitHub API instantáneo si hay token, o ./data/*.json)
     const { token } = getGhConfig();
@@ -2740,15 +3362,17 @@
       await loadStaticJsonFiles();
     }
 
+    updateProfileChip();
     updateHeaderStats();
     updateIdeasNavBadge();
     refreshDatalists();
+    initProfileEvents();
     initLoggerEvents();
     initHabitsEvents();
     initProgressEvents();
     initHistoryEvents();
     initIdeasEvents();
-    renderLoggerView();
+    renderActiveView();
   }
 
   init();
