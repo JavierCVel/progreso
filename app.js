@@ -26,10 +26,11 @@
         name: "Javi",
         workoutsPath: "data/workouts.json",
         habitsPath: "data/habits.json",
-        passwordHash: null,
-        passwordSalt: null,
+        passwordHash: "4fb06f3a03471d1dc8a7331cda03e1fea05008e4a6ae85e0d9c04999c9d98b34",
+        passwordSalt: "fd19169204de6cd6d633e689",
+        passwordRevision: 1,
         createdAt: "2026-12-23T00:00:00.000Z",
-        updatedAt: "2026-12-23T00:00:00.000Z",
+        updatedAt: "2026-12-23T21:25:00.000Z",
       },
       {
         id: "edu",
@@ -38,6 +39,7 @@
         habitsPath: "data/profiles/edu/habits.json",
         passwordHash: null,
         passwordSalt: null,
+        passwordRevision: 0,
         createdAt: "2026-12-23T00:00:00.000Z",
         updatedAt: "2026-12-23T00:00:00.000Z",
       },
@@ -367,10 +369,16 @@
           byId.set(p.id, { ...p });
           order.push(p.id);
         } else {
-          const prevTs = prev.updatedAt || prev.createdAt || "";
-          const curTs = p.updatedAt || p.createdAt || "";
-          if (curTs >= prevTs) {
+          const prevRev = Number(prev.passwordRevision) || 0;
+          const curRev = Number(p.passwordRevision) || 0;
+          if (curRev > prevRev) {
             byId.set(p.id, { ...prev, ...p });
+          } else if (curRev === prevRev) {
+            const prevTs = prev.updatedAt || prev.createdAt || "";
+            const curTs = p.updatedAt || p.createdAt || "";
+            if (curTs >= prevTs) {
+              byId.set(p.id, { ...prev, ...p });
+            }
           }
         }
       }
