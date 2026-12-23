@@ -21705,5 +21705,345 @@
         "raw": "letras TYW nados"
       }
     ]
+  },
+  {
+    "id": "loc-2026-12-15-1841-g0g",
+    "date": "2026-12-15",
+    "time": "18:41",
+    "gym": "manantial",
+    "tag": "pierna",
+    "source": "web",
+    "exercises": [
+      {
+        "name": "Sillón isquios",
+        "rawName": "Sillón isquios",
+        "sets": [
+          {
+            "reps": 20,
+            "weight": 38.6
+          },
+          {
+            "reps": 20,
+            "weight": 38.6
+          },
+          {
+            "reps": 15,
+            "weight": 44.6
+          }
+        ],
+        "note": null,
+        "raw": "(20+20)x38,6 + 15x44,6 sillón isquios"
+      },
+      {
+        "name": "Sentadilla smith",
+        "rawName": "Sentadilla smith",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 10
+          },
+          {
+            "reps": 10,
+            "weight": 10
+          },
+          {
+            "reps": 10,
+            "weight": 15
+          }
+        ],
+        "note": null,
+        "raw": "(10+10)x10 + 10x15 sentadilla smith"
+      },
+      {
+        "name": "Gemelos prensa",
+        "rawName": "Gemelos prensa",
+        "sets": [
+          {
+            "reps": 15,
+            "weight": 89
+          },
+          {
+            "reps": 15,
+            "weight": 89
+          },
+          {
+            "reps": 15,
+            "weight": 94
+          }
+        ],
+        "note": null,
+        "raw": "(15+15)x89 + 15x94 gemelos prensa"
+      }
+    ]
+  },
+  {
+    "id": "loc-2026-12-16-2109-fds",
+    "date": "2026-12-16",
+    "time": "21:09",
+    "gym": "el club",
+    "tag": "",
+    "source": "web",
+    "exercises": [
+      {
+        "name": "Movilidad hombros",
+        "rawName": "Movilidad hombros",
+        "sets": [
+          {
+            "reps": 20,
+            "weight": 0
+          }
+        ],
+        "note": null,
+        "raw": "20x0 movilidad hombros"
+      },
+      {
+        "name": "Hammer",
+        "rawName": "Hammer",
+        "sets": [
+          {
+            "reps": 20,
+            "weight": 25
+          },
+          {
+            "reps": 11,
+            "weight": 25
+          },
+          {
+            "reps": 7,
+            "weight": 25
+          }
+        ],
+        "note": null,
+        "raw": "(20+11+7)x25 hammer"
+      },
+      {
+        "name": "Letras TYW nados",
+        "rawName": "Letras TYW nados",
+        "sets": [
+          {
+            "reps": 20,
+            "weight": 0
+          },
+          {
+            "reps": 20,
+            "weight": 0
+          }
+        ],
+        "note": null,
+        "raw": "(20+20)x0 letras tyw nados"
+      }
+    ]
+  },
+  {
+    "id": "loc-2026-12-18-1747-zgd",
+    "date": "2026-12-18",
+    "time": "17:47",
+    "gym": "manantial",
+    "tag": "pierna",
+    "source": "web",
+    "exercises": [
+      {
+        "name": "Sentadilla smith",
+        "rawName": "Sentadilla smith",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 15
+          },
+          {
+            "reps": 8,
+            "weight": 15
+          },
+          {
+            "reps": 6,
+            "weight": 15
+          }
+        ],
+        "note": null,
+        "raw": "(10+8+6)x15 sentadilla smith"
+      },
+      {
+        "name": "Sillón isquios",
+        "rawName": "Sillón isquios",
+        "sets": [
+          {
+            "reps": 16,
+            "weight": 44.6
+          },
+          {
+            "reps": 16,
+            "weight": 44.6
+          },
+          {
+            "reps": 16,
+            "weight": 44.6
+          }
+        ],
+        "note": null,
+        "raw": "(16+16+16)x44,6 sillón isquios"
+      },
+      {
+        "name": "Gemelos prensa 45",
+        "rawName": "Gemelos prensa 45",
+        "sets": [
+          {
+            "reps": 15,
+            "weight": 170
+          },
+          {
+            "reps": 15,
+            "weight": 170
+          },
+          {
+            "reps": 15,
+            "weight": 170
+          }
+        ],
+        "note": null,
+        "raw": "(15+15+15)x170 gemelos prensa 45"
+      }
+    ]
+  },
+  {
+    "id": "loc-2026-12-20-2059-ao0",
+    "date": "2026-12-20",
+    "time": "20:59",
+    "gym": "el club",
+    "tag": "torso",
+    "source": "web",
+    "exercises": [
+      {
+        "name": "Movilidad hombros",
+        "rawName": "Movilidad hombros",
+        "sets": [
+          {
+            "reps": 20,
+            "weight": 0
+          }
+        ],
+        "note": null,
+        "raw": "20x0 movilidad hombros"
+      },
+      {
+        "name": "Letras TYW nados",
+        "rawName": "Letras TYW nados",
+        "sets": [
+          {
+            "reps": 20,
+            "weight": 0
+          },
+          {
+            "reps": 20,
+            "weight": 0
+          },
+          {
+            "reps": 20,
+            "weight": 0
+          }
+        ],
+        "note": null,
+        "raw": "(20+20+20)x0 letras tyw nados"
+      },
+      {
+        "name": "Tirón",
+        "rawName": "Tirón",
+        "sets": [
+          {
+            "reps": 15,
+            "weight": 20
+          },
+          {
+            "reps": 15,
+            "weight": 20
+          },
+          {
+            "reps": 15,
+            "weight": 20
+          }
+        ],
+        "note": null,
+        "raw": "(15+15+15)x20 tirón"
+      },
+      {
+        "name": "Tríceps uni polea",
+        "rawName": "Tríceps uni polea",
+        "sets": [
+          {
+            "reps": 25,
+            "weight": 2.5
+          },
+          {
+            "reps": 22,
+            "weight": 2.5
+          },
+          {
+            "reps": 17,
+            "weight": 2.5
+          }
+        ],
+        "note": null,
+        "raw": "(25+22+17)x2,5 tríceps uni polea"
+      },
+      {
+        "name": "Vuelos polea alta",
+        "rawName": "Vuelos polea alta",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 2.5
+          },
+          {
+            "reps": 10,
+            "weight": 2.5
+          },
+          {
+            "reps": 10,
+            "weight": 2.5
+          }
+        ],
+        "note": null,
+        "raw": "(10+10+10)x2,5 vuelos polea alta"
+      },
+      {
+        "name": "Hammer",
+        "rawName": "Hammer",
+        "sets": [
+          {
+            "reps": 13,
+            "weight": 30
+          },
+          {
+            "reps": 9,
+            "weight": 30
+          },
+          {
+            "reps": 8,
+            "weight": 30
+          }
+        ],
+        "note": null,
+        "raw": "(13+9+8)x30 hammer"
+      },
+      {
+        "name": "Bíceps mancuernas",
+        "rawName": "Bíceps mancuernas",
+        "sets": [
+          {
+            "reps": 15,
+            "weight": 7.5
+          },
+          {
+            "reps": 12,
+            "weight": 7.5
+          },
+          {
+            "reps": 11,
+            "weight": 7.5
+          }
+        ],
+        "note": null,
+        "raw": "(15+12+11)x7,5 bíceps mancuernas"
+      }
+    ]
   }
 ]
