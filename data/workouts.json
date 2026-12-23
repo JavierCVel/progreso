@@ -22045,5 +22045,95 @@
         "raw": "(15+12+11)x7,5 bíceps mancuernas"
       }
     ]
+  },
+  {
+    "id": "loc-2026-12-23-2018-nfy",
+    "date": "2026-12-23",
+    "time": "20:18",
+    "gym": "el club",
+    "tag": "pierna",
+    "source": "web",
+    "exercises": [
+      {
+        "name": "Sentadilla smith",
+        "rawName": "Sentadilla smith",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 30
+          },
+          {
+            "reps": 8,
+            "weight": 30
+          },
+          {
+            "reps": 6,
+            "weight": 30
+          }
+        ],
+        "note": null,
+        "raw": "(10+8+6)x30 sentadilla smith"
+      },
+      {
+        "name": "Gemelos prensa",
+        "rawName": "Gemelos prensa",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 110
+          },
+          {
+            "reps": 12,
+            "weight": 110
+          },
+          {
+            "reps": 12,
+            "weight": 110
+          }
+        ],
+        "note": null,
+        "raw": "(10+12+12)x110 gemelos prensa"
+      },
+      {
+        "name": "Sillón isquios",
+        "rawName": "Sillón isquios",
+        "sets": [
+          {
+            "reps": 15,
+            "weight": 35
+          },
+          {
+            "reps": 15,
+            "weight": 35
+          },
+          {
+            "reps": 15,
+            "weight": 35
+          }
+        ],
+        "note": null,
+        "raw": "(15+15+15)x35 sillón isquios"
+      },
+      {
+        "name": "Aductores",
+        "rawName": "Aductores",
+        "sets": [
+          {
+            "reps": 16,
+            "weight": 20
+          },
+          {
+            "reps": 20,
+            "weight": 20
+          },
+          {
+            "reps": 20,
+            "weight": 20
+          }
+        ],
+        "note": null,
+        "raw": "(16+20+20)x20 aductores"
+      }
+    ]
   }
 ]
