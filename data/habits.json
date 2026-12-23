@@ -1,0 +1,19 @@
+{
+  "habits": [
+    {
+      "id": "hab-crea",
+      "name": "crea",
+      "createdAt": "2026-12-23",
+      "updatedAt": "2026-12-23T00:00:00.000Z",
+      "archived": false
+    },
+    {
+      "id": "hab-min",
+      "name": "min",
+      "createdAt": "2026-12-23",
+      "updatedAt": "2026-12-23T00:00:00.000Z",
+      "archived": false
+    }
+  ],
+  "logs": {}
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "idea-roadmap-excel-gym",
+    "text": "Cargar historial del gym desde el Excel de progreso (solo mis hojas personales, ej. Javi gym, descartando hojas de otras personas)",
+    "area": "Datos",
+    "status": "pending",
+    "createdAt": "2026-12-23T00:00:00.000Z",
+    "updatedAt": "2026-12-23T00:00:00.000Z"
+  },
+  {
+    "id": "idea-roadmap-missing-gyms",
+    "text": "Herramienta visual para asignar en lote el gimnasio a los entrenamientos que quedaron sin sede (171 sesiones sin gym)",
+    "area": "Datos",
+    "status": "pending",
+    "createdAt": "2026-12-23T00:00:00.000Z",
+    "updatedAt": "2026-12-23T00:00:00.000Z"
+  },
+  {
+    "id": "idea-roadmap-pulley-ratio",
+    "text": "Registrar ventaja mecánica / relación de poleas en ejercicios con cable para explicar y normalizar saltos grandes de peso entre sesiones",
+    "area": "Progreso",
+    "status": "pending",
+    "createdAt": "2026-12-23T00:00:00.000Z",
+    "updatedAt": "2026-12-23T00:00:00.000Z"
+  },
+  {
+    "id": "idea-roadmap-visual-cleanup",
+    "text": "Vista visual y cómoda para revisar, corregir datos históricos y explorar entrenamientos más fácilmente",
+    "area": "UI",
+    "status": "pending",
+    "createdAt": "2026-12-23T00:00:00.000Z",
+    "updatedAt": "2026-12-23T00:00:00.000Z"
+  }
+]

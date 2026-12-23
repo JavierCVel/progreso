@@ -8,6 +8,18 @@
     DRAFT: "pg_draft_session_v1",
     THEME: "pg_theme_v1",
     GH_CONFIG: "pg_gh_config_v1",
+    HABITS_DATA: "pg_habits_data_v1",
+    HABITS_DIRTY: "pg_habits_dirty_v1",
+    IDEAS_DATA: "pg_ideas_data_v1",
+    IDEAS_DIRTY: "pg_ideas_dirty_v1",
+  };
+
+  const DEFAULT_HABITS_DATA = {
+    habits: [
+      { id: "hab-crea", name: "crea", createdAt: "2026-12-23", updatedAt: "2026-12-23T00:00:00.000Z", archived: false },
+      { id: "hab-min", name: "min", createdAt: "2026-12-23", updatedAt: "2026-12-23T00:00:00.000Z", archived: false },
+    ],
+    logs: {},
   };
 
   const MONTHS_ES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
@@ -26,6 +38,17 @@
     chartMetric: "both",
     historyLimit: 25,
     syncStatus: "idle", // "idle" | "syncing" | "synced" | "pending" | "error"
+    syncInFlight: false,
+    syncQueued: false,
+    syncDebounceTimer: null,
+    habitsData: { habits: [], logs: {} },
+    habitsDirty: false,
+    habitSelectedDate: "",
+    habitRangeDays: 14,
+    ideas: [],
+    ideasDirty: false,
+    ideasFilter: "pending",
+    editingIdeaId: null,
     timer: {
       preset: 120,
       remaining: 120,
@@ -46,6 +69,15 @@
     const y = now.getFullYear();
     const m = String(now.getMonth() + 1).padStart(2, "0");
     const d = String(now.getDate()).padStart(2, "0");
+    return `${y}-${m}-${d}`;
+  }
+
+  function addDaysISO(iso, deltaDays) {
+    const dt = parseISODate(iso);
+    dt.setDate(dt.getDate() + deltaDays);
+    const y = dt.getFullYear();
+    const m = String(dt.getMonth() + 1).padStart(2, "0");
+    const d = String(dt.getDate()).padStart(2, "0");
     return `${y}-${m}-${d}`;
   }
 
@@ -238,6 +270,27 @@
     } catch {
       // ignore
     }
+
+    try {
+      const hab = JSON.parse(localStorage.getItem(STORAGE_KEYS.HABITS_DATA) || "null");
+      if (hab && Array.isArray(hab.habits) && hab.logs && typeof hab.logs === "object") {
+        state.habitsData = hab;
+      } else {
+        state.habitsData = JSON.parse(JSON.stringify(DEFAULT_HABITS_DATA));
+      }
+    } catch {
+      state.habitsData = JSON.parse(JSON.stringify(DEFAULT_HABITS_DATA));
+    }
+    state.habitsDirty = localStorage.getItem(STORAGE_KEYS.HABITS_DIRTY) === "1";
+    state.habitSelectedDate = todayISO();
+
+    try {
+      const ideas = JSON.parse(localStorage.getItem(STORAGE_KEYS.IDEAS_DATA) || "null");
+      state.ideas = Array.isArray(ideas) ? ideas : [];
+    } catch {
+      state.ideas = [];
+    }
+    state.ideasDirty = localStorage.getItem(STORAGE_KEYS.IDEAS_DIRTY) === "1";
   }
 
   function createEmptyDraft() {
@@ -257,6 +310,31 @@
 
   function persistDraft() {
     localStorage.setItem(STORAGE_KEYS.DRAFT, JSON.stringify(state.draft));
+  }
+
+  function persistHabits(markDirty = true) {
+    localStorage.setItem(STORAGE_KEYS.HABITS_DATA, JSON.stringify(state.habitsData));
+    if (markDirty) {
+      state.habitsDirty = true;
+      localStorage.setItem(STORAGE_KEYS.HABITS_DIRTY, "1");
+    } else {
+      state.habitsDirty = false;
+      localStorage.removeItem(STORAGE_KEYS.HABITS_DIRTY);
+    }
+    updateSyncPill();
+  }
+
+  function persistIdeas(markDirty = true) {
+    localStorage.setItem(STORAGE_KEYS.IDEAS_DATA, JSON.stringify(state.ideas));
+    if (markDirty) {
+      state.ideasDirty = true;
+      localStorage.setItem(STORAGE_KEYS.IDEAS_DIRTY, "1");
+    } else {
+      state.ideasDirty = false;
+      localStorage.removeItem(STORAGE_KEYS.IDEAS_DIRTY);
+    }
+    updateIdeasNavBadge();
+    updateSyncPill();
   }
 
   function getMergedSessions() {
@@ -363,21 +441,32 @@
     }
   }
 
+  function renderActiveView() {
+    if (state.activeView === "habitos") {
+      renderHabitsView();
+    } else if (state.activeView === "progreso") {
+      renderProgressView();
+    } else if (state.activeView === "historial") {
+      renderHistoryView();
+    } else if (state.activeView === "ideas") {
+      renderIdeasView();
+    } else {
+      renderLoggerView();
+    }
+  }
+
   function switchView(viewName) {
     state.activeView = viewName;
     document.querySelectorAll(".view-panel").forEach((el) => {
       el.classList.toggle("is-active", el.id === `view-${viewName}`);
     });
     document.querySelectorAll("[data-view]").forEach((btn) => {
-      btn.classList.toggle("is-active", btn.dataset.view === viewName);
+      const isActive = btn.dataset.view === viewName;
+      btn.classList.toggle("is-active", isActive);
+      if (isActive) btn.setAttribute("aria-current", "page");
+      else btn.removeAttribute("aria-current");
     });
-    if (viewName === "progreso") {
-      renderProgressView();
-    } else if (viewName === "historial") {
-      renderHistoryView();
-    } else {
-      renderLoggerView();
-    }
+    renderActiveView();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -1435,8 +1524,8 @@
       moreBtn.hidden = true;
     }
 
-    const localCount = state.localSessions.length + state.deletedIds.size;
-    $("local-changes-badge").textContent = localCount === 0 ? "Sin cambios locales" : `${localCount} cambios locales`;
+    const localCount = getPendingSyncCount();
+    $("local-changes-badge").textContent = localCount === 0 ? "Sin cambios locales" : `${localCount} pendientes de sync`;
   }
 
   function loadSessionIntoDraft(session, isEdit) {
@@ -1459,6 +1548,726 @@
     switchView("registrar");
     showToast(isEdit ? "Editando sesión" : "Rutina cargada para hoy");
   }
+
+  /* ==========================================================================
+     VIEW: Habits ("Hábitos diarios")
+     ========================================================================== */
+
+  function normalizeHabitLogEntry(raw) {
+    if (!raw) return null;
+    if (typeof raw === "string") {
+      return raw === "done" || raw === "missed" ? { status: raw, updatedAt: "1970-01-01T00:00:00.000Z" } : null;
+    }
+    if (typeof raw === "object") {
+      const status = raw.status === "done" || raw.status === "missed" ? raw.status : null;
+      return { status, updatedAt: raw.updatedAt || "1970-01-01T00:00:00.000Z" };
+    }
+    return null;
+  }
+
+  function getHabitStatus(dateIso, habitId) {
+    const dayMap = state.habitsData.logs?.[dateIso];
+    if (!dayMap) return null;
+    const entry = normalizeHabitLogEntry(dayMap[habitId]);
+    return entry ? entry.status : null;
+  }
+
+  function getActiveHabits() {
+    return (state.habitsData.habits || []).filter((h) => !h.archived && !h.deleted);
+  }
+
+  function setHabitStatus(dateIso, habitId, nextStatus) {
+    if (!state.habitsData.logs) state.habitsData.logs = {};
+    if (!state.habitsData.logs[dateIso]) state.habitsData.logs[dateIso] = {};
+    state.habitsData.logs[dateIso][habitId] = {
+      status: nextStatus === "done" || nextStatus === "missed" ? nextStatus : null,
+      updatedAt: new Date().toISOString(),
+    };
+    persistHabits(true);
+    renderHabitsView();
+    scheduleAutoSync();
+  }
+
+  function computeHabitStreak(habitId) {
+    const today = todayISO();
+    let cursor = today;
+    const todayStatus = getHabitStatus(today, habitId);
+    if (todayStatus === "missed") return 0;
+    if (!todayStatus) {
+      cursor = addDaysISO(today, -1);
+    }
+    let streak = 0;
+    for (let i = 0; i < 3650; i++) {
+      if (getHabitStatus(cursor, habitId) === "done") {
+        streak += 1;
+        cursor = addDaysISO(cursor, -1);
+      } else {
+        break;
+      }
+    }
+    return streak;
+  }
+
+  function computeHabitWindowStats(habitId, days) {
+    const today = todayISO();
+    let done = 0;
+    let missed = 0;
+    for (let i = 0; i < days; i++) {
+      const iso = addDaysISO(today, -i);
+      const st = getHabitStatus(iso, habitId);
+      if (st === "done") done += 1;
+      else if (st === "missed") missed += 1;
+    }
+    const marked = done + missed;
+    const pct = marked > 0 ? Math.round((done / marked) * 100) : null;
+    return { done, missed, marked, pct };
+  }
+
+  function mergeHabitsData(remote, local) {
+    const r = remote && typeof remote === "object" ? remote : { habits: [], logs: {} };
+    const l = local && typeof local === "object" ? local : { habits: [], logs: {} };
+
+    const habitsById = new Map();
+    const order = [];
+    for (const src of [r.habits || [], l.habits || []]) {
+      for (const h of src) {
+        if (!h || !h.id) continue;
+        const prev = habitsById.get(h.id);
+        if (!prev) {
+          habitsById.set(h.id, { ...h });
+          order.push(h.id);
+        } else {
+          const prevTs = prev.updatedAt || prev.createdAt || "";
+          const curTs = h.updatedAt || h.createdAt || "";
+          if (curTs >= prevTs) {
+            habitsById.set(h.id, { ...prev, ...h });
+          }
+        }
+      }
+    }
+
+    const mergedLogs = {};
+    const allDates = new Set([...Object.keys(r.logs || {}), ...Object.keys(l.logs || {})]);
+    for (const dateIso of allDates) {
+      const rDay = (r.logs && r.logs[dateIso]) || {};
+      const lDay = (l.logs && l.logs[dateIso]) || {};
+      const mergedDay = {};
+      const allHids = new Set([...Object.keys(rDay), ...Object.keys(lDay)]);
+      for (const hid of allHids) {
+        const re = normalizeHabitLogEntry(rDay[hid]);
+        const le = normalizeHabitLogEntry(lDay[hid]);
+        if (re && le) {
+          mergedDay[hid] = le.updatedAt >= re.updatedAt ? le : re;
+        } else if (le) {
+          mergedDay[hid] = le;
+        } else if (re) {
+          mergedDay[hid] = re;
+        }
+      }
+      if (Object.keys(mergedDay).length > 0) {
+        mergedLogs[dateIso] = mergedDay;
+      }
+    }
+
+    return {
+      habits: order.map((id) => habitsById.get(id)),
+      logs: mergedLogs,
+    };
+  }
+
+  function renderHabitsView() {
+    const today = todayISO();
+    if (!state.habitSelectedDate || state.habitSelectedDate > today) {
+      state.habitSelectedDate = today;
+    }
+    const selDate = state.habitSelectedDate;
+    const isToday = selDate === today;
+    const isYesterday = selDate === addDaysISO(today, -1);
+
+    $("habit-day-label").textContent = isToday ? "Hoy" : isYesterday ? "Ayer" : formatDateHuman(selDate);
+    $("habit-day-sub").textContent = isToday || isYesterday ? formatDateHuman(selDate) : selDate;
+    $("habit-day-input").value = selDate;
+    $("habit-day-input").max = today;
+    $("habit-day-next").disabled = selDate >= today;
+    $("habit-day-today").hidden = isToday;
+
+    const activeHabits = getActiveHabits();
+
+    // 1. Check-in list for selected day
+    const checkinList = $("habit-checkin-list");
+    if (activeHabits.length === 0) {
+      checkinList.innerHTML = `
+        <div class="empty-state" style="padding: 20px;">
+          <strong>No tenés hábitos activos</strong>
+          <p>Agregá uno abajo para empezar a tachar día a día.</p>
+        </div>
+      `;
+    } else {
+      checkinList.innerHTML = activeHabits
+        .map((h) => {
+          const st = getHabitStatus(selDate, h.id);
+          const streak = computeHabitStreak(h.id);
+          const stats30 = computeHabitWindowStats(h.id, 30);
+          const streakText = streak > 0 ? `Racha: ${streak} ${streak === 1 ? "día" : "días"}` : "Sin racha";
+          const pctText = stats30.pct !== null ? `${stats30.pct}% (30d)` : "Sin registros aún";
+
+          return `
+            <div class="habit-row ${st === "done" ? "is-done" : st === "missed" ? "is-missed" : ""}" data-habit-id="${escapeHtml(h.id)}">
+              <div class="habit-row-info">
+                <span class="habit-row-name">${escapeHtml(h.name)}</span>
+                <div class="habit-row-meta">
+                  <span>${streakText}</span>
+                  <span>·</span>
+                  <span class="mono">${pctText}</span>
+                </div>
+              </div>
+              <div class="habit-row-actions">
+                <button
+                  type="button"
+                  class="habit-toggle-btn is-green-btn"
+                  data-habit-action="mark-done"
+                  aria-pressed="${st === "done" ? "true" : "false"}"
+                >
+                  <span aria-hidden="true">✓</span>
+                  <span>Cumplí</span>
+                </button>
+                <button
+                  type="button"
+                  class="habit-toggle-btn is-red-btn"
+                  data-habit-action="mark-missed"
+                  aria-pressed="${st === "missed" ? "true" : "false"}"
+                >
+                  <span aria-hidden="true">✕</span>
+                  <span>No</span>
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    // 2. KPI summary cards
+    const todayDone = activeHabits.filter((h) => getHabitStatus(today, h.id) === "done").length;
+    const todayMissed = activeHabits.filter((h) => getHabitStatus(today, h.id) === "missed").length;
+    let total30Done = 0;
+    let total30Missed = 0;
+    let bestStreak = 0;
+    let bestStreakName = "";
+
+    for (const h of activeHabits) {
+      const s30 = computeHabitWindowStats(h.id, 30);
+      total30Done += s30.done;
+      total30Missed += s30.missed;
+      const st = computeHabitStreak(h.id);
+      if (st > bestStreak) {
+        bestStreak = st;
+        bestStreakName = h.name;
+      }
+    }
+
+    const total30Marked = total30Done + total30Missed;
+    const total30Pct = total30Marked > 0 ? Math.round((total30Done / total30Marked) * 100) : null;
+
+    $("habit-kpis").innerHTML = `
+      <div class="kpi-card">
+        <div class="kpi-label">Hoy</div>
+        <div class="kpi-value">${todayDone}/${activeHabits.length}</div>
+        <div class="kpi-sub">${todayMissed > 0 ? `${todayMissed} en rojo` : todayDone === activeHabits.length && activeHabits.length > 0 ? "Día completo" : "En curso"}</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Cumplimiento 30d</div>
+        <div class="kpi-value">${total30Pct !== null ? `${total30Pct}%` : "—"}</div>
+        <div class="kpi-sub">${total30Done} verde · ${total30Missed} rojo</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Mejor racha</div>
+        <div class="kpi-value">${bestStreak} <span style="font-size:0.85rem;font-weight:500;">${bestStreak === 1 ? "día" : "días"}</span></div>
+        <div class="kpi-sub">${bestStreak > 0 ? escapeHtml(bestStreakName) : "Empezá hoy"}</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Hábitos activos</div>
+        <div class="kpi-value">${activeHabits.length}</div>
+        <div class="kpi-sub">Fuera del gym</div>
+      </div>
+    `;
+
+    // 3. Excel-style daily matrix (rows = days, cols = habits)
+    const days = state.habitRangeDays;
+    const thead = $("habit-matrix-head");
+    const tbody = $("habit-matrix-body");
+
+    if (activeHabits.length === 0) {
+      thead.innerHTML = "";
+      tbody.innerHTML = `<tr><td style="padding:24px;color:var(--ink-muted);">Agregá al menos un hábito para ver la planilla diaria.</td></tr>`;
+    } else {
+      thead.innerHTML = `
+        <tr>
+          <th scope="col">Día</th>
+          ${activeHabits
+            .map((h) => {
+              const s = computeHabitWindowStats(h.id, days);
+              const pctLabel = s.pct !== null ? `${s.pct}%` : "—";
+              return `<th scope="col">${escapeHtml(h.name)}<span class="habit-col-pct">${pctLabel}</span></th>`;
+            })
+            .join("")}
+        </tr>
+      `;
+
+      const rowsHtml = [];
+      for (let i = 0; i < days; i++) {
+        const iso = addDaysISO(today, -i);
+        const dt = parseISODate(iso);
+        const dayShort = `${DAYS_ES[dt.getDay()]} ${dt.getDate()} ${MONTHS_ES[dt.getMonth()]}`;
+        const subTag = i === 0 ? "Hoy" : i === 1 ? "Ayer" : String(dt.getFullYear());
+        const rowClass = [i === 0 ? "is-today" : "", iso === selDate ? "is-selected-day" : ""].filter(Boolean).join(" ");
+
+        const cellsHtml = activeHabits
+          .map((h) => {
+            const st = getHabitStatus(iso, h.id);
+            const cls = st === "done" ? "is-done" : st === "missed" ? "is-missed" : "is-empty";
+            const symbol = st === "done" ? "✓" : st === "missed" ? "✕" : "·";
+            const stateDesc = st === "done" ? "cumplido" : st === "missed" ? "no cumplido" : "sin marcar";
+            return `
+              <td>
+                <button
+                  type="button"
+                  class="habit-cell ${cls}"
+                  data-grid-date="${iso}"
+                  data-grid-habit="${escapeHtml(h.id)}"
+                  aria-label="${escapeHtml(h.name)}, ${dayShort}: ${stateDesc}. Tocar para cambiar."
+                >${symbol}</button>
+              </td>
+            `;
+          })
+          .join("");
+
+        rowsHtml.push(`
+          <tr class="${rowClass}">
+            <th scope="row">
+              <button type="button" class="habit-day-cell-btn" data-select-day="${iso}" title="Ver o editar este día arriba">
+                <span class="habit-day-cell-main">${dayShort}</span>
+                <span class="habit-day-cell-sub">${subTag}</span>
+              </button>
+            </th>
+            ${cellsHtml}
+          </tr>
+        `);
+      }
+      tbody.innerHTML = rowsHtml.join("");
+    }
+
+    // 4. Manage habits section
+    const allHabits = (state.habitsData.habits || []).filter((h) => !h.deleted);
+    $("manage-habits-count").textContent = String(allHabits.length);
+    $("manage-habits-list").innerHTML = allHabits
+      .map((h) => {
+        return `
+          <div class="manage-habit-item ${h.archived ? "is-archived" : ""}" data-manage-habit="${escapeHtml(h.id)}">
+            <div>
+              <strong>${escapeHtml(h.name)}</strong>
+              ${h.archived ? `<span class="badge" style="margin-left:6px;">Archivado</span>` : ""}
+            </div>
+            <div class="manage-habit-actions">
+              <button type="button" class="btn btn-ghost btn-sm" data-manage-action="rename">Renombrar</button>
+              ${
+                h.archived
+                  ? `<button type="button" class="btn btn-secondary btn-sm" data-manage-action="restore">Restaurar</button>
+                     <button type="button" class="btn btn-danger btn-sm" data-manage-action="delete">Eliminar</button>`
+                  : `<button type="button" class="btn btn-ghost btn-sm" data-manage-action="archive" style="color:var(--danger);">Archivar</button>`
+              }
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+  }
+
+  function initHabitsEvents() {
+    $("habit-day-prev").addEventListener("click", () => {
+      state.habitSelectedDate = addDaysISO(state.habitSelectedDate || todayISO(), -1);
+      renderHabitsView();
+    });
+
+    $("habit-day-next").addEventListener("click", () => {
+      const next = addDaysISO(state.habitSelectedDate || todayISO(), 1);
+      if (next <= todayISO()) {
+        state.habitSelectedDate = next;
+        renderHabitsView();
+      }
+    });
+
+    $("habit-day-today").addEventListener("click", () => {
+      state.habitSelectedDate = todayISO();
+      renderHabitsView();
+    });
+
+    $("habit-day-input").addEventListener("change", (e) => {
+      const val = e.target.value;
+      if (!val) return;
+      state.habitSelectedDate = val > todayISO() ? todayISO() : val;
+      renderHabitsView();
+    });
+
+    $("habit-checkin-list").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-habit-action]");
+      if (!btn) return;
+      const row = btn.closest(".habit-row");
+      const habitId = row?.dataset.habitId;
+      if (!habitId) return;
+
+      const dateIso = state.habitSelectedDate || todayISO();
+      const current = getHabitStatus(dateIso, habitId);
+      const target = btn.dataset.habitAction === "mark-done" ? "done" : "missed";
+      const next = current === target ? null : target;
+      setHabitStatus(dateIso, habitId, next);
+    });
+
+    $("habit-range").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-habit-range]");
+      if (!btn) return;
+      state.habitRangeDays = Number(btn.dataset.habitRange);
+      $("habit-range")
+        .querySelectorAll(".segmented-btn")
+        .forEach((b) => b.classList.toggle("is-active", b === btn));
+      renderHabitsView();
+    });
+
+    $("habit-matrix-body").addEventListener("click", (e) => {
+      const dayBtn = e.target.closest("[data-select-day]");
+      if (dayBtn) {
+        state.habitSelectedDate = dayBtn.dataset.selectDay;
+        renderHabitsView();
+        return;
+      }
+
+      const cell = e.target.closest("[data-grid-date][data-grid-habit]");
+      if (!cell) return;
+      const dateIso = cell.dataset.gridDate;
+      const habitId = cell.dataset.gridHabit;
+      const current = getHabitStatus(dateIso, habitId);
+      const next = current === null ? "done" : current === "done" ? "missed" : null;
+      setHabitStatus(dateIso, habitId, next);
+    });
+
+    $("add-habit-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = $("new-habit-name");
+      const name = input.value.trim();
+      if (!name) {
+        input.focus();
+        return;
+      }
+
+      const duplicate = getActiveHabits().some((h) => normalizeText(h.name) === normalizeText(name));
+      if (duplicate) {
+        showToast("Ya existe un hábito con ese nombre");
+        input.focus();
+        return;
+      }
+
+      const slug = normalizeText(name).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 18) || "hab";
+      const now = new Date().toISOString();
+      state.habitsData.habits.push({
+        id: `hab-${slug}-${Date.now().toString(36).slice(-4)}`,
+        name,
+        createdAt: todayISO(),
+        updatedAt: now,
+        archived: false,
+      });
+      persistHabits(true);
+      input.value = "";
+      renderHabitsView();
+      showToast(`Hábito "${name}" agregado`);
+      scheduleAutoSync();
+    });
+
+    $("manage-habits-list").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-manage-action]");
+      if (!btn) return;
+      const item = btn.closest(".manage-habit-item");
+      const habitId = item?.dataset.manageHabit;
+      const habit = (state.habitsData.habits || []).find((h) => h.id === habitId);
+      if (!habit) return;
+
+      const action = btn.dataset.manageAction;
+      if (action === "rename") {
+        const nextName = prompt("Nuevo nombre para el hábito:", habit.name);
+        if (!nextName || !nextName.trim()) return;
+        habit.name = nextName.trim().slice(0, 40);
+        habit.updatedAt = new Date().toISOString();
+        persistHabits(true);
+        renderHabitsView();
+        showToast("Hábito renombrado");
+        scheduleAutoSync();
+      } else if (action === "archive") {
+        if (!confirm(`¿Archivar el hábito "${habit.name}"? Se conserva su historial y podés restaurarlo cuando quieras.`)) return;
+        habit.archived = true;
+        habit.updatedAt = new Date().toISOString();
+        persistHabits(true);
+        renderHabitsView();
+        showToast(`Hábito "${habit.name}" archivado`);
+        scheduleAutoSync();
+      } else if (action === "restore") {
+        habit.archived = false;
+        habit.updatedAt = new Date().toISOString();
+        persistHabits(true);
+        renderHabitsView();
+        showToast(`Hábito "${habit.name}" restaurado`);
+        scheduleAutoSync();
+      } else if (action === "delete") {
+        if (!confirm(`¿Eliminar definitivamente el hábito "${habit.name}"?`)) return;
+        habit.deleted = true;
+        habit.archived = true;
+        habit.updatedAt = new Date().toISOString();
+        persistHabits(true);
+        renderHabitsView();
+        showToast("Hábito eliminado");
+        scheduleAutoSync();
+      }
+    });
+  }
+
+  /* ==========================================================================
+     VIEW: Ideas & App Modifications ("Ideas y mejoras")
+     ========================================================================== */
+
+  function mergeIdeasLists(remote, local) {
+    const byId = new Map();
+    for (const list of [remote || [], local || []]) {
+      if (!Array.isArray(list)) continue;
+      for (const item of list) {
+        if (!item || !item.id) continue;
+        const prev = byId.get(item.id);
+        if (!prev) {
+          byId.set(item.id, { ...item });
+        } else {
+          const prevTs = prev.updatedAt || prev.createdAt || "";
+          const curTs = item.updatedAt || item.createdAt || "";
+          if (curTs >= prevTs) {
+            byId.set(item.id, { ...prev, ...item });
+          }
+        }
+      }
+    }
+    return [...byId.values()].sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
+  }
+
+  function getActiveIdeas() {
+    return (state.ideas || []).filter((it) => !it.deleted);
+  }
+
+  function updateIdeasNavBadge() {
+    const badge = $("nav-ideas-count");
+    if (!badge) return;
+    const pendingCount = getActiveIdeas().filter((it) => it.status !== "done").length;
+    if (pendingCount > 0) {
+      badge.textContent = String(pendingCount);
+      badge.hidden = false;
+    } else {
+      badge.hidden = true;
+    }
+  }
+
+  function renderIdeasView() {
+    updateIdeasNavBadge();
+    const all = getActiveIdeas();
+    const pending = all.filter((it) => it.status !== "done");
+    const done = all.filter((it) => it.status === "done");
+
+    // Update filter button counts
+    const filterEl = $("ideas-filter");
+    const btnPending = filterEl.querySelector('[data-ideas-filter="pending"]');
+    const btnDone = filterEl.querySelector('[data-ideas-filter="done"]');
+    const btnAll = filterEl.querySelector('[data-ideas-filter="all"]');
+    if (btnPending) btnPending.textContent = `Pendientes (${pending.length})`;
+    if (btnDone) btnDone.textContent = `Hechas (${done.length})`;
+    if (btnAll) btnAll.textContent = `Todas (${all.length})`;
+
+    const visible =
+      state.ideasFilter === "pending"
+        ? pending
+        : state.ideasFilter === "done"
+          ? done
+          : [...pending, ...done];
+
+    const list = $("ideas-list");
+    if (visible.length === 0) {
+      const msg =
+        state.ideasFilter === "done"
+          ? "Todavía no marcaste ninguna idea como hecha."
+          : "No hay ideas pendientes. Anotá arriba cualquier mejora que se te ocurra.";
+      list.innerHTML = `<div class="card empty-state"><strong>Lista vacía</strong><p>${msg}</p></div>`;
+      return;
+    }
+
+    list.innerHTML = visible
+      .map((item) => {
+        const isDone = item.status === "done";
+        const isEditing = state.editingIdeaId === item.id;
+        const dateIso = (item.createdAt || todayISO()).slice(0, 10);
+        const dateLabel = /^\d{4}-\d{2}-\d{2}$/.test(dateIso) ? formatShortDate(dateIso) : "";
+
+        const bodyHtml = isEditing
+          ? `
+            <div class="idea-edit-box">
+              <textarea class="textarea" data-idea-edit-input rows="3" maxlength="600">${escapeHtml(item.text)}</textarea>
+              <div class="idea-edit-actions">
+                <button type="button" class="btn btn-ghost btn-sm" data-idea-action="cancel-edit">Cancelar</button>
+                <button type="button" class="btn btn-primary btn-sm" data-idea-action="save-edit">Guardar</button>
+              </div>
+            </div>
+          `
+          : `<p class="idea-text">${escapeHtml(item.text)}</p>`;
+
+        return `
+          <article class="idea-card ${isDone ? "is-done" : ""}" data-idea-id="${escapeHtml(item.id)}">
+            <button
+              type="button"
+              class="idea-check-btn"
+              data-idea-action="toggle-status"
+              aria-pressed="${isDone ? "true" : "false"}"
+              aria-label="${isDone ? "Marcar como pendiente" : "Marcar como hecha"}"
+              title="${isDone ? "Marcar como pendiente" : "Marcar como hecha"}"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
+            <div class="idea-body">
+              ${bodyHtml}
+              <div class="idea-meta">
+                <span class="badge ${item.area === "Datos" || item.area === "Progreso" ? "badge-accent" : ""}">${escapeHtml(item.area || "General")}</span>
+                ${isDone ? `<span class="badge badge-sage">Hecha</span>` : `<span class="badge">Pendiente</span>`}
+                ${dateLabel ? `<span class="mono">${dateLabel}</span>` : ""}
+              </div>
+            </div>
+            <div class="idea-actions">
+              ${isEditing ? "" : `<button type="button" class="btn btn-ghost btn-sm" data-idea-action="edit">Editar</button>`}
+              <button type="button" class="btn btn-ghost btn-sm" data-idea-action="delete" style="color:var(--danger);">Borrar</button>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+  }
+
+  function initIdeasEvents() {
+    $("add-idea-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const textarea = $("idea-text");
+      const text = textarea.value.trim();
+      if (!text) {
+        textarea.focus();
+        return;
+      }
+      const checkedArea = $("add-idea-form").querySelector('input[name="idea_area"]:checked');
+      const area = checkedArea ? checkedArea.value : "General";
+      const now = new Date().toISOString();
+
+      state.ideas.unshift({
+        id: `idea-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
+        text,
+        area,
+        status: "pending",
+        createdAt: now,
+        updatedAt: now,
+      });
+
+      persistIdeas(true);
+      textarea.value = "";
+      state.ideasFilter = "pending";
+      $("ideas-filter")
+        .querySelectorAll(".segmented-btn")
+        .forEach((b) => b.classList.toggle("is-active", b.dataset.ideasFilter === "pending"));
+      renderIdeasView();
+      showToast("Idea guardada");
+      scheduleAutoSync();
+    });
+
+    $("idea-text").addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === "Enter" && !e.isComposing) {
+        e.preventDefault();
+        $("add-idea-form").requestSubmit();
+      }
+    });
+
+    $("ideas-filter").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-ideas-filter]");
+      if (!btn) return;
+      state.ideasFilter = btn.dataset.ideasFilter;
+      $("ideas-filter")
+        .querySelectorAll(".segmented-btn")
+        .forEach((b) => b.classList.toggle("is-active", b === btn));
+      renderIdeasView();
+    });
+
+    $("btn-copy-ideas").addEventListener("click", async () => {
+      const pending = getActiveIdeas().filter((it) => it.status !== "done");
+      if (pending.length === 0) {
+        showToast("No hay ideas pendientes para copiar");
+        return;
+      }
+      const md = pending.map((it) => `- [${it.area || "General"}] ${it.text}`).join("\n");
+      try {
+        await navigator.clipboard.writeText(md);
+        showToast(`${pending.length} ideas copiadas`);
+      } catch {
+        showToast("No se pudo copiar al portapapeles");
+      }
+    });
+
+    $("ideas-list").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-idea-action]");
+      if (!btn) return;
+      const card = btn.closest(".idea-card");
+      const id = card?.dataset.ideaId;
+      const item = state.ideas.find((it) => it.id === id);
+      if (!item) return;
+
+      const action = btn.dataset.ideaAction;
+      if (action === "toggle-status") {
+        item.status = item.status === "done" ? "pending" : "done";
+        item.updatedAt = new Date().toISOString();
+        persistIdeas(true);
+        renderIdeasView();
+        scheduleAutoSync();
+      } else if (action === "edit") {
+        state.editingIdeaId = item.id;
+        renderIdeasView();
+        const inp = $("ideas-list").querySelector(`[data-idea-id="${CSS.escape(item.id)}"] [data-idea-edit-input]`);
+        if (inp) inp.focus();
+      } else if (action === "cancel-edit") {
+        state.editingIdeaId = null;
+        renderIdeasView();
+      } else if (action === "save-edit") {
+        const inp = card.querySelector("[data-idea-edit-input]");
+        const nextText = (inp?.value || "").trim();
+        if (!nextText) {
+          showToast("El texto no puede quedar vacío");
+          return;
+        }
+        item.text = nextText;
+        item.updatedAt = new Date().toISOString();
+        state.editingIdeaId = null;
+        persistIdeas(true);
+        renderIdeasView();
+        showToast("Idea actualizada");
+        scheduleAutoSync();
+      } else if (action === "delete") {
+        if (!confirm("¿Borrar esta idea?")) return;
+        item.deleted = true;
+        item.updatedAt = new Date().toISOString();
+        if (state.editingIdeaId === item.id) state.editingIdeaId = null;
+        persistIdeas(true);
+        renderIdeasView();
+        showToast("Idea borrada");
+        scheduleAutoSync();
+      }
+    });
+  }
+
+  /* ==========================================================================
+     GitHub Multi-File Bidirectional Sync (workouts + habits + ideas)
+     ========================================================================== */
 
   function getGhConfig() {
     const repo = ($("gh-repo")?.value || "").trim();
@@ -1487,11 +2296,20 @@
     return btoa(bin);
   }
 
+  function getPendingSyncCount() {
+    return (
+      state.localSessions.length +
+      state.deletedIds.size +
+      (state.habitsDirty ? 1 : 0) +
+      (state.ideasDirty ? 1 : 0)
+    );
+  }
+
   function updateSyncPill() {
     const pill = $("sync-pill");
     if (!pill) return;
     const { token } = getGhConfig();
-    const pendingCount = state.localSessions.length + state.deletedIds.size;
+    const pendingCount = getPendingSyncCount();
 
     if (!token) {
       pill.hidden = true;
@@ -1514,6 +2332,14 @@
     }
   }
 
+  function scheduleAutoSync() {
+    if (!getGhConfig().token) return;
+    clearTimeout(state.syncDebounceTimer);
+    state.syncDebounceTimer = setTimeout(() => {
+      syncWithGitHub({ silent: true });
+    }, 1500);
+  }
+
   function cacheBaseSessions(list) {
     try {
       localStorage.setItem(STORAGE_KEYS.CACHED_BASE, JSON.stringify(list));
@@ -1522,22 +2348,49 @@
     }
   }
 
-  async function fetchRemoteGitHubFile(repo, token) {
-    const apiUrl = `https://api.github.com/repos/${repo}/contents/data/workouts.json`;
+  async function fetchGitHubJsonFile(repo, token, path, { allowMissing = false } = {}) {
+    const apiUrl = `https://api.github.com/repos/${repo}/contents/${path}`;
     const headers = {
       Accept: "application/vnd.github+json",
     };
     if (token) headers.Authorization = `Bearer ${token}`;
 
     const res = await fetch(`${apiUrl}?t=${Date.now()}`, { headers, cache: "no-store" });
+    if (res.status === 404 && allowMissing) {
+      return { sha: null, data: null };
+    }
     if (!res.ok) {
       const err = await res.json().catch(() => ({}));
       throw new Error(err.message || `HTTP ${res.status}`);
     }
     const meta = await res.json();
     const parsed = JSON.parse(decodeBase64Utf8(meta.content));
-    if (!Array.isArray(parsed)) throw new Error("Formato remoto inválido");
-    return { sha: meta.sha, sessions: parsed };
+    return { sha: meta.sha, data: parsed };
+  }
+
+  async function putGitHubJsonFile(repo, token, path, dataObj, sha, message) {
+    const apiUrl = `https://api.github.com/repos/${repo}/contents/${path}`;
+    const jsonStr = JSON.stringify(dataObj, null, 2) + "\n";
+    const body = {
+      message,
+      content: encodeBase64Utf8(jsonStr),
+    };
+    if (sha) body.sha = sha;
+
+    const putRes = await fetch(apiUrl, {
+      method: "PUT",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: "application/vnd.github+json",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(body),
+    });
+
+    if (!putRes.ok) {
+      const err = await putRes.json().catch(() => ({}));
+      throw new Error(err.message || `HTTP ${putRes.status}`);
+    }
   }
 
   async function syncWithGitHub({ silent = false, pullOnly = false } = {}) {
@@ -1547,6 +2400,12 @@
       return false;
     }
 
+    if (state.syncInFlight) {
+      state.syncQueued = true;
+      return true;
+    }
+
+    state.syncInFlight = true;
     localStorage.setItem(STORAGE_KEYS.GH_CONFIG, JSON.stringify({ repo, token }));
     const btn = $("btn-gh-push");
     if (btn) {
@@ -1556,14 +2415,16 @@
     state.syncStatus = "syncing";
     updateSyncPill();
 
-    try {
-      // 1. Leer la versión más reciente directamente desde GitHub API (0 seg de lag)
-      const remote = await fetchRemoteGitHubFile(repo, token);
-      const hasLocalChanges = state.localSessions.length > 0 || state.deletedIds.size > 0;
+    let pushedAnything = false;
 
-      // 2. Combinar remoto + cambios locales sin pisar sesiones de otro dispositivo
+    try {
+      // 1. Workouts
+      const remoteWorkouts = await fetchGitHubJsonFile(repo, token, "data/workouts.json");
+      if (!Array.isArray(remoteWorkouts.data)) throw new Error("Formato remoto de workouts inválido");
+      const hasWorkoutChanges = state.localSessions.length > 0 || state.deletedIds.size > 0;
+
       const byId = new Map();
-      for (const s of remote.sessions) {
+      for (const s of remoteWorkouts.data) {
         if (!state.deletedIds.has(s.id)) byId.set(s.id, s);
       }
       for (const s of state.localSessions) {
@@ -1572,51 +2433,74 @@
           byId.set(clean.id, clean);
         }
       }
-      const merged = [...byId.values()].sort((a, b) =>
+      const mergedWorkouts = [...byId.values()].sort((a, b) =>
         `${a.date} ${a.time || "00:00"}`.localeCompare(`${b.date} ${b.time || "00:00"}`)
       );
 
-      // 3. Si hay cambios locales (y no es pullOnly), subir a GitHub
-      if (hasLocalChanges && !pullOnly) {
-        const apiUrl = `https://api.github.com/repos/${repo}/contents/data/workouts.json`;
-        const jsonStr = JSON.stringify(merged, null, 2) + "\n";
-        const putRes = await fetch(apiUrl, {
-          method: "PUT",
-          headers: {
-            Authorization: `Bearer ${token}`,
-            Accept: "application/vnd.github+json",
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            message: `chore: sync gym workouts (${todayISO()})`,
-            content: encodeBase64Utf8(jsonStr),
-            sha: remote.sha,
-          }),
-        });
-
-        if (!putRes.ok) {
-          const err = await putRes.json().catch(() => ({}));
-          throw new Error(err.message || `HTTP ${putRes.status}`);
-        }
-
+      if (hasWorkoutChanges && !pullOnly) {
+        await putGitHubJsonFile(
+          repo,
+          token,
+          "data/workouts.json",
+          mergedWorkouts,
+          remoteWorkouts.sha,
+          `chore: sync gym workouts (${todayISO()})`
+        );
         state.localSessions = [];
         state.deletedIds.clear();
         persistLocal();
+        pushedAnything = true;
+      }
+      state.baseSessions = mergedWorkouts;
+      cacheBaseSessions(mergedWorkouts);
+
+      // 2. Habits
+      const remoteHabits = await fetchGitHubJsonFile(repo, token, "data/habits.json", { allowMissing: true });
+      const mergedHabits = mergeHabitsData(remoteHabits.data, state.habitsData);
+      state.habitsData = mergedHabits;
+      if ((state.habitsDirty || !remoteHabits.sha) && !pullOnly) {
+        await putGitHubJsonFile(
+          repo,
+          token,
+          "data/habits.json",
+          mergedHabits,
+          remoteHabits.sha,
+          `chore: sync daily habits (${todayISO()})`
+        );
+        persistHabits(false);
+        pushedAnything = true;
+      } else {
+        persistHabits(state.habitsDirty);
       }
 
-      state.baseSessions = merged;
-      cacheBaseSessions(merged);
+      // 3. Ideas
+      const remoteIdeas = await fetchGitHubJsonFile(repo, token, "data/ideas.json", { allowMissing: true });
+      const mergedIdeas = mergeIdeasLists(remoteIdeas.data, state.ideas);
+      state.ideas = mergedIdeas;
+      if ((state.ideasDirty || !remoteIdeas.sha) && !pullOnly) {
+        await putGitHubJsonFile(
+          repo,
+          token,
+          "data/ideas.json",
+          mergedIdeas,
+          remoteIdeas.sha,
+          `chore: sync app ideas (${todayISO()})`
+        );
+        persistIdeas(false);
+        pushedAnything = true;
+      } else {
+        persistIdeas(state.ideasDirty);
+      }
+
       state.syncStatus = "synced";
       updateSyncPill();
       updateHeaderStats();
       refreshDatalists();
-      if (state.activeView === "historial") renderHistoryView();
-      else if (state.activeView === "progreso") renderProgressView();
-      else renderLoggerView();
+      renderActiveView();
 
       if (!silent) {
-        showToast(hasLocalChanges ? "Sincronizado con GitHub" : "Conectado y actualizado desde GitHub");
-      } else if (hasLocalChanges) {
+        showToast(pushedAnything ? "Sincronizado con GitHub" : "Conectado y actualizado desde GitHub");
+      } else if (pushedAnything) {
         showToast("Sincronizado con GitHub");
       }
       return true;
@@ -1626,11 +2510,26 @@
       if (!silent) showToast(`Error al sincronizar: ${err.message}`);
       return false;
     } finally {
+      state.syncInFlight = false;
       if (btn) {
         btn.disabled = false;
         btn.textContent = "Conectar y sincronizar";
       }
+      if (state.syncQueued) {
+        state.syncQueued = false;
+        syncWithGitHub({ silent: true });
+      }
     }
+  }
+
+  function downloadJsonFile(filename, dataObj) {
+    const blob = new Blob([JSON.stringify(dataObj, null, 2) + "\n"], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(url);
   }
 
   function initHistoryEvents() {
@@ -1700,14 +2599,13 @@
       const merged = getMergedSessions()
         .map(({ isLocal, ...rest }) => rest)
         .sort((a, b) => `${a.date} ${a.time || "00:00"}`.localeCompare(`${b.date} ${b.time || "00:00"}`));
-      const blob = new Blob([JSON.stringify(merged, null, 2) + "\n"], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "workouts.json";
-      a.click();
-      URL.revokeObjectURL(url);
+      downloadJsonFile("workouts.json", merged);
       showToast("workouts.json descargado");
+    });
+
+    $("btn-export-habits").addEventListener("click", () => {
+      downloadJsonFile("habits.json", state.habitsData);
+      showToast("habits.json descargado");
     });
 
     $("input-import-json").addEventListener("change", async (e) => {
@@ -1716,7 +2614,26 @@
       try {
         const text = await file.text();
         const parsed = JSON.parse(text);
-        if (!Array.isArray(parsed)) throw new Error("El archivo no es una lista de sesiones");
+        if (parsed && !Array.isArray(parsed) && Array.isArray(parsed.habits) && parsed.logs) {
+          state.habitsData = mergeHabitsData(state.habitsData, parsed);
+          persistHabits(true);
+          renderActiveView();
+          showToast("Hábitos importados y combinados");
+          scheduleAutoSync();
+          return;
+        }
+        if (!Array.isArray(parsed)) throw new Error("Formato JSON no reconocido");
+
+        // Detect ideas array vs workouts array
+        if (parsed.length > 0 && parsed[0].text && !parsed[0].exercises) {
+          state.ideas = mergeIdeasLists(state.ideas, parsed);
+          persistIdeas(true);
+          renderActiveView();
+          showToast("Ideas importadas y combinadas");
+          scheduleAutoSync();
+          return;
+        }
+
         const baseIds = new Set(state.baseSessions.map((s) => s.id));
         let added = 0;
         for (const s of parsed) {
@@ -1759,6 +2676,40 @@
     updateSyncPill();
   }
 
+  async function loadStaticJsonFiles() {
+    try {
+      const res = await fetch("./data/workouts.json", { cache: "no-cache" });
+      if (res.ok) {
+        state.baseSessions = await res.json();
+        cacheBaseSessions(state.baseSessions);
+      }
+    } catch {
+      // offline fallback to cached base
+    }
+
+    try {
+      const res = await fetch("./data/habits.json", { cache: "no-cache" });
+      if (res.ok) {
+        const remoteHabits = await res.json();
+        state.habitsData = mergeHabitsData(remoteHabits, state.habitsData);
+        persistHabits(state.habitsDirty);
+      }
+    } catch {
+      // offline fallback to local habits
+    }
+
+    try {
+      const res = await fetch("./data/ideas.json", { cache: "no-cache" });
+      if (res.ok) {
+        const remoteIdeas = await res.json();
+        state.ideas = mergeIdeasLists(remoteIdeas, state.ideas);
+        persistIdeas(state.ideasDirty);
+      }
+    } catch {
+      // offline fallback to local ideas
+    }
+  }
+
   async function init() {
     initTheme();
     initTimer();
@@ -1778,35 +2729,25 @@
       // ignore
     }
 
-    // 2. Cargar datos actualizados (GitHub API instantáneo si hay token, o ./data/workouts.json)
+    // 2. Cargar datos actualizados (GitHub API instantáneo si hay token, o ./data/*.json)
     const { token } = getGhConfig();
     if (token) {
       const ok = await syncWithGitHub({ silent: true });
-      if (!ok && state.baseSessions.length === 0) {
-        try {
-          const res = await fetch("./data/workouts.json", { cache: "no-cache" });
-          if (res.ok) state.baseSessions = await res.json();
-        } catch {
-          // offline
-        }
+      if (!ok) {
+        await loadStaticJsonFiles();
       }
     } else {
-      try {
-        const res = await fetch("./data/workouts.json", { cache: "no-cache" });
-        if (res.ok) {
-          state.baseSessions = await res.json();
-          cacheBaseSessions(state.baseSessions);
-        }
-      } catch {
-        // offline fallback to cached base
-      }
+      await loadStaticJsonFiles();
     }
 
     updateHeaderStats();
+    updateIdeasNavBadge();
     refreshDatalists();
     initLoggerEvents();
+    initHabitsEvents();
     initProgressEvents();
     initHistoryEvents();
+    initIdeasEvents();
     renderLoggerView();
   }
 

@@ -23,9 +23,14 @@
       </div>
 
       <nav class="desktop-nav" aria-label="Navegación principal">
-        <button type="button" class="nav-tab is-active" data-view="registrar" id="tab-registrar">Anotar</button>
+        <button type="button" class="nav-tab is-active" data-view="registrar" id="tab-registrar" aria-current="page">Anotar</button>
+        <button type="button" class="nav-tab" data-view="habitos" id="tab-habitos">Hábitos</button>
         <button type="button" class="nav-tab" data-view="progreso" id="tab-progreso">Progreso</button>
         <button type="button" class="nav-tab" data-view="historial" id="tab-historial">Historial</button>
+        <button type="button" class="nav-tab" data-view="ideas" id="tab-ideas">
+          <span>Ideas</span>
+          <span class="nav-count" id="nav-ideas-count" hidden></span>
+        </button>
       </nav>
 
       <div class="header-actions">
@@ -126,7 +131,103 @@
     </section>
 
     <!-- ============================================================
-         VISTA 2: PROGRESO SEMANA A SEMANA
+         VISTA 2: HÁBITOS DIARIOS (FUERA DEL GYM)
+         ============================================================ -->
+    <section class="view-panel" id="view-habitos" aria-labelledby="heading-habitos">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="heading-habitos">Hábitos diarios</h2>
+          <p class="section-desc">Tachá tus cosas de todos los días fuera del gym: verde si cumpliste, rojo si no.</p>
+        </div>
+      </div>
+
+      <!-- Check-in rápido del día seleccionado -->
+      <div class="card">
+        <div class="habit-day-bar">
+          <div class="habit-day-nav">
+            <button type="button" class="icon-btn" id="habit-day-prev" aria-label="Día anterior" title="Día anterior">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <div class="habit-day-title-wrap">
+              <strong class="habit-day-title" id="habit-day-label">Hoy</strong>
+              <span class="habit-day-sub" id="habit-day-sub"></span>
+            </div>
+            <button type="button" class="icon-btn" id="habit-day-next" aria-label="Día siguiente" title="Día siguiente">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+          <div class="habit-day-controls">
+            <label class="visually-hidden" for="habit-day-input">Elegir fecha</label>
+            <input type="date" id="habit-day-input" class="input mono habit-date-input" />
+            <button type="button" class="btn btn-secondary btn-sm" id="habit-day-today" hidden>Volver a hoy</button>
+          </div>
+        </div>
+
+        <div class="habit-checkin-list" id="habit-checkin-list"></div>
+      </div>
+
+      <!-- KPIs de hábitos -->
+      <div class="kpi-grid" id="habit-kpis"></div>
+
+      <!-- Planilla diaria estilo Excel (verde / rojo) -->
+      <div class="card" style="margin-top: 14px;">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title" id="habits-grid-title">Planilla diaria</h3>
+            <p class="helper-text" style="margin-top: 2px;">Tocá cualquier celda para alternar verde (cumplido) → rojo (no cumplido) → sin marcar.</p>
+          </div>
+          <div class="segmented" id="habit-range" role="group" aria-label="Cantidad de días en la planilla">
+            <button type="button" class="segmented-btn is-active" data-habit-range="14">14d</button>
+            <button type="button" class="segmented-btn" data-habit-range="30">30d</button>
+            <button type="button" class="segmented-btn" data-habit-range="60">60d</button>
+            <button type="button" class="segmented-btn" data-habit-range="90">90d</button>
+          </div>
+        </div>
+
+        <div class="habit-legend" aria-hidden="true">
+          <span class="habit-legend-item"><span class="habit-swatch is-done">✓</span> Cumplido</span>
+          <span class="habit-legend-item"><span class="habit-swatch is-missed">✕</span> No cumplido</span>
+          <span class="habit-legend-item"><span class="habit-swatch is-empty">·</span> Sin marcar</span>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="habits-grid-title" class="habit-table-wrap">
+          <table class="habit-matrix" id="habit-matrix-table">
+            <thead id="habit-matrix-head"></thead>
+            <tbody id="habit-matrix-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Agregar nuevo hábito y administrar existentes -->
+      <div class="card" style="margin-top: 14px;">
+        <h3 class="card-title" id="add-habit-heading" style="margin-bottom: 10px;">Agregar hábito nuevo</h3>
+        <form id="add-habit-form" class="add-habit-form" aria-labelledby="add-habit-heading">
+          <div class="add-habit-field">
+            <label class="field-label" for="new-habit-name">Nombre del hábito</label>
+            <input
+              type="text"
+              id="new-habit-name"
+              name="habit_name"
+              class="input"
+              maxlength="40"
+              placeholder="ej. leer, agua, elongar…"
+              autocomplete="off"
+              enterkeyhint="done"
+              required
+            />
+          </div>
+          <button type="submit" class="btn btn-primary">+ Agregar</button>
+        </form>
+
+        <details class="manage-habits-details" id="manage-habits-details">
+          <summary>Administrar hábitos (<span id="manage-habits-count">0</span>)</summary>
+          <div class="manage-habits-list" id="manage-habits-list"></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         VISTA 3: PROGRESO SEMANA A SEMANA
          ============================================================ -->
     <section class="view-panel" id="view-progreso" aria-labelledby="heading-progreso">
       <div class="section-head">
@@ -202,7 +303,7 @@
     </section>
 
     <!-- ============================================================
-         VISTA 3: HISTORIAL Y RESPALDO
+         VISTA 4: HISTORIAL Y RESPALDO
          ============================================================ -->
     <section class="view-panel" id="view-historial" aria-labelledby="heading-historial">
       <div class="section-head">
@@ -243,10 +344,11 @@
         </summary>
         <div class="sync-body">
           <p class="helper-text" style="margin-top: 0;">
-            Si cargás tu token de GitHub una sola vez en el celu y una vez en la compu, cada sesión que guardes se sube automáticamente a <code>data/workouts.json</code> y al abrir la página en otro dispositivo se actualiza al instante (y si entrenás sin señal, se guarda local y se sube sola cuando vuelva).
+            Si cargás tu token de GitHub una sola vez en el celu y una vez en la compu, cada sesión, hábito o idea que anotes se sube automáticamente a <code>data/workouts.json</code>, <code>data/habits.json</code> y <code>data/ideas.json</code> y al abrir la página en otro dispositivo se actualiza al instante.
           </p>
           <div class="sync-row">
             <button type="button" class="btn btn-secondary btn-sm" id="btn-export-json">Exportar workouts.json</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-export-habits">Exportar habits.json</button>
             <label class="btn btn-secondary btn-sm" for="input-import-json">Importar JSON</label>
             <input type="file" id="input-import-json" accept="application/json,.json" hidden />
           </div>
@@ -265,13 +367,95 @@
         </div>
       </details>
     </section>
+
+    <!-- ============================================================
+         VISTA 5: IDEAS Y MEJORAS PARA LA APP
+         ============================================================ -->
+    <section class="view-panel" id="view-ideas" aria-labelledby="heading-ideas">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="heading-ideas">Ideas y mejoras</h2>
+          <p class="section-desc">Anotá cambios que se te vayan ocurriendo para la app; quedan guardados para revisarlos e implementarlos después.</p>
+        </div>
+      </div>
+
+      <!-- Formulario rápido de captura -->
+      <div class="card">
+        <form id="add-idea-form" class="idea-form" aria-labelledby="add-idea-heading">
+          <h3 class="card-title" id="add-idea-heading" style="margin-bottom: 10px;">Anotar una modificación</h3>
+          <div>
+            <label class="field-label" for="idea-text">Idea o cambio a hacer</label>
+            <textarea
+              id="idea-text"
+              name="idea_text"
+              class="textarea"
+              rows="3"
+              maxlength="600"
+              placeholder="Escribí lo que se te ocurrió (ej. botón para duplicar serie, filtro por polea, ajuste visual…)"
+              required
+            ></textarea>
+          </div>
+
+          <fieldset class="idea-area-fieldset">
+            <legend class="field-label">Sección</legend>
+            <div class="radio-pill-group">
+              <label class="radio-pill">
+                <input type="radio" name="idea_area" value="General" checked />
+                <span>General</span>
+              </label>
+              <label class="radio-pill">
+                <input type="radio" name="idea_area" value="Gym" />
+                <span>Gym</span>
+              </label>
+              <label class="radio-pill">
+                <input type="radio" name="idea_area" value="Hábitos" />
+                <span>Hábitos</span>
+              </label>
+              <label class="radio-pill">
+                <input type="radio" name="idea_area" value="Progreso" />
+                <span>Progreso</span>
+              </label>
+              <label class="radio-pill">
+                <input type="radio" name="idea_area" value="Datos" />
+                <span>Datos</span>
+              </label>
+              <label class="radio-pill">
+                <input type="radio" name="idea_area" value="UI" />
+                <span>UI</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="idea-form-footer">
+            <span class="helper-text" style="margin: 0;">Se guarda local y se sincroniza a <code>data/ideas.json</code> si conectaste GitHub.</span>
+            <button type="submit" class="btn btn-primary">+ Guardar idea</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Filtros y lista de ideas -->
+      <div class="ideas-toolbar">
+        <div class="segmented" id="ideas-filter" role="group" aria-label="Filtrar ideas">
+          <button type="button" class="segmented-btn is-active" data-ideas-filter="pending">Pendientes</button>
+          <button type="button" class="segmented-btn" data-ideas-filter="done">Hechas</button>
+          <button type="button" class="segmented-btn" data-ideas-filter="all">Todas</button>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-ideas">Copiar pendientes</button>
+      </div>
+
+      <div class="ideas-list" id="ideas-list"></div>
+    </section>
   </main>
 
   <!-- Navegación inferior para celular -->
   <nav class="mobile-nav" aria-label="Navegación móvil">
-    <button type="button" class="mobile-nav-btn is-active" data-view="registrar">
+    <button type="button" class="mobile-nav-btn is-active" data-view="registrar" aria-current="page">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
       <span>Anotar</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-view="habitos">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span>Hábitos</span>
     </button>
     <button type="button" class="mobile-nav-btn" data-view="progreso">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
@@ -280,6 +464,10 @@
     <button type="button" class="mobile-nav-btn" data-view="historial">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
       <span>Historial</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-view="ideas">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
+      <span>Ideas</span>
     </button>
   </nav>
 
