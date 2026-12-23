@@ -26,6 +26,7 @@
         name: "Javi",
         workoutsPath: "data/workouts.json",
         habitsPath: "data/habits.json",
+        ideasPath: "data/ideas.json",
         passwordHash: "4fb06f3a03471d1dc8a7331cda03e1fea05008e4a6ae85e0d9c04999c9d98b34",
         passwordSalt: "fd19169204de6cd6d633e689",
         passwordRevision: 1,
@@ -37,6 +38,7 @@
         name: "Edu",
         workoutsPath: "data/profiles/edu/workouts.json",
         habitsPath: "data/profiles/edu/habits.json",
+        ideasPath: "data/profiles/edu/ideas.json",
         passwordHash: null,
         passwordSalt: null,
         passwordRevision: 0,
@@ -460,18 +462,17 @@
     state.activeProfileId = savedActive && validIds.has(savedActive)
       ? savedActive
       : state.profilesData.defaultProfileId || "javi";
+  }
 
-    try {
-      const ideas = JSON.parse(localStorage.getItem(STORAGE_KEYS.IDEAS_DATA) || "null");
-      state.ideas = Array.isArray(ideas) ? ideas : [];
-    } catch {
-      state.ideas = [];
-    }
-    state.ideasDirty = localStorage.getItem(STORAGE_KEYS.IDEAS_DIRTY) === "1";
+  function getProfileIdeasPath(profile = getActiveProfile()) {
+    if (profile?.ideasPath) return profile.ideasPath;
+    if (!profile || profile.id === "javi") return "data/ideas.json";
+    return `data/profiles/${profile.id}/ideas.json`;
   }
 
   function loadProfileStorage(profileId = state.activeProfileId) {
     state.editingSessionId = null;
+    state.editingIdeaId = null;
     state.progressExercise = "";
     state.progressGym = "all";
     state.historyLimit = 25;
@@ -522,6 +523,14 @@
     }
     state.habitsDirty = localStorage.getItem(profileStorageKey(STORAGE_KEYS.HABITS_DIRTY, profileId)) === "1";
     state.habitSelectedDate = todayISO();
+
+    try {
+      const ideas = JSON.parse(localStorage.getItem(profileStorageKey(STORAGE_KEYS.IDEAS_DATA, profileId)) || "null");
+      state.ideas = Array.isArray(ideas) ? ideas : [];
+    } catch {
+      state.ideas = [];
+    }
+    state.ideasDirty = localStorage.getItem(profileStorageKey(STORAGE_KEYS.IDEAS_DIRTY, profileId)) === "1";
   }
 
   function createEmptyDraft() {
@@ -556,13 +565,13 @@
   }
 
   function persistIdeas(markDirty = true) {
-    localStorage.setItem(STORAGE_KEYS.IDEAS_DATA, JSON.stringify(state.ideas));
+    localStorage.setItem(profileStorageKey(STORAGE_KEYS.IDEAS_DATA), JSON.stringify(state.ideas));
     if (markDirty) {
       state.ideasDirty = true;
-      localStorage.setItem(STORAGE_KEYS.IDEAS_DIRTY, "1");
+      localStorage.setItem(profileStorageKey(STORAGE_KEYS.IDEAS_DIRTY), "1");
     } else {
       state.ideasDirty = false;
-      localStorage.removeItem(STORAGE_KEYS.IDEAS_DIRTY);
+      localStorage.removeItem(profileStorageKey(STORAGE_KEYS.IDEAS_DIRTY));
     }
     updateIdeasNavBadge();
     updateSyncPill();
@@ -2314,6 +2323,10 @@
   function updateIdeasNavBadge() {
     const badge = $("nav-ideas-count");
     if (!badge) return;
+    if (!isProfileUnlocked(getActiveProfile())) {
+      badge.hidden = true;
+      return;
+    }
     const pendingCount = getActiveIdeas().filter((it) => it.status !== "done").length;
     if (pendingCount > 0) {
       badge.textContent = String(pendingCount);
@@ -2407,6 +2420,7 @@
   function initIdeasEvents() {
     $("add-idea-form").addEventListener("submit", (e) => {
       e.preventDefault();
+      if (!ensureProfileUnlocked()) return;
       const textarea = $("idea-text");
       const text = textarea.value.trim();
       if (!text) {
@@ -2472,6 +2486,7 @@
     $("ideas-list").addEventListener("click", (e) => {
       const btn = e.target.closest("[data-idea-action]");
       if (!btn) return;
+      if (!ensureProfileUnlocked()) return;
       const card = btn.closest(".idea-card");
       const id = card?.dataset.ideaId;
       const item = state.ideas.find((it) => it.id === id);
@@ -2646,6 +2661,7 @@
     }
 
     updateHeaderStats();
+    updateIdeasNavBadge();
     refreshDatalists();
     renderActiveView();
     showToast(`Perfil activo: ${target.name}`);
@@ -2690,6 +2706,7 @@
         $("unlock-password-input").focus();
       } else if (action === "lock") {
         lockProfile(pid);
+        updateIdeasNavBadge();
         renderProfileDialog();
       }
     });
@@ -2722,6 +2739,8 @@
         await switchProfile(target.id);
       } else {
         updateProfileChip();
+        updateHeaderStats();
+        updateIdeasNavBadge();
         renderActiveView();
         dlg.close();
         showToast(`Perfil de ${target.name} desbloqueado`);
@@ -2823,8 +2842,10 @@
         name,
         workoutsPath: `data/profiles/${id}/workouts.json`,
         habitsPath: `data/profiles/${id}/habits.json`,
+        ideasPath: `data/profiles/${id}/ideas.json`,
         passwordHash: hash,
         passwordSalt: salt,
+        passwordRevision: 0,
         createdAt: now,
         updatedAt: now,
       };
@@ -3074,18 +3095,19 @@
         persistHabits(state.habitsDirty);
       }
 
-      // 4. Shared app ideas
-      const remoteIdeas = await fetchGitHubJsonFile(repo, token, "data/ideas.json", { allowMissing: true });
+      // 4. Active profile ideas
+      const ideasPath = getProfileIdeasPath(activeProfile);
+      const remoteIdeas = await fetchGitHubJsonFile(repo, token, ideasPath, { allowMissing: true });
       const mergedIdeas = mergeIdeasLists(remoteIdeas.data, state.ideas);
       state.ideas = mergedIdeas;
-      if ((state.ideasDirty || !remoteIdeas.sha) && !pullOnly) {
+      if ((state.ideasDirty || !remoteIdeas.sha) && canPushProfile) {
         await putGitHubJsonFile(
           repo,
           token,
-          "data/ideas.json",
+          ideasPath,
           mergedIdeas,
           remoteIdeas.sha,
-          `chore: sync app ideas (${todayISO()})`
+          `chore: sync ${activeProfile.id} ideas (${todayISO()})`
         );
         persistIdeas(false);
         pushedAnything = true;
@@ -3295,6 +3317,7 @@
   async function loadStaticProfileFiles(profile = getActiveProfile()) {
     const workoutsUrl = `./${profile.workoutsPath || "data/workouts.json"}`;
     const habitsUrl = `./${profile.habitsPath || "data/habits.json"}`;
+    const ideasUrl = `./${getProfileIdeasPath(profile)}`;
 
     try {
       const res = await fetch(workoutsUrl, { cache: "no-cache" });
@@ -3318,6 +3341,17 @@
     } catch {
       // offline fallback to local habits
     }
+
+    try {
+      const res = await fetch(ideasUrl, { cache: "no-cache" });
+      if (res.ok) {
+        const remoteIdeas = await res.json();
+        state.ideas = mergeIdeasLists(remoteIdeas, state.ideas);
+        persistIdeas(state.ideasDirty);
+      }
+    } catch {
+      // offline fallback to local ideas
+    }
   }
 
   async function loadStaticJsonFiles() {
@@ -3333,17 +3367,6 @@
     }
 
     await loadStaticProfileFiles(getActiveProfile());
-
-    try {
-      const res = await fetch("./data/ideas.json", { cache: "no-cache" });
-      if (res.ok) {
-        const remoteIdeas = await res.json();
-        state.ideas = mergeIdeasLists(remoteIdeas, state.ideas);
-        persistIdeas(state.ideasDirty);
-      }
-    } catch {
-      // offline fallback to local ideas
-    }
   }
 
   async function init() {
