@@ -15,5 +15,16 @@
       "archived": false
     }
   ],
-  "logs": {}
+  "logs": {
+    "2026-12-23": {
+      "hab-crea": {
+        "status": "done",
+        "updatedAt": "2026-12-23T22:46:24.422Z"
+      },
+      "hab-min": {
+        "status": "done",
+        "updatedAt": "2026-12-23T22:46:24.967Z"
+      }
+    }
+  }
 }
