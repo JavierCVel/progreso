@@ -1,5 +1,13 @@
 [
   {
+    "id": "idea-my0qimbb-fjjv",
+    "text": "agrega que cuando el timer inicie quede como un globo flotando en una parte de la pantalla cómoda y que el botón de + (para un nuevo ejercicio) también esté volando",
+    "area": "UI",
+    "status": "pending",
+    "createdAt": "2026-12-23T22:59:08.279Z",
+    "updatedAt": "2026-12-23T22:59:08.279Z"
+  },
+  {
     "id": "idea-roadmap-excel-gym",
     "text": "Cargar historial del gym desde el Excel de progreso (solo mis hojas personales, ej. Javi gym, descartando hojas de otras personas)",
     "area": "Datos",
