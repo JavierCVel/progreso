@@ -533,6 +533,39 @@
     state.ideasDirty = localStorage.getItem(profileStorageKey(STORAGE_KEYS.IDEAS_DIRTY, profileId)) === "1";
   }
 
+  function migrateLegacyIdeasForActiveProfile() {
+    const profileId = state.activeProfileId;
+    if (!profileId || profileId === "javi") return 0;
+
+    const flagKey = profileStorageKey("pg_ideas_migrated_v1", profileId);
+    if (localStorage.getItem(flagKey) === "1") return 0;
+
+    let recovered = 0;
+    try {
+      const legacyRaw = localStorage.getItem(STORAGE_KEYS.IDEAS_DATA);
+      const legacy = JSON.parse(legacyRaw || "[]");
+      if (Array.isArray(legacy) && legacy.length > 0) {
+        const customIdeas = legacy.filter(
+          (it) => it && it.id && !String(it.id).startsWith("idea-roadmap-") && !it.deleted
+        );
+        if (customIdeas.length > 0) {
+          const existingIds = new Set(state.ideas.map((it) => it.id));
+          const toAdd = customIdeas.filter((it) => !existingIds.has(it.id));
+          if (toAdd.length > 0) {
+            state.ideas = mergeIdeasLists(state.ideas, toAdd);
+            persistIdeas(true);
+            recovered = toAdd.length;
+          }
+        }
+      }
+    } catch {
+      // ignore malformed legacy storage
+    }
+
+    localStorage.setItem(flagKey, "1");
+    return recovered;
+  }
+
   function createEmptyDraft() {
     const lastGym = getLastUsedGym();
     return {
@@ -3380,6 +3413,7 @@
     // 1. Cargar perfiles, configuración global y caché offline del perfil activo
     loadGlobalStorage();
     loadProfileStorage(state.activeProfileId);
+    const recoveredIdeas = migrateLegacyIdeasForActiveProfile();
     updateProfileChip();
 
     // 2. Cargar datos actualizados (GitHub API instantáneo si hay token, o ./data/*.json)
@@ -3404,6 +3438,9 @@
     initHistoryEvents();
     initIdeasEvents();
     renderActiveView();
+    if (recoveredIdeas > 0) {
+      showToast(`Se recuperaron ${recoveredIdeas} ${recoveredIdeas === 1 ? "idea" : "ideas"}`);
+    }
   }
 
   init();
