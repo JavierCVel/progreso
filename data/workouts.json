@@ -21740,19 +21740,19 @@
         "sets": [
           {
             "reps": 10,
-            "weight": 10
+            "weight": 20
           },
           {
             "reps": 10,
-            "weight": 10
+            "weight": 20
           },
           {
             "reps": 10,
-            "weight": 15
+            "weight": 30
           }
         ],
         "note": null,
-        "raw": "(10+10)x10 + 10x15 sentadilla smith"
+        "raw": "(10+10)x20 + 10x30 sentadilla smith"
       },
       {
         "name": "Gemelos prensa",
