@@ -21848,19 +21848,19 @@
         "sets": [
           {
             "reps": 10,
-            "weight": 15
+            "weight": 30
           },
           {
             "reps": 8,
-            "weight": 15
+            "weight": 30
           },
           {
             "reps": 6,
-            "weight": 15
+            "weight": 30
           }
         ],
         "note": null,
-        "raw": "(10+8+6)x15 sentadilla smith"
+        "raw": "(10+8+6)x30 sentadilla smith"
       },
       {
         "name": "Sillón isquios",
