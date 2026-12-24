@@ -40,6 +40,10 @@
       "hab-crea": {
         "status": "done",
         "updatedAt": "2026-12-23T22:46:56.624Z"
+      },
+      "hab-min": {
+        "status": null,
+        "updatedAt": "2026-12-24T19:06:05.817Z"
       }
     },
     "2026-12-20": {
