@@ -22135,5 +22135,127 @@
         "raw": "(16+20+20)x20 aductores"
       }
     ]
+  },
+  {
+    "id": "loc-2026-12-24-1700-o4u",
+    "date": "2026-12-24",
+    "time": "17:00",
+    "gym": "el club",
+    "tag": "upper",
+    "source": "web",
+    "exercises": [
+      {
+        "name": "Movilidad hombros",
+        "rawName": "Movilidad hombros",
+        "sets": [
+          {
+            "reps": 20,
+            "weight": 0
+          }
+        ],
+        "note": null,
+        "raw": "20x0 movilidad hombros"
+      },
+      {
+        "name": "Letras TYW nados",
+        "rawName": "Letras TYW nados",
+        "sets": [
+          {
+            "reps": 10,
+            "weight": 0
+          },
+          {
+            "reps": 20,
+            "weight": 0
+          },
+          {
+            "reps": 20,
+            "weight": 0
+          }
+        ],
+        "note": null,
+        "raw": "(10+20+20)x0 letras tyw nados"
+      },
+      {
+        "name": "Hammer",
+        "rawName": "Hammer",
+        "sets": [
+          {
+            "reps": 13,
+            "weight": 35
+          },
+          {
+            "reps": 10,
+            "weight": 35
+          },
+          {
+            "reps": 9,
+            "weight": 35
+          }
+        ],
+        "note": null,
+        "raw": "(13+10+9)x35 hammer"
+      },
+      {
+        "name": "Tríceps uni polea",
+        "rawName": "Tríceps uni polea",
+        "sets": [
+          {
+            "reps": 23,
+            "weight": 2.5
+          },
+          {
+            "reps": 25,
+            "weight": 2.5
+          },
+          {
+            "reps": 15,
+            "weight": 2.5
+          }
+        ],
+        "note": null,
+        "raw": "(23+25+15)x2,5 tríceps uni polea"
+      },
+      {
+        "name": "Bíceps barra polea",
+        "rawName": "Bíceps barra polea",
+        "sets": [
+          {
+            "reps": 22,
+            "weight": 7.5
+          },
+          {
+            "reps": 20,
+            "weight": 7.5
+          },
+          {
+            "reps": 20,
+            "weight": 7.5
+          }
+        ],
+        "note": null,
+        "raw": "(22+20+20)x7,5 bíceps barra polea"
+      },
+      {
+        "name": "Tirón",
+        "rawName": "Tirón",
+        "sets": [
+          {
+            "reps": 12,
+            "weight": 25
+          },
+          {
+            "reps": 11,
+            "weight": 25
+          },
+          {
+            "reps": 12,
+            "weight": 25
+          }
+        ],
+        "note": null,
+        "raw": "(12+11+12)x25 tirón"
+      }
+    ]
   }
 ]
