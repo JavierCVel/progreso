@@ -79,6 +79,16 @@
         "status": "done",
         "updatedAt": "2026-12-24T18:37:56.761Z"
       }
+    },
+    "2026-12-25": {
+      "hab-min": {
+        "status": "done",
+        "updatedAt": "2026-12-25T20:30:23.110Z"
+      },
+      "hab-crea": {
+        "status": "done",
+        "updatedAt": "2026-12-25T20:30:23.374Z"
+      }
     }
   }
 }
