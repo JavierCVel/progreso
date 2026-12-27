@@ -94,6 +94,10 @@
       "hab-crea": {
         "status": "done",
         "updatedAt": "2026-12-26T23:37:58.352Z"
+      },
+      "hab-min": {
+        "status": "missed",
+        "updatedAt": "2026-12-27T15:53:29.123Z"
       }
     }
   }
