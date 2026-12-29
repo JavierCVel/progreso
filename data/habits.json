@@ -124,6 +124,10 @@
       "hab-crea": {
         "status": "done",
         "updatedAt": "2026-12-29T18:49:46.621Z"
+      },
+      "hab-min": {
+        "status": "done",
+        "updatedAt": "2026-12-29T19:36:13.399Z"
       }
     }
   }
