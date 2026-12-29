@@ -3,9 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#f6f5f0" id="meta-theme-color" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Progreso" />
   <title>Progreso Gym — Registro y evolución semanal</title>
   <meta name="description" content="Registrá tus series, repeticiones y pesos en el gimnasio y seguí tu evolución semana a semana." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23171614'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23f6f5f0' font-family='system-ui,sans-serif' font-weight='800' font-size='28'%3EPG%3C/text%3E%3C/svg%3E" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -15,7 +23,12 @@
   <header class="site-header">
     <div class="header-inner">
       <div class="brand">
-        <div class="brand-mark" aria-hidden="true">PG</div>
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <line x1="4" y1="12" x2="20" y2="12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
+            <line x1="6.5" y1="15.2" x2="17.5" y2="15.2" stroke="#ef673e" stroke-width="1.2" stroke-linecap="round" opacity="0.85" />
+          </svg>
+        </div>
         <div class="brand-text">
           <h1>Progreso Gym</h1>
           <span class="brand-sub" id="header-stats">Cargando historial…</span>
@@ -76,8 +89,9 @@
       <!-- Temporizador de descanso -->
       <div class="timer-strip" id="timer-strip">
         <div class="timer-readout">
-          <span class="timer-label">Descanso</span>
+          <span class="timer-label" id="timer-label">Descanso</span>
           <span class="timer-clock" id="timer-clock">02:00</span>
+          <span class="timer-sub mono" id="timer-sub" hidden></span>
         </div>
         <div class="timer-controls">
           <button type="button" class="preset-btn" data-seconds="60">1:00</button>
@@ -185,6 +199,51 @@
 
       <!-- KPIs de hábitos -->
       <div class="kpi-grid" id="habit-kpis"></div>
+
+      <!-- Calendario mensual (hábitos + gym con selector) -->
+      <div class="card cal-card" id="habit-calendar-card" style="margin-top: 14px;">
+        <div class="cal-head">
+          <div>
+            <h3 class="card-title" id="cal-heading">Calendario</h3>
+            <p class="helper-text" id="cal-month-summary" style="margin-top: 2px;">Elegí qué mostrar para ver tu constancia día a día.</p>
+          </div>
+          <div class="cal-month-nav">
+            <button type="button" class="icon-btn" id="cal-prev-month" aria-label="Mes anterior" title="Mes anterior">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <strong class="cal-month-label" id="cal-month-label">Diciembre 2026</strong>
+            <button type="button" class="icon-btn" id="cal-next-month" aria-label="Mes siguiente" title="Mes siguiente">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" id="cal-today-btn" hidden>Hoy</button>
+          </div>
+        </div>
+
+        <div class="cal-filters-wrap">
+          <div class="cal-filters" id="cal-filters" role="group" aria-label="Qué mostrar en el calendario"></div>
+        </div>
+
+        <div class="cal-weekdays" aria-hidden="true">
+          <span>Lun</span>
+          <span>Mar</span>
+          <span>Mié</span>
+          <span>Jue</span>
+          <span>Vie</span>
+          <span>Sáb</span>
+          <span>Dom</span>
+        </div>
+
+        <div class="cal-grid" id="cal-grid" role="grid" aria-labelledby="cal-heading"></div>
+
+        <div class="cal-legend" aria-hidden="true">
+          <span class="cal-legend-item"><span class="cal-dot is-gym"></span> Gym</span>
+          <span class="cal-legend-item"><span class="cal-dot is-done"></span> Cumplido</span>
+          <span class="cal-legend-item"><span class="cal-dot is-missed"></span> No cumplido</span>
+          <span class="cal-legend-item"><span class="cal-dot is-empty"></span> Sin marcar</span>
+        </div>
+
+        <div class="cal-day-detail" id="cal-day-detail" aria-live="polite"></div>
+      </div>
 
       <!-- Planilla diaria estilo Excel (verde / rojo) -->
       <div class="card" style="margin-top: 14px;">
@@ -463,6 +522,77 @@
       <div class="ideas-list" id="ideas-list"></div>
     </section>
   </main>
+
+  <!-- Globo flotante del temporizador y botón flotante + para nuevo ejercicio -->
+  <div class="floating-dock" id="floating-dock">
+    <div class="floating-timer" id="floating-timer" hidden role="region" aria-label="Temporizador de descanso activo">
+      <button type="button" class="floating-timer-main" id="btn-floating-timer-jump" title="Ver temporizador">
+        <span class="floating-timer-dot" aria-hidden="true"></span>
+        <span class="floating-timer-clock mono" id="floating-timer-clock">02:00</span>
+        <span class="floating-timer-tag" id="floating-timer-tag" hidden>extra</span>
+      </button>
+      <div class="floating-timer-actions">
+        <button type="button" class="floating-timer-btn" id="btn-floating-timer-toggle" aria-label="Pausar descanso" title="Pausar / reanudar">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" id="floating-timer-toggle-icon">
+            <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+            <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+          </svg>
+        </button>
+        <button type="button" class="floating-timer-btn" id="btn-floating-timer-reset" aria-label="Reiniciar temporizador" title="Reiniciar y ocultar">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <button type="button" class="fab-add-exercise" id="fab-add-exercise" aria-label="Agregar ejercicio" title="Agregar ejercicio">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="12" y1="5" x2="12" y2="19"></line>
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Modal rápido para agregar ejercicio desde el botón flotante + -->
+  <dialog id="quick-add-exercise-dialog" class="profile-dialog quick-add-dialog" closedby="any" aria-labelledby="quick-add-dialog-title">
+    <div class="dialog-head">
+      <div>
+        <h2 class="dialog-title" id="quick-add-dialog-title">Agregar ejercicio</h2>
+        <p class="dialog-sub">Elegí uno reciente o escribí el nombre para sumarlo a la sesión.</p>
+      </div>
+      <button type="button" class="icon-btn" id="btn-close-quick-add" aria-label="Cerrar diálogo">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="dialog-body">
+      <form id="quick-add-exercise-form" class="add-exercise-bar">
+        <div>
+          <label class="field-label" for="quick-add-exercise-input">Ejercicio</label>
+          <input
+            type="text"
+            id="quick-add-exercise-input"
+            class="input"
+            list="exercise-datalist"
+            placeholder="ej. Tirón, Prensa horizontal…"
+            autocomplete="off"
+            enterkeyhint="done"
+            required
+          />
+        </div>
+        <button type="submit" class="btn btn-primary">+ Agregar</button>
+      </form>
+
+      <div id="quick-add-exercise-ref" class="ref-banner" hidden></div>
+
+      <div>
+        <span class="field-label" style="margin-bottom: 6px;">Recientes</span>
+        <div class="quick-chips" id="quick-add-recent-chips" aria-label="Ejercicios recientes"></div>
+      </div>
+    </div>
+  </dialog>
 
   <!-- Navegación inferior para celular -->
   <nav class="mobile-nav" aria-label="Navegación móvil">

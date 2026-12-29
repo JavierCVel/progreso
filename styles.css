@@ -547,6 +547,20 @@ button:focus-visible,
   background: color-mix(in srgb, var(--accent-soft) 50%, var(--surface));
 }
 
+.timer-strip.is-overtime {
+  border-color: var(--amber);
+  background: color-mix(in srgb, var(--amber-soft) 72%, var(--surface));
+}
+
+.timer-strip.is-overtime .timer-label,
+.timer-strip.is-overtime .timer-clock {
+  color: var(--amber);
+}
+
+.timer-strip.is-paused {
+  border-style: dashed;
+}
+
 .timer-strip.is-done {
   border-color: var(--sage);
   background: color-mix(in srgb, var(--sage-soft) 70%, var(--surface));
@@ -554,8 +568,9 @@ button:focus-visible,
 
 .timer-readout {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: 10px;
+  gap: 8px 10px;
 }
 
 .timer-label {
@@ -572,6 +587,16 @@ button:focus-visible,
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1;
+}
+
+.timer-sub {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--surface) 75%, transparent);
+  border: 1px solid var(--border);
 }
 
 .timer-controls {
@@ -2100,9 +2125,522 @@ dialog.profile-dialog::backdrop {
   color: var(--danger);
 }
 
+/* ---------- Floating Timer Bubble & Floating + Exercise Button ---------- */
+
+.floating-dock {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 22px;
+  width: min(calc(100% - 28px), var(--max-w));
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 12px;
+  pointer-events: none;
+  z-index: 45;
+}
+
+.floating-timer {
+  pointer-events: auto;
+  margin-right: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: var(--bg);
+  border: 1px solid color-mix(in srgb, var(--ink) 75%, var(--border));
+  box-shadow: 0 10px 28px rgba(23, 22, 20, 0.24);
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+[data-theme="dark"] .floating-timer {
+  background: #272522;
+  color: var(--ink);
+  border-color: var(--border-strong);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+}
+
+.floating-timer.is-running {
+  border-color: var(--accent);
+}
+
+.floating-timer.is-overtime {
+  background: color-mix(in srgb, var(--amber) 90%, #171614);
+  color: #fffdf8;
+  border-color: color-mix(in srgb, var(--amber) 70%, #ffffff);
+}
+
+[data-theme="dark"] .floating-timer.is-overtime {
+  background: color-mix(in srgb, var(--amber) 24%, #1f1d1a);
+  color: var(--amber);
+  border-color: var(--amber);
+}
+
+.floating-timer-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 4px 4px 0;
+  color: inherit;
+}
+
+.floating-timer-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+.floating-timer.is-running .floating-timer-dot {
+  animation: timer-pulse 1.3s ease-in-out infinite;
+}
+
+.floating-timer.is-overtime .floating-timer-dot {
+  background: currentColor;
+  animation: timer-pulse 1s ease-in-out infinite;
+}
+
+.floating-timer.is-paused .floating-timer-dot {
+  background: var(--ink-muted);
+  animation: none;
+}
+
+@keyframes timer-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.42;
+    transform: scale(0.8);
+  }
+}
+
+.floating-timer-clock {
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.floating-timer-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 2px 6px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.floating-timer-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding-left: 4px;
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+[data-theme="dark"] .floating-timer-actions {
+  border-left-color: var(--border);
+}
+
+.floating-timer-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: inherit;
+  background: rgba(255, 255, 255, 0.12);
+  transition: background-color 0.15s ease, transform 0.12s ease;
+}
+
+.floating-timer-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.floating-timer-btn:active {
+  transform: scale(0.94);
+}
+
+.fab-add-exercise {
+  pointer-events: auto;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 24px rgba(212, 77, 39, 0.36);
+  transition: transform 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+  flex-shrink: 0;
+}
+
+.fab-add-exercise:hover {
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(212, 77, 39, 0.44);
+}
+
+.fab-add-exercise:active {
+  transform: scale(0.94);
+}
+
+.quick-add-dialog {
+  max-width: 520px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-timer.is-running .floating-timer-dot,
+  .floating-timer.is-overtime .floating-timer-dot {
+    animation: none;
+  }
+}
+
+/* ---------- Habits + Gym Monthly Calendar ---------- */
+
+.cal-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  margin-bottom: 12px;
+}
+
+.cal-month-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cal-month-label {
+  min-width: 128px;
+  text-align: center;
+  font-size: 0.94rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.cal-filters-wrap {
+  margin-bottom: 12px;
+}
+
+.cal-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.cal-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--ink-muted);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.cal-filter-chip .cal-dot {
+  opacity: 0.35;
+}
+
+.cal-filter-chip.is-active {
+  background: var(--surface-raised);
+  border-color: var(--border-strong);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+
+.cal-filter-chip.is-active .cal-dot {
+  opacity: 1;
+}
+
+.cal-filter-chip.is-gym-chip.is-active {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+  background: color-mix(in srgb, var(--accent-soft) 65%, var(--surface));
+}
+
+.cal-filter-reset {
+  padding: 5px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.cal-filter-reset:hover {
+  background: var(--accent-soft);
+}
+
+.cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  margin-bottom: 6px;
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+}
+
+.cal-cell {
+  min-height: 50px;
+  padding: 6px 4px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-raised);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  transition: border-color 0.14s ease, background-color 0.14s ease, transform 0.1s ease;
+}
+
+.cal-cell:not(.is-pad):not(:disabled):hover {
+  border-color: var(--border-strong);
+  background: var(--surface);
+}
+
+.cal-cell.is-pad {
+  border-color: transparent;
+  background: transparent;
+  pointer-events: none;
+}
+
+.cal-cell.is-future {
+  opacity: 0.36;
+  cursor: default;
+  background: var(--bg-subtle);
+}
+
+.cal-cell.is-today {
+  border-color: var(--ink);
+}
+
+.cal-cell.is-selected {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  z-index: 1;
+}
+
+.cal-cell.has-gym {
+  background: color-mix(in srgb, var(--accent-soft) 45%, var(--surface-raised));
+}
+
+.cal-cell.all-habits-done {
+  border-color: var(--habit-green-border);
+}
+
+.cal-cell.has-missed {
+  border-color: color-mix(in srgb, var(--habit-red-border) 75%, var(--border));
+}
+
+.cal-cell.is-single-gym {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.cal-cell.is-single-done {
+  background: var(--habit-green-soft);
+  border-color: var(--habit-green-border);
+  color: var(--habit-green);
+}
+
+.cal-cell.is-single-missed {
+  background: var(--habit-red-soft);
+  border-color: var(--habit-red-border);
+  color: var(--habit-red);
+}
+
+.cal-day-num {
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.cal-single-mark {
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.cal-dots {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  max-width: 100%;
+}
+
+.cal-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.cal-dot.is-gym {
+  background: var(--accent);
+}
+
+.cal-dot.is-done {
+  background: var(--habit-green);
+}
+
+.cal-dot.is-missed {
+  background: var(--habit-red);
+}
+
+.cal-dot.is-empty {
+  background: transparent;
+  border: 1.5px solid var(--border-strong);
+}
+
+.cal-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 10px;
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+.cal-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.cal-day-detail {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+}
+
+.cal-detail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 0.88rem;
+}
+
+.cal-detail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cal-detail-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.cal-detail-row.is-gym {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+}
+
+.cal-detail-row.is-done {
+  border-color: var(--habit-green-border);
+}
+
+.cal-detail-row.is-missed {
+  border-color: var(--habit-red-border);
+}
+
+.cal-detail-info {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.cal-detail-info strong {
+  display: block;
+  font-size: 0.86rem;
+  line-height: 1.2;
+}
+
+.cal-detail-meta {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+.cal-detail-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.cal-mini-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+  font-size: 0.86rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+
+.cal-mini-btn.is-green.is-active {
+  background: var(--habit-green);
+  border-color: var(--habit-green);
+  color: #ffffff;
+}
+
+.cal-mini-btn.is-red.is-active {
+  background: var(--habit-red);
+  border-color: var(--habit-red);
+  color: #ffffff;
+}
+
 /* ---------- Responsive ---------- */
 
 @media (max-width: 780px) {
+  body {
+    padding-bottom: 146px;
+  }
+
   .desktop-nav {
     display: none;
   }
@@ -2112,7 +2650,36 @@ dialog.profile-dialog::backdrop {
   }
 
   .main-container {
-    padding: 16px 14px 28px;
+    padding: 16px 14px 36px;
+  }
+
+  .floating-dock {
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+    width: calc(100% - 24px);
+  }
+
+  .fab-add-exercise {
+    width: 52px;
+    height: 52px;
+  }
+
+  .cal-cell {
+    min-height: 44px;
+    padding: 5px 2px;
+  }
+
+  .cal-day-num {
+    font-size: 0.78rem;
+  }
+
+  .cal-dot {
+    width: 6px;
+    height: 6px;
+  }
+
+  .cal-month-label {
+    min-width: 112px;
+    font-size: 0.88rem;
   }
 
   .session-meta-grid,
@@ -2174,6 +2741,6 @@ dialog.profile-dialog::backdrop {
   }
 
   .toast {
-    bottom: 82px;
+    bottom: calc(138px + env(safe-area-inset-bottom, 0px));
   }
 }

@@ -3,9 +3,9 @@
     "id": "idea-my957rxe-lwv5",
     "text": "agregale un diseño al icono cuando la agrego a la pantalla de inicio, con el tiempo descubrí que la constancia es la clave para los hábitos, no se tienen que buscar picos muy altos o intensidad muy grande, con un aporte suficiente con la frecuencia adecuada continuado en el tiempo, se consiguen resultados en todo lo que se busque, hay una frase que dice que quien ama el camino caminará más lejos que quien ama el destino. por eso quiero que el icono sea una línea horizontal recta, representando la constancia. desde el punto de vista del diseño hacé que quede bien visualmente",
     "area": "UI",
-    "status": "pending",
+    "status": "done",
     "createdAt": "2026-12-29T20:12:45.986Z",
-    "updatedAt": "2026-12-29T20:19:35.742Z"
+    "updatedAt": "2026-12-29T20:35:00.000Z"
   },
   {
     "id": "idea-my94v1ni-3j4z",
@@ -27,25 +27,25 @@
     "id": "idea-my94tmgk-0d3c",
     "text": "agrega un calendario que muestre los días que hice o no cada cosa, incluir el gym, con la capacidad de elegir qué mostrar en el calendario",
     "area": "Hábitos",
-    "status": "pending",
+    "status": "done",
     "createdAt": "2026-12-29T20:01:45.716Z",
-    "updatedAt": "2026-12-29T20:01:45.716Z"
+    "updatedAt": "2026-12-29T20:35:00.000Z"
   },
   {
     "id": "idea-my94sukh-vyzd",
     "text": "agrégame que el timer del descanso siga para que te muestre cuánto más descansaste",
     "area": "Gym",
-    "status": "pending",
+    "status": "done",
     "createdAt": "2026-12-29T20:01:09.569Z",
-    "updatedAt": "2026-12-29T20:01:09.569Z"
+    "updatedAt": "2026-12-29T20:35:00.000Z"
   },
   {
     "id": "idea-my0qimbb-fjjv",
     "text": "agrega que cuando el timer inicie quede como un globo flotando en una parte de la pantalla cómoda y que el botón de + (para un nuevo ejercicio) también esté volando",
     "area": "UI",
-    "status": "pending",
+    "status": "done",
     "createdAt": "2026-12-23T22:59:08.279Z",
-    "updatedAt": "2026-12-23T22:59:08.279Z"
+    "updatedAt": "2026-12-29T20:35:00.000Z"
   },
   {
     "id": "idea-roadmap-excel-gym",

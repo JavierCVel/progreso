@@ -16,6 +16,7 @@
     PROFILES_DIRTY: "pg_profiles_dirty_v1",
     ACTIVE_PROFILE: "pg_active_profile_v1",
     UNLOCKED_MAP: "pg_unlocked_profiles_v1",
+    CALENDAR_HIDDEN: "pg_cal_hidden_v1",
   };
 
   const DEFAULT_PROFILES_DATA = {
@@ -57,6 +58,20 @@
   };
 
   const MONTHS_ES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+  const MONTHS_FULL_ES = [
+    "Enero",
+    "Febrero",
+    "Marzo",
+    "Abril",
+    "Mayo",
+    "Junio",
+    "Julio",
+    "Agosto",
+    "Septiembre",
+    "Octubre",
+    "Noviembre",
+    "Diciembre",
+  ];
   const DAYS_ES = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
 
   const state = {
@@ -84,6 +99,10 @@
     habitsDirty: false,
     habitSelectedDate: "",
     habitRangeDays: 14,
+    calendarYear: null,
+    calendarMonth: null,
+    calendarSelectedDate: "",
+    calendarHiddenItems: new Set(),
     ideas: [],
     ideasDirty: false,
     ideasFilter: "pending",
@@ -93,6 +112,7 @@
       remaining: 120,
       running: false,
       endAt: null,
+      overtimeNotified: false,
       intervalId: null,
     },
   };
@@ -522,7 +542,19 @@
       state.habitsData = defaultHabits;
     }
     state.habitsDirty = localStorage.getItem(profileStorageKey(STORAGE_KEYS.HABITS_DIRTY, profileId)) === "1";
-    state.habitSelectedDate = todayISO();
+    const today = todayISO();
+    const todayDt = parseISODate(today);
+    state.habitSelectedDate = today;
+    state.calendarYear = todayDt.getFullYear();
+    state.calendarMonth = todayDt.getMonth();
+    state.calendarSelectedDate = today;
+
+    try {
+      const hiddenArr = JSON.parse(localStorage.getItem(profileStorageKey(STORAGE_KEYS.CALENDAR_HIDDEN, profileId)) || "[]");
+      state.calendarHiddenItems = new Set(Array.isArray(hiddenArr) ? hiddenArr : []);
+    } catch {
+      state.calendarHiddenItems = new Set();
+    }
 
     try {
       const ideas = JSON.parse(localStorage.getItem(profileStorageKey(STORAGE_KEYS.IDEAS_DATA, profileId)) || "null");
@@ -705,6 +737,10 @@
 
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
+    const metaTheme = $("meta-theme-color");
+    if (metaTheme) {
+      metaTheme.setAttribute("content", theme === "dark" ? "#141413" : "#f6f5f0");
+    }
     const icon = $("theme-icon");
     if (theme === "dark") {
       icon.innerHTML =
@@ -726,6 +762,7 @@
         $("locked-profile-heading").textContent = `Perfil de ${profile.name} bloqueado`;
         $("locked-profile-desc").textContent = `Ingresá la contraseña de ${profile.name} para ver y modificar sus datos.`;
       }
+      updateFloatingDock();
       return;
     }
 
@@ -745,6 +782,7 @@
     } else {
       renderLoggerView();
     }
+    updateFloatingDock();
   }
 
   function switchView(viewName) {
@@ -760,8 +798,23 @@
   }
 
   /* ==========================================================================
-     Rest Timer
+     Rest Timer (with overtime tracking & floating bubble)
      ========================================================================== */
+
+  function formatMMSS(totalSeconds) {
+    const safe = Math.max(0, Math.floor(totalSeconds));
+    const mins = Math.floor(safe / 60);
+    const secs = safe % 60;
+    return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+  }
+
+  function isTimerOvertime() {
+    return state.timer.overtimeNotified && state.timer.remaining <= 0;
+  }
+
+  function isTimerActiveSession() {
+    return state.timer.running || state.timer.overtimeNotified || state.timer.remaining !== state.timer.preset;
+  }
 
   function playBeep() {
     try {
@@ -785,37 +838,113 @@
     }
   }
 
+  function updateFloatingDock() {
+    const profile = getActiveProfile();
+    const locked = !isProfileUnlocked(profile);
+    const fab = $("fab-add-exercise");
+    const bubble = $("floating-timer");
+
+    if (fab) {
+      fab.hidden = locked || state.activeView !== "registrar";
+    }
+    if (bubble) {
+      bubble.hidden = locked || !isTimerActiveSession();
+    }
+  }
+
   function renderTimer() {
-    const mins = Math.floor(state.timer.remaining / 60);
-    const secs = state.timer.remaining % 60;
-    $("timer-clock").textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
-    $("btn-timer-toggle").textContent = state.timer.running ? "Pausar" : "Iniciar";
+    const overtime = isTimerOvertime();
+    const extraSecs = overtime ? Math.abs(state.timer.remaining) : 0;
+    const clockText = overtime ? `+${formatMMSS(extraSecs)}` : formatMMSS(state.timer.remaining);
+
+    $("timer-clock").textContent = clockText;
+    const labelEl = $("timer-label");
+    if (labelEl) {
+      labelEl.textContent = overtime ? "Tiempo extra" : "Descanso";
+    }
+    const subEl = $("timer-sub");
+    if (subEl) {
+      if (overtime) {
+        subEl.textContent = `Total ${formatMMSS(state.timer.preset + extraSecs)}`;
+        subEl.hidden = false;
+      } else {
+        subEl.hidden = true;
+      }
+    }
+
+    $("btn-timer-toggle").textContent = state.timer.running
+      ? "Pausar"
+      : isTimerActiveSession()
+        ? "Reanudar"
+        : "Iniciar";
 
     const strip = $("timer-strip");
-    strip.classList.toggle("is-running", state.timer.running);
-    strip.classList.toggle("is-done", !state.timer.running && state.timer.remaining === 0);
+    strip.classList.toggle("is-running", state.timer.running && !overtime);
+    strip.classList.toggle("is-overtime", overtime);
+    strip.classList.toggle("is-paused", !state.timer.running && isTimerActiveSession());
+    strip.classList.toggle("is-done", false);
+
+    // Sync floating timer bubble
+    const bubble = $("floating-timer");
+    if (bubble) {
+      $("floating-timer-clock").textContent = clockText;
+      const tag = $("floating-timer-tag");
+      if (tag) tag.hidden = !overtime;
+
+      bubble.classList.toggle("is-running", state.timer.running && !overtime);
+      bubble.classList.toggle("is-overtime", overtime);
+      bubble.classList.toggle("is-paused", !state.timer.running && isTimerActiveSession());
+
+      const toggleBtn = $("btn-floating-timer-toggle");
+      const toggleIcon = $("floating-timer-toggle-icon");
+      if (toggleBtn && toggleIcon) {
+        toggleBtn.setAttribute("aria-label", state.timer.running ? "Pausar descanso" : "Reanudar descanso");
+        toggleBtn.title = state.timer.running ? "Pausar" : "Reanudar";
+        toggleIcon.innerHTML = state.timer.running
+          ? '<rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect>'
+          : '<polygon points="6 4 20 12 6 20 6 4"></polygon>';
+      }
+    }
+
+    updateFloatingDock();
+  }
+
+  function tickTimer() {
+    if (!state.timer.running || state.timer.endAt === null) return;
+    const diffMs = state.timer.endAt - Date.now();
+    if (diffMs > 0) {
+      state.timer.remaining = Math.ceil(diffMs / 1000);
+    } else {
+      const overSecs = Math.floor(-diffMs / 1000);
+      state.timer.remaining = -overSecs;
+      if (!state.timer.overtimeNotified) {
+        state.timer.overtimeNotified = true;
+        playBeep();
+        if (navigator.vibrate) {
+          try {
+            navigator.vibrate([180, 90, 180]);
+          } catch {
+            // Vibration unsupported or blocked
+          }
+        }
+        showToast("Descanso cumplido · contando tiempo extra");
+      }
+    }
+    renderTimer();
   }
 
   function startTimer(secondsOverride = null) {
     if (secondsOverride !== null) {
       state.timer.preset = secondsOverride;
       state.timer.remaining = secondsOverride;
-    } else if (state.timer.remaining <= 0) {
+      state.timer.overtimeNotified = false;
+    } else if (!state.timer.overtimeNotified && state.timer.remaining <= 0) {
       state.timer.remaining = state.timer.preset;
     }
     state.timer.running = true;
     state.timer.endAt = Date.now() + state.timer.remaining * 1000;
     clearInterval(state.timer.intervalId);
-    state.timer.intervalId = setInterval(() => {
-      const left = Math.max(0, Math.ceil((state.timer.endAt - Date.now()) / 1000));
-      state.timer.remaining = left;
-      if (left <= 0) {
-        stopTimer();
-        playBeep();
-        showToast("Descanso terminado");
-      }
-      renderTimer();
-    }, 250);
+    state.timer.intervalId = setInterval(tickTimer, 250);
     renderTimer();
   }
 
@@ -826,16 +955,21 @@
     renderTimer();
   }
 
+  function resetTimer() {
+    stopTimer();
+    state.timer.remaining = state.timer.preset;
+    state.timer.overtimeNotified = false;
+    renderTimer();
+  }
+
   function initTimer() {
     document.querySelectorAll(".preset-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const secs = Number(btn.dataset.seconds);
         document.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("is-active"));
         btn.classList.add("is-active");
-        stopTimer();
         state.timer.preset = secs;
-        state.timer.remaining = secs;
-        renderTimer();
+        resetTimer();
       });
     });
 
@@ -844,10 +978,27 @@
       else startTimer();
     });
 
-    $("btn-timer-reset").addEventListener("click", () => {
-      stopTimer();
-      state.timer.remaining = state.timer.preset;
-      renderTimer();
+    $("btn-timer-reset").addEventListener("click", resetTimer);
+
+    $("btn-floating-timer-toggle")?.addEventListener("click", () => {
+      if (state.timer.running) stopTimer();
+      else startTimer();
+    });
+
+    $("btn-floating-timer-reset")?.addEventListener("click", resetTimer);
+
+    $("btn-floating-timer-jump")?.addEventListener("click", () => {
+      if (state.activeView !== "registrar") {
+        switchView("registrar");
+      } else {
+        $("timer-strip")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && state.timer.running) {
+        tickTimer();
+      }
     });
 
     renderTimer();
@@ -880,14 +1031,21 @@
       if (recent.length >= 8) break;
     }
 
-    $("recent-exercise-chips").innerHTML = recent
+    const chipsHtml = recent
       .map((name) => `<button type="button" class="chip" data-quick-ex="${escapeHtml(name)}">+ ${escapeHtml(name)}</button>`)
       .join("");
+    $("recent-exercise-chips").innerHTML = chipsHtml;
+    const quickChips = $("quick-add-recent-chips");
+    if (quickChips) {
+      quickChips.innerHTML = chipsHtml;
+    }
   }
 
-  function updateAddExerciseRef() {
-    const name = $("add-exercise-input").value.trim();
-    const banner = $("add-exercise-ref");
+  function renderExerciseRefBanner(inputId, bannerId) {
+    const input = $(inputId);
+    const banner = $(bannerId);
+    if (!input || !banner) return;
+    const name = input.value.trim();
     if (!name) {
       banner.hidden = true;
       return;
@@ -908,11 +1066,16 @@
     `;
   }
 
-  function addExerciseToDraft(rawName) {
+  function updateAddExerciseRef() {
+    renderExerciseRefBanner("add-exercise-input", "add-exercise-ref");
+    renderExerciseRefBanner("quick-add-exercise-input", "quick-add-exercise-ref");
+  }
+
+  function addExerciseToDraft(rawName, { scrollToAdded = false } = {}) {
     const trimmed = rawName.trim();
     if (!trimmed) {
       showToast("Escribí el nombre del ejercicio");
-      return;
+      return false;
     }
     // Match canonical capitalization if already in catalog
     const catalog = getExerciseCatalog();
@@ -938,7 +1101,20 @@
     persistDraft();
     $("add-exercise-input").value = "";
     $("add-exercise-ref").hidden = true;
+    const quickInput = $("quick-add-exercise-input");
+    if (quickInput) quickInput.value = "";
+    const quickRef = $("quick-add-exercise-ref");
+    if (quickRef) quickRef.hidden = true;
     renderLoggerView();
+
+    if (scrollToAdded) {
+      const cards = $("active-exercises")?.querySelectorAll(".exercise-card");
+      const lastCard = cards && cards.length > 0 ? cards[cards.length - 1] : null;
+      if (lastCard) {
+        lastCard.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+    return true;
   }
 
   function getWeightStep(currentWeight) {
@@ -1147,6 +1323,56 @@
       if (btn) addExerciseToDraft(btn.dataset.quickEx);
     });
 
+    // Floating + button and quick-add exercise modal
+    const quickDialog = $("quick-add-exercise-dialog");
+    const quickInput = $("quick-add-exercise-input");
+
+    function openQuickAddDialog() {
+      if (!ensureProfileUnlocked()) return;
+      if (state.activeView !== "registrar") {
+        switchView("registrar");
+      }
+      if (quickDialog && typeof quickDialog.showModal === "function") {
+        if (quickInput) quickInput.value = "";
+        const quickRef = $("quick-add-exercise-ref");
+        if (quickRef) quickRef.hidden = true;
+        if (!quickDialog.open) quickDialog.showModal();
+        quickInput?.focus();
+      } else {
+        $("add-exercise-input")?.scrollIntoView({ behavior: "smooth", block: "center" });
+        $("add-exercise-input")?.focus();
+      }
+    }
+
+    $("fab-add-exercise")?.addEventListener("click", openQuickAddDialog);
+
+    $("btn-close-quick-add")?.addEventListener("click", () => {
+      quickDialog?.close();
+    });
+
+    quickDialog?.addEventListener("click", (e) => {
+      if (e.target === quickDialog) quickDialog.close();
+    });
+
+    quickInput?.addEventListener("input", () => {
+      renderExerciseRefBanner("quick-add-exercise-input", "quick-add-exercise-ref");
+    });
+
+    $("quick-add-exercise-form")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (addExerciseToDraft(quickInput?.value || "", { scrollToAdded: true })) {
+        quickDialog?.close();
+      }
+    });
+
+    $("quick-add-recent-chips")?.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-quick-ex]");
+      if (!btn) return;
+      if (addExerciseToDraft(btn.dataset.quickEx, { scrollToAdded: true })) {
+        quickDialog?.close();
+      }
+    });
+
     // Delegated events inside active exercise cards
     $("active-exercises").addEventListener("click", (e) => {
       const btn = e.target.closest("button");
@@ -1229,7 +1455,7 @@
         setObj.done = !setObj.done;
         persistDraft();
         renderLoggerView();
-        if (setObj.done && !state.timer.running) {
+        if (setObj.done && (!state.timer.running || isTimerOvertime())) {
           startTimer(state.timer.preset);
         }
       } else if (action === "delete-set") {
@@ -2086,6 +2312,9 @@
       </div>
     `;
 
+    // 2b. Interactive monthly calendar (habits + gym with selectable filters)
+    renderHabitCalendar(activeHabits);
+
     // 3. Excel-style daily matrix (rows = days, cols = habits)
     const days = state.habitRangeDays;
     const thead = $("habit-matrix-head");
@@ -2177,6 +2406,323 @@
       .join("");
   }
 
+  function persistCalendarHidden() {
+    localStorage.setItem(
+      profileStorageKey(STORAGE_KEYS.CALENDAR_HIDDEN),
+      JSON.stringify([...state.calendarHiddenItems])
+    );
+  }
+
+  function getSessionsByDateMap() {
+    const byDate = new Map();
+    for (const s of getMergedSessions()) {
+      if (!s.date) continue;
+      if (!byDate.has(s.date)) byDate.set(s.date, []);
+      byDate.get(s.date).push(s);
+    }
+    return byDate;
+  }
+
+  function renderHabitCalendar(activeHabits) {
+    const gridEl = $("cal-grid");
+    const filtersEl = $("cal-filters");
+    const detailEl = $("cal-day-detail");
+    if (!gridEl || !filtersEl || !detailEl) return;
+
+    const today = todayISO();
+    const todayDt = parseISODate(today);
+    if (state.calendarYear === null || state.calendarMonth === null) {
+      state.calendarYear = todayDt.getFullYear();
+      state.calendarMonth = todayDt.getMonth();
+    }
+
+    const year = state.calendarYear;
+    const month = state.calendarMonth;
+    const isCurrentMonth = year === todayDt.getFullYear() && month === todayDt.getMonth();
+    const monthPrefix = `${year}-${String(month + 1).padStart(2, "0")}`;
+
+    $("cal-month-label").textContent = `${MONTHS_FULL_ES[month]} ${year}`;
+    $("cal-next-month").disabled = isCurrentMonth;
+    $("cal-today-btn").hidden = isCurrentMonth;
+
+    // Build selectable filter items: Gym + active habits
+    const allItems = [
+      { key: "gym", label: "Gym", kind: "gym" },
+      ...activeHabits.map((h) => ({ key: h.id, label: h.name, kind: "habit", habit: h })),
+    ];
+
+    const visibleItems = allItems.filter((it) => !state.calendarHiddenItems.has(it.key));
+    const hasHidden = visibleItems.length < allItems.length;
+
+    filtersEl.innerHTML =
+      allItems
+        .map((it) => {
+          const active = !state.calendarHiddenItems.has(it.key);
+          const dotClass = it.kind === "gym" ? "is-gym" : "is-done";
+          return `
+            <button
+              type="button"
+              class="cal-filter-chip ${active ? "is-active" : ""} ${it.kind === "gym" ? "is-gym-chip" : ""}"
+              data-cal-filter="${escapeHtml(it.key)}"
+              aria-pressed="${active ? "true" : "false"}"
+            >
+              <span class="cal-dot ${dotClass}" aria-hidden="true"></span>
+              <span>${escapeHtml(it.label)}</span>
+            </button>
+          `;
+        })
+        .join("") +
+      (hasHidden
+        ? `<button type="button" class="cal-filter-reset" data-cal-filter="__all__">Mostrar todo</button>`
+        : "");
+
+    const sessionsByDate = getSessionsByDateMap();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const firstDow = (new Date(year, month, 1).getDay() + 6) % 7; // Monday = 0
+
+    // Ensure selected date is within the displayed month
+    if (!state.calendarSelectedDate || !state.calendarSelectedDate.startsWith(monthPrefix)) {
+      state.calendarSelectedDate = isCurrentMonth ? today : `${monthPrefix}-01`;
+    }
+
+    const singleItem = visibleItems.length === 1 ? visibleItems[0] : null;
+    const showGym = visibleItems.some((it) => it.kind === "gym");
+    const visibleHabits = visibleItems.filter((it) => it.kind === "habit");
+
+    let gymDaysInMonth = 0;
+    let habitDoneInMonth = 0;
+    let habitMissedInMonth = 0;
+
+    const cells = [];
+    for (let p = 0; p < firstDow; p++) {
+      cells.push('<div class="cal-cell is-pad" aria-hidden="true"></div>');
+    }
+
+    for (let d = 1; d <= daysInMonth; d++) {
+      const iso = `${monthPrefix}-${String(d).padStart(2, "0")}`;
+      const isFuture = iso > today;
+      const isToday = iso === today;
+      const isSelected = iso === state.calendarSelectedDate;
+
+      const daySessions = sessionsByDate.get(iso) || [];
+      const hasGym = daySessions.length > 0;
+
+      if (!isFuture) {
+        if (showGym && hasGym) gymDaysInMonth++;
+        for (const it of visibleHabits) {
+          const st = getHabitStatus(iso, it.key);
+          if (st === "done") habitDoneInMonth++;
+          else if (st === "missed") habitMissedInMonth++;
+        }
+      }
+
+      const cellClasses = ["cal-cell"];
+      if (isFuture) cellClasses.push("is-future");
+      if (isToday) cellClasses.push("is-today");
+      if (isSelected) cellClasses.push("is-selected");
+
+      let innerIndicators = "";
+      const ariaParts = [formatDateHuman(iso)];
+
+      if (!isFuture && visibleItems.length > 0) {
+        if (singleItem) {
+          if (singleItem.kind === "gym") {
+            if (hasGym) {
+              cellClasses.push("is-single-gym");
+              innerIndicators = '<span class="cal-single-mark" aria-hidden="true">●</span>';
+              ariaParts.push(`Gym: ${daySessions.length === 1 ? "entrenaste" : `${daySessions.length} sesiones`}`);
+            } else {
+              ariaParts.push("Sin gym");
+            }
+          } else {
+            const st = getHabitStatus(iso, singleItem.key);
+            if (st === "done") {
+              cellClasses.push("is-single-done");
+              innerIndicators = '<span class="cal-single-mark" aria-hidden="true">✓</span>';
+              ariaParts.push(`${singleItem.label}: cumplido`);
+            } else if (st === "missed") {
+              cellClasses.push("is-single-missed");
+              innerIndicators = '<span class="cal-single-mark" aria-hidden="true">✕</span>';
+              ariaParts.push(`${singleItem.label}: no cumplido`);
+            } else {
+              ariaParts.push(`${singleItem.label}: sin marcar`);
+            }
+          }
+        } else {
+          // Multi-item mode: crisp dots in consistent filter order
+          let allVisHabitsDone = visibleHabits.length > 0;
+          let anyVisHabitMissed = false;
+
+          const dots = visibleItems.map((it) => {
+            if (it.kind === "gym") {
+              if (hasGym) {
+                ariaParts.push("Gym: sí");
+                return `<span class="cal-dot is-gym" title="Gym: entrenaste"></span>`;
+              }
+              ariaParts.push("Gym: no");
+              return `<span class="cal-dot is-empty" title="Gym: sin entrenamiento"></span>`;
+            }
+            const st = getHabitStatus(iso, it.key);
+            if (st === "done") {
+              ariaParts.push(`${it.label}: cumplido`);
+              return `<span class="cal-dot is-done" title="${escapeHtml(it.label)}: cumplido"></span>`;
+            }
+            allVisHabitsDone = false;
+            if (st === "missed") {
+              anyVisHabitMissed = true;
+              ariaParts.push(`${it.label}: no cumplido`);
+              return `<span class="cal-dot is-missed" title="${escapeHtml(it.label)}: no cumplido"></span>`;
+            }
+            ariaParts.push(`${it.label}: sin marcar`);
+            return `<span class="cal-dot is-empty" title="${escapeHtml(it.label)}: sin marcar"></span>`;
+          });
+
+          if (showGym && hasGym) cellClasses.push("has-gym");
+          if (allVisHabitsDone && !anyVisHabitMissed) cellClasses.push("all-habits-done");
+          else if (anyVisHabitMissed) cellClasses.push("has-missed");
+
+          innerIndicators = `<span class="cal-dots" aria-hidden="true">${dots.join("")}</span>`;
+        }
+      }
+
+      cells.push(`
+        <button
+          type="button"
+          class="${cellClasses.join(" ")}"
+          data-cal-date="${iso}"
+          aria-label="${escapeHtml(ariaParts.join(" · "))}"
+          aria-pressed="${isSelected ? "true" : "false"}"
+          ${isFuture ? "disabled" : ""}
+        >
+          <span class="cal-day-num mono">${d}</span>
+          ${innerIndicators}
+        </button>
+      `);
+    }
+
+    gridEl.innerHTML = cells.join("");
+
+    // Update monthly summary line
+    const summaryEl = $("cal-month-summary");
+    if (summaryEl) {
+      if (visibleItems.length === 0) {
+        summaryEl.textContent = "Elegí al menos un elemento abajo para verlo en el calendario.";
+      } else {
+        const parts = [];
+        if (showGym) {
+          parts.push(`${gymDaysInMonth} ${gymDaysInMonth === 1 ? "día de gym" : "días de gym"}`);
+        }
+        if (visibleHabits.length > 0) {
+          const marked = habitDoneInMonth + habitMissedInMonth;
+          const pct = marked > 0 ? Math.round((habitDoneInMonth / marked) * 100) : null;
+          parts.push(
+            pct !== null
+              ? `${habitDoneInMonth}/${marked} hábitos (${pct}%)`
+              : "Sin hábitos marcados este mes"
+          );
+        }
+        summaryEl.textContent = parts.join(" · ");
+      }
+    }
+
+    // Selected day detail panel
+    const selIso = state.calendarSelectedDate;
+    const selFuture = selIso > today;
+    const selSessions = sessionsByDate.get(selIso) || [];
+
+    if (visibleItems.length === 0) {
+      detailEl.innerHTML = `<p class="helper-text" style="margin:0;">Activá Gym o algún hábito arriba para inspeccionar cada día.</p>`;
+      return;
+    }
+
+    const detailRows = visibleItems
+      .map((it) => {
+        if (it.kind === "gym") {
+          if (selSessions.length > 0) {
+            const desc = selSessions
+              .map((s) => {
+                const exCount = s.exercises.length;
+                const gymLabel = s.gym ? `${s.gym} · ` : "";
+                return `${gymLabel}${exCount} ${exCount === 1 ? "ejercicio" : "ejercicios"}`;
+              })
+              .join(" / ");
+            return `
+              <div class="cal-detail-row is-gym">
+                <div class="cal-detail-info">
+                  <span class="cal-dot is-gym" aria-hidden="true"></span>
+                  <div>
+                    <strong>Gym</strong>
+                    <span class="cal-detail-meta">${escapeHtml(desc)}</span>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" data-cal-open-history="${selIso}">Ver en historial</button>
+              </div>
+            `;
+          }
+          return `
+            <div class="cal-detail-row">
+              <div class="cal-detail-info">
+                <span class="cal-dot is-empty" aria-hidden="true"></span>
+                <div>
+                  <strong>Gym</strong>
+                  <span class="cal-detail-meta">Sin entrenamiento registrado</span>
+                </div>
+              </div>
+              <span class="badge">No</span>
+            </div>
+          `;
+        }
+
+        const st = getHabitStatus(selIso, it.key);
+        const dotCls = st === "done" ? "is-done" : st === "missed" ? "is-missed" : "is-empty";
+        const statusText = st === "done" ? "Cumplido" : st === "missed" ? "No cumplido" : "Sin marcar";
+        return `
+          <div class="cal-detail-row ${st === "done" ? "is-done" : st === "missed" ? "is-missed" : ""}">
+            <div class="cal-detail-info">
+              <span class="cal-dot ${dotCls}" aria-hidden="true"></span>
+              <div>
+                <strong>${escapeHtml(it.label)}</strong>
+                <span class="cal-detail-meta">${statusText}</span>
+              </div>
+            </div>
+            ${
+              selFuture
+                ? ""
+                : `<div class="cal-detail-actions">
+                     <button
+                       type="button"
+                       class="cal-mini-btn is-green ${st === "done" ? "is-active" : ""}"
+                       data-cal-habit-date="${selIso}"
+                       data-cal-habit-id="${escapeHtml(it.key)}"
+                       data-cal-habit-target="done"
+                       aria-pressed="${st === "done" ? "true" : "false"}"
+                       title="Marcar cumplido"
+                     >✓</button>
+                     <button
+                       type="button"
+                       class="cal-mini-btn is-red ${st === "missed" ? "is-active" : ""}"
+                       data-cal-habit-date="${selIso}"
+                       data-cal-habit-id="${escapeHtml(it.key)}"
+                       data-cal-habit-target="missed"
+                       aria-pressed="${st === "missed" ? "true" : "false"}"
+                       title="Marcar no cumplido"
+                     >✕</button>
+                   </div>`
+            }
+          </div>
+        `;
+      })
+      .join("");
+
+    detailEl.innerHTML = `
+      <div class="cal-detail-head">
+        <strong>${formatDateHuman(selIso)}</strong>
+        ${selIso === today ? '<span class="badge">Hoy</span>' : ""}
+      </div>
+      <div class="cal-detail-list">${detailRows}</div>
+    `;
+  }
+
   function initHabitsEvents() {
     $("habit-day-prev").addEventListener("click", () => {
       state.habitSelectedDate = addDaysISO(state.habitSelectedDate || todayISO(), -1);
@@ -2213,6 +2759,85 @@
       const dateIso = state.habitSelectedDate || todayISO();
       const current = getHabitStatus(dateIso, habitId);
       const target = btn.dataset.habitAction === "mark-done" ? "done" : "missed";
+      const next = current === target ? null : target;
+      setHabitStatus(dateIso, habitId, next);
+    });
+
+    // Calendar navigation, filters, day selection & quick actions
+    $("cal-prev-month")?.addEventListener("click", () => {
+      if (state.calendarMonth === 0) {
+        state.calendarMonth = 11;
+        state.calendarYear -= 1;
+      } else {
+        state.calendarMonth -= 1;
+      }
+      renderHabitCalendar(getActiveHabits());
+    });
+
+    $("cal-next-month")?.addEventListener("click", () => {
+      const todayDt = parseISODate(todayISO());
+      const isCurrent = state.calendarYear === todayDt.getFullYear() && state.calendarMonth === todayDt.getMonth();
+      if (isCurrent) return;
+      if (state.calendarMonth === 11) {
+        state.calendarMonth = 0;
+        state.calendarYear += 1;
+      } else {
+        state.calendarMonth += 1;
+      }
+      renderHabitCalendar(getActiveHabits());
+    });
+
+    $("cal-today-btn")?.addEventListener("click", () => {
+      const today = todayISO();
+      const todayDt = parseISODate(today);
+      state.calendarYear = todayDt.getFullYear();
+      state.calendarMonth = todayDt.getMonth();
+      state.calendarSelectedDate = today;
+      renderHabitCalendar(getActiveHabits());
+    });
+
+    $("cal-filters")?.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-cal-filter]");
+      if (!btn) return;
+      const key = btn.dataset.calFilter;
+      if (key === "__all__") {
+        state.calendarHiddenItems.clear();
+      } else if (state.calendarHiddenItems.has(key)) {
+        state.calendarHiddenItems.delete(key);
+      } else {
+        state.calendarHiddenItems.add(key);
+      }
+      persistCalendarHidden();
+      renderHabitCalendar(getActiveHabits());
+    });
+
+    $("cal-grid")?.addEventListener("click", (e) => {
+      const cell = e.target.closest("[data-cal-date]");
+      if (!cell || cell.disabled) return;
+      const iso = cell.dataset.calDate;
+      state.calendarSelectedDate = iso;
+      state.habitSelectedDate = iso;
+      renderHabitsView();
+    });
+
+    $("cal-day-detail")?.addEventListener("click", (e) => {
+      const histBtn = e.target.closest("[data-cal-open-history]");
+      if (histBtn) {
+        const dateIso = histBtn.dataset.calOpenHistory;
+        const searchEl = $("history-search");
+        if (searchEl) searchEl.value = dateIso;
+        const gymEl = $("history-gym");
+        if (gymEl) gymEl.value = "all";
+        switchView("historial");
+        return;
+      }
+
+      const habitBtn = e.target.closest("[data-cal-habit-id]");
+      if (!habitBtn) return;
+      const dateIso = habitBtn.dataset.calHabitDate;
+      const habitId = habitBtn.dataset.calHabitId;
+      const target = habitBtn.dataset.calHabitTarget;
+      const current = getHabitStatus(dateIso, habitId);
       const next = current === target ? null : target;
       setHabitStatus(dateIso, habitId, next);
     });
