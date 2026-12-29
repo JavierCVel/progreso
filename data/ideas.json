@@ -1,5 +1,13 @@
 [
   {
+    "id": "idea-my94tmgk-0d3c",
+    "text": "agrega un calendario que muestre los días que hice o no cada cosa, incluir el gym, con la capacidad de elegir qué mostrar en el calendario",
+    "area": "Hábitos",
+    "status": "pending",
+    "createdAt": "2026-12-29T20:01:45.716Z",
+    "updatedAt": "2026-12-29T20:01:45.716Z"
+  },
+  {
     "id": "idea-my94sukh-vyzd",
     "text": "agrégame que el timer del descanso siga para que te muestre cuánto más descansaste",
     "area": "Gym",
